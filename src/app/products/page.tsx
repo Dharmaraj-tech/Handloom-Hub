@@ -70,7 +70,10 @@ function ProductsContent() {
   const filteredProducts = useMemo(() => {
     return products
       .filter((p) => {
-        if (selectedCategory !== "all" && p.category !== selectedCategory) {
+        if (
+          selectedCategory !== "all" &&
+          p.category.toLowerCase() !== selectedCategory.toLowerCase()
+        ) {
           return false;
         }
         if (selectedCompany !== "all" && p.companyId !== selectedCompany) {
@@ -146,12 +149,12 @@ function ProductsContent() {
           {/* Search Box */}
           <div className="space-y-2">
             <label className="text-xs font-semibold uppercase tracking-wider text-gray-700 block">
-              Search Textiles
+              Search Products
             </label>
             <div className="relative">
               <input
                 type="text"
-                placeholder="Search zari, silk, ikat..."
+                placeholder="Search bedsheets, towels, mats..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-8 pr-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-handloom-500"
@@ -171,10 +174,9 @@ function ProductsContent() {
               className="w-full p-2.5 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-handloom-500 font-medium"
             >
               <option value="all">All Categories</option>
-              <option value="saree">Sarees (Kanchipuram, Chanderi, Ikat)</option>
-              <option value="dupatta">Dupattas & Stoles</option>
-              <option value="shawl">Pashmina & Woolen Shawls</option>
-              <option value="kurta">Kurta & Fabrics</option>
+              <option value="Bedsheet">Bedsheet</option>
+              <option value="Towels">Towels</option>
+              <option value="Floor mat">Floor mat</option>
             </select>
           </div>
 

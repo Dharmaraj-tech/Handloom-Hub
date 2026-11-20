@@ -7,13 +7,13 @@ import { useCart } from "@/context/CartContext";
 import {
   ShoppingBag,
   Truck,
-  Sparkles,
   Building2,
   Menu,
   X,
   CreditCard,
   ShieldCheck,
   Search,
+  Lock,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -30,8 +30,11 @@ export default function Navbar() {
   };
 
   const navLinks = [
-    { name: "All Handlooms", href: "/products" },
-    { name: "Weaver Societies & Guilds", href: "/companies" },
+    { name: "All Products", href: "/products" },
+    { name: "Bedsheets", href: "/products?category=Bedsheet" },
+    { name: "Towels", href: "/products?category=Towels" },
+    { name: "Floor Mats", href: "/products?category=Floor mat" },
+    { name: "Companies", href: "/companies" },
     {
       name: "Track Order",
       href: "/track-order",
@@ -39,29 +42,28 @@ export default function Navbar() {
       icon: Truck,
     },
     {
-      name: "Guild Portal",
-      href: "/vendor",
-      icon: Building2,
+      name: "Admin Portal",
+      href: "/admin",
+      icon: Lock,
     },
   ];
 
   return (
     <header className="sticky top-0 z-50 bg-[#faf6f0]/95 backdrop-blur-md border-b border-[#ebdecb] shadow-sm">
-      {/* Top Banner: Direct UPI to Guilds Promise */}
-      <div className="bg-gradient-to-r from-handloom-900 via-handloom-800 to-handloom-900 text-[#fdf8f4] text-xs py-1.5 px-4">
+      {/* Top Banner: Direct UPI to Companies */}
+      <div className="bg-[#2b1f1d] text-[#fdf8f4] text-xs py-2 px-4 border-b border-[#3c2a27]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-4 h-4 text-goldenZari-400" />
+            <ShieldCheck className="w-4 h-4 text-goldenZari-400 shrink-0" />
             <span>
-              <strong>Direct UPI Settlements:</strong> 100% of your product payment goes directly to the artisan company’s verified bank account.
+              <strong>Direct UPI Payments:</strong> Money transfers directly to the verified bank account of AKM Textiles, ABC Textiles, Sri Traders, or Pranav Impex.
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-4 text-handloom-200">
-            <span className="flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5 text-goldenZari-400" /> GI-Tagged Authentic Weaves
-            </span>
-            <span className="flex items-center gap-1">
-              <CreditCard className="w-3.5 h-3.5 text-green-400" /> Zero Middleman Margin
+          <div className="hidden lg:flex items-center gap-4 text-handloom-200">
+            <span>Bedsheets • Towels • Floor Mats</span>
+            <span className="text-gray-400">|</span>
+            <span className="flex items-center gap-1 text-goldenZari-400">
+              <CreditCard className="w-3.5 h-3.5" /> Instant Bank Routing
             </span>
           </div>
         </div>
@@ -72,37 +74,35 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-20">
           {/* Logo & Platform Name */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-handloom-700 to-handloom-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-              <svg className="w-7 h-7 text-goldenZari-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M3 6h18M3 12h18M3 18h18M6 3v18M12 3v18M18 3v18" strokeLinecap="round" />
-              </svg>
+            <div className="w-11 h-11 rounded-xl bg-handloom-900 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+              <span className="font-serif font-black text-goldenZari-400 text-lg">ST</span>
             </div>
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-serif text-2xl font-bold tracking-tight text-handloom-950">
-                  LoomVeda
+                  Sri Traders
                 </span>
-                <span className="text-[10px] uppercase tracking-wider font-semibold bg-handloom-100 text-handloom-800 px-1.5 py-0.5 rounded border border-handloom-300">
-                  Direct
+                <span className="text-[10px] uppercase tracking-wider font-semibold bg-handloom-100 text-handloom-800 px-2 py-0.5 rounded border border-handloom-300">
+                  Direct Market
                 </span>
               </div>
-              <p className="text-[11px] text-handloom-700 tracking-wide">
-                Intermediate Handloom Weavers Marketplace
+              <p className="text-[11px] text-gray-500 font-medium">
+                Intermediate Textile & Handloom Commerce
               </p>
             </div>
           </Link>
 
           {/* Search Bar (Desktop) */}
-          <form onSubmit={handleSearch} className="hidden lg:flex items-center flex-1 max-w-xs mx-8">
+          <form onSubmit={handleSearch} className="hidden lg:flex items-center flex-1 max-w-xs mx-6">
             <div className="relative w-full">
               <input
                 type="text"
-                placeholder="Search sarees, silks, ikat, shawls..."
+                placeholder="Search bedsheets, towels, mats..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-sm bg-white rounded-full border border-handloom-200 focus:outline-none focus:ring-2 focus:ring-handloom-500/50 focus:border-handloom-500 shadow-inner"
+                className="w-full pl-9 pr-4 py-2 text-xs bg-white rounded-full border border-handloom-200 focus:outline-none focus:ring-2 focus:ring-handloom-600 focus:border-handloom-600 shadow-inner"
               />
-              <Search className="w-4 h-4 text-handloom-400 absolute left-3 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-2.5" />
             </div>
           </form>
 
@@ -116,15 +116,17 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-1.5 ${
+                  className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1.5 ${
                     link.highlight
-                      ? "bg-handloom-700 text-white hover:bg-handloom-800 shadow-sm"
+                      ? "bg-handloom-800 text-white hover:bg-black shadow-sm"
+                      : link.name === "Admin Portal"
+                      ? "text-handloom-900 bg-handloom-100 hover:bg-handloom-200 border border-handloom-300"
                       : isActive
-                      ? "text-handloom-900 bg-handloom-100 font-semibold"
-                      : "text-handloom-800 hover:text-handloom-950 hover:bg-handloom-100/60"
+                      ? "text-handloom-950 bg-handloom-100 font-bold"
+                      : "text-gray-700 hover:text-handloom-950 hover:bg-handloom-100/70"
                   }`}
                 >
-                  {Icon && <Icon className={`w-4 h-4 ${link.highlight ? "text-goldenZari-400" : ""}`} />}
+                  {Icon && <Icon className={`w-3.5 h-3.5 ${link.highlight ? "text-goldenZari-400" : ""}`} />}
                   {link.name}
                 </Link>
               );
@@ -133,12 +135,12 @@ export default function Navbar() {
             {/* Cart Link */}
             <Link
               href="/cart"
-              className="relative p-2.5 ml-2 text-handloom-900 hover:bg-handloom-100 rounded-lg transition-colors"
+              className="relative p-2 ml-2 text-handloom-950 hover:bg-handloom-100 rounded-lg transition-colors"
               title="Shopping Bag"
             >
-              <ShoppingBag className="w-6 h-6" />
+              <ShoppingBag className="w-5 h-5" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-terracotta-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">
+                <span className="absolute -top-1 -right-1 bg-handloom-800 text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow">
                   {totalItems}
                 </span>
               )}
@@ -149,18 +151,18 @@ export default function Navbar() {
           <div className="flex md:hidden items-center gap-2">
             <Link
               href="/cart"
-              className="relative p-2 text-handloom-900 hover:bg-handloom-100 rounded-lg"
+              className="relative p-2 text-handloom-950 hover:bg-handloom-100 rounded-lg"
             >
-              <ShoppingBag className="w-6 h-6" />
+              <ShoppingBag className="w-5 h-5" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 bg-terracotta-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 bg-handloom-800 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
                   {totalItems}
                 </span>
               )}
             </Link>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-handloom-900 hover:bg-handloom-100 rounded-lg"
+              className="p-2 text-handloom-950 hover:bg-handloom-100 rounded-lg"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -170,17 +172,17 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-handloom-200 bg-[#faf6f0] px-4 pt-3 pb-6 space-y-3">
-          <form onSubmit={handleSearch} className="mb-4">
+        <div className="md:hidden border-t border-handloom-200 bg-[#faf6f0] px-4 pt-3 pb-6 space-y-2">
+          <form onSubmit={handleSearch} className="mb-3">
             <div className="relative w-full">
               <input
                 type="text"
-                placeholder="Search handlooms..."
+                placeholder="Search bedsheets, towels, mats..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 text-sm bg-white rounded-full border border-handloom-300"
+                className="w-full pl-9 pr-4 py-2 text-xs bg-white rounded-full border border-handloom-300"
               />
-              <Search className="w-4 h-4 text-handloom-400 absolute left-3 top-2.5" />
+              <Search className="w-3.5 h-3.5 text-gray-400 absolute left-3 top-2.5" />
             </div>
           </form>
 
@@ -191,13 +193,13 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-base font-medium ${
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-semibold ${
                   link.highlight
-                    ? "bg-handloom-700 text-white"
+                    ? "bg-handloom-800 text-white"
                     : "text-handloom-900 hover:bg-handloom-100"
                 }`}
               >
-                {Icon && <Icon className="w-5 h-5 text-goldenZari-400" />}
+                {Icon && <Icon className="w-4 h-4 text-goldenZari-400" />}
                 {link.name}
               </Link>
             );

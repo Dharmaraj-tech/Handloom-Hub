@@ -5,9 +5,9 @@ import Footer from "@/components/Footer";
 import { CartProvider } from "@/context/CartContext";
 
 export const metadata: Metadata = {
-  title: "LoomVeda | Intermediate Handloom Weavers Marketplace",
+  title: "Sri Traders | Intermediate Handloom & Home Textiles",
   description:
-    "Direct-to-Weaver handloom marketplace. Buy authentic GI-tagged Kanchipuram silk, Pochampally Ikat, Chanderi, and Kashmiri Pashmina with direct UPI payments to artisan society bank accounts and real-time live order tracking.",
+    "Direct intermediate handloom and home textiles platform connecting AKM Textiles, ABC Textiles, Sri Traders, and Pranav Impex. Premium Bedsheets, Towels, and Floor Mats with direct UPI payments to company bank accounts and live consignment tracking.",
 };
 
 export default function RootLayout({

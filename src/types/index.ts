@@ -46,7 +46,7 @@ export interface Product {
   companyUpiId: string;
   companyBankName: string;
   title: string;
-  category: "saree" | "dupatta" | "kurta" | "shawl" | "fabric" | "home_decor";
+  category: "Bedsheet" | "Towels" | "Floor mat" | string;
   subCategory: string;
   price: number;
   originalPrice: number;

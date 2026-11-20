@@ -39,19 +39,19 @@ export default function VendorDashboardPage() {
   // New Product Form State
   const [newProduct, setNewProduct] = useState({
     title: "",
-    category: "saree",
-    subCategory: "",
+    category: "Bedsheet",
+    subCategory: "Double Bedsheet",
     price: "",
     originalPrice: "",
-    stock: "5",
-    fabric: "100% Pure Mulberry Silk",
-    loomType: "Traditional Pit Loom",
-    craftTimeDays: "15",
+    stock: "20",
+    fabric: "100% Pure Combed Cotton",
+    loomType: "Handloom / Auto Weave",
+    craftTimeDays: "3",
     artisanName: "",
-    zariType: "Pure Silver Gold Zari",
+    zariType: "",
     giCertified: true,
-    dimensions: "6.2 meters with blouse",
-    washCare: "Dry Clean Only",
+    dimensions: "90 x 100 inches",
+    washCare: "Machine Wash Cold",
     imageUrl: "",
     description: "",
   });
@@ -643,10 +643,9 @@ export default function VendorDashboardPage() {
                   onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
                   className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
                 >
-                  <option value="saree">Saree</option>
-                  <option value="dupatta">Dupatta</option>
-                  <option value="shawl">Shawl / Stole</option>
-                  <option value="kurta">Kurta / Fabric</option>
+                  <option value="Bedsheet">Bedsheet</option>
+                  <option value="Towels">Towels</option>
+                  <option value="Floor mat">Floor mat</option>
                 </select>
               </div>
 
