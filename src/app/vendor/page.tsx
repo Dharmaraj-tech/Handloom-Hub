@@ -11,10 +11,8 @@ import {
   CreditCard,
   ShieldCheck,
   CheckCircle2,
-  Clock,
   ExternalLink,
   Save,
-  AlertCircle,
   Sparkles,
 } from "lucide-react";
 
@@ -26,7 +24,7 @@ export default function VendorDashboardPage() {
   const [activeTab, setActiveTab] = useState<"orders" | "add-product" | "bank-settings">("orders");
   const [loading, setLoading] = useState(true);
 
-  // Status update modal / form
+  // Status update modal
   const [selectedOrderToUpdate, setSelectedOrderToUpdate] = useState<Order | null>(null);
   const [updateStatus, setUpdateStatus] = useState<OrderStatus>("PREPARING");
   const [carrierName, setCarrierName] = useState("India Post Speed Post");
@@ -36,7 +34,7 @@ export default function VendorDashboardPage() {
   const [timelineLocation, setTimelineLocation] = useState("");
   const [isUpdatingOrder, setIsUpdatingOrder] = useState(false);
 
-  // New Product Form State
+  // Product Form
   const [newProduct, setNewProduct] = useState({
     title: "",
     category: "Bedsheet",
@@ -57,7 +55,7 @@ export default function VendorDashboardPage() {
   });
   const [productSuccess, setProductSuccess] = useState("");
 
-  // Bank & UPI edit state
+  // Bank Form
   const [bankForm, setBankForm] = useState({
     upiId: "",
     bankName: "",
@@ -100,7 +98,6 @@ export default function VendorDashboardPage() {
     fetchDashboardData();
   }, []);
 
-  // Update bankForm when currentCompany changes
   useEffect(() => {
     if (currentCompany) {
       setBankForm({
@@ -113,7 +110,6 @@ export default function VendorDashboardPage() {
     }
   }, [currentCompany]);
 
-  // Filter orders and products for current selected company
   const companyOrders = orders.filter((o) => o.companyId === selectedCompanyId);
   const companyProducts = products.filter((p) => p.companyId === selectedCompanyId);
 
@@ -188,7 +184,11 @@ export default function VendorDashboardPage() {
           stock: Number(newProduct.stock),
           images: [
             newProduct.imageUrl ||
-              "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=80",
+              (newProduct.category === "Bedsheet"
+                ? "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80"
+                : newProduct.category === "Towels"
+                ? "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"
+                : "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80"),
           ],
           description: newProduct.description,
           weaveDetails: {
@@ -207,22 +207,22 @@ export default function VendorDashboardPage() {
 
       const data = await res.json();
       if (data.success) {
-        setProductSuccess("Product added successfully! It is now live in the handloom catalog.");
+        setProductSuccess("Product added successfully! It is now live in the catalog.");
         setNewProduct({
           title: "",
-          category: "saree",
-          subCategory: "",
+          category: "Bedsheet",
+          subCategory: "Double Bedsheet",
           price: "",
           originalPrice: "",
-          stock: "5",
-          fabric: "100% Pure Mulberry Silk",
-          loomType: "Traditional Pit Loom",
-          craftTimeDays: "15",
+          stock: "20",
+          fabric: "100% Pure Combed Cotton",
+          loomType: "Handloom / Auto Weave",
+          craftTimeDays: "3",
           artisanName: "",
-          zariType: "Pure Silver Gold Zari",
+          zariType: "",
           giCertified: true,
-          dimensions: "6.2 meters with blouse",
-          washCare: "Dry Clean Only",
+          dimensions: "90 x 100 inches",
+          washCare: "Machine Wash Cold",
           imageUrl: "",
           description: "",
         });
@@ -249,7 +249,7 @@ export default function VendorDashboardPage() {
 
       const data = await res.json();
       if (data.success) {
-        setBankSuccess("Bank and UPI settlement details updated! Customer payments will now route to this UPI ID.");
+        setBankSuccess("Bank and direct UPI settlement details updated.");
         fetchDashboardData();
         setTimeout(() => setBankSuccess(""), 4000);
       }
@@ -260,38 +260,37 @@ export default function VendorDashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-handloom-700 border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[#F7F2E8]">
+        <div className="w-8 h-8 border-2 border-[#722F37] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
-      {/* Top Banner: Guild / Company Switcher */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-handloom-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10 bg-[#F7F2E8]">
+      {/* Top Banner: Company Switcher */}
+      <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <span className="text-xs font-semibold uppercase tracking-wider text-handloom-700 flex items-center gap-1.5">
-            <Building2 className="w-4 h-4 text-handloom-600" /> Artisan Cooperative & Guild Dashboard
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#722F37] flex items-center gap-1.5">
+            <Building2 className="w-3.5 h-3.5" /> Weaving House Workspace
           </span>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-handloom-950 mt-1">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#332B27] mt-1">
             {currentCompany?.name}
           </h1>
-          <p className="text-xs text-gray-500 mt-1">
-            {currentCompany?.city}, {currentCompany?.state} • Direct UPI Account:{" "}
-            <strong className="font-mono text-handloom-900">{currentCompany?.bankDetails.upiId}</strong>
+          <p className="text-xs text-[#665A50] font-light mt-1">
+            Direct UPI Routing VPA: <strong className="font-mono text-[#722F37]">{currentCompany?.bankDetails.upiId}</strong> ({currentCompany?.bankDetails.bankName})
           </p>
         </div>
 
         {/* Switch Society Dropdown */}
-        <div className="space-y-1.5 bg-[#faf6f0] p-3 rounded-2xl border border-handloom-200">
-          <label className="text-[11px] font-bold text-gray-700 block uppercase tracking-wider">
-            Switch Managing Society:
+        <div className="space-y-1.5 bg-[#F7F2E8] p-3 rounded-[6px] border border-[#E5D9C9]">
+          <label className="text-[10px] font-bold text-[#332B27] block uppercase tracking-wider">
+            Switch Partner House:
           </label>
           <select
             value={selectedCompanyId}
             onChange={(e) => setSelectedCompanyId(e.target.value)}
-            className="w-full sm:w-72 px-3 py-2 text-xs bg-white border border-handloom-300 rounded-xl font-medium focus:ring-2 focus:ring-handloom-500 focus:outline-none"
+            className="w-full sm:w-64 px-3 py-1.5 text-xs bg-white border border-[#E5D9C9] rounded-[4px] font-medium focus:outline-none"
           >
             {companies.map((c) => (
               <option key={c.id} value={c.id}>
@@ -304,171 +303,105 @@ export default function VendorDashboardPage() {
 
       {/* KPI Stats Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-handloom-200 shadow-sm">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-gray-500 uppercase">Direct UPI Revenue</span>
-            <div className="p-2 bg-green-50 text-green-700 rounded-lg">
-              <CreditCard className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="font-serif text-3xl font-bold text-handloom-950">
+        <div className="bg-[#FFFFFF] p-6 rounded-[8px] border border-[#E5D9C9] shadow-sm">
+          <span className="text-[10px] font-semibold text-[#665A50] uppercase tracking-wider block mb-1">Direct UPI Revenue</span>
+          <div className="font-serif text-2xl sm:text-3xl font-bold text-[#722F37]">
             ₹{totalRevenue.toLocaleString("en-IN")}
           </div>
-          <span className="text-[11px] text-green-700 font-medium block mt-1">
-            Deposited directly into society bank account
+          <span className="text-[11px] text-[#254C3A] font-medium block mt-1">
+            Deposited directly into house bank account
           </span>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-handloom-200 shadow-sm">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-gray-500 uppercase">Total Orders</span>
-            <div className="p-2 bg-handloom-50 text-handloom-700 rounded-lg">
-              <Package className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="font-serif text-3xl font-bold text-handloom-950">
+        <div className="bg-[#FFFFFF] p-6 rounded-[8px] border border-[#E5D9C9] shadow-sm">
+          <span className="text-[10px] font-semibold text-[#665A50] uppercase tracking-wider block mb-1">Total Orders</span>
+          <div className="font-serif text-2xl sm:text-3xl font-bold text-[#332B27]">
             {companyOrders.length}
           </div>
-          <span className="text-[11px] text-gray-500 block mt-1">
-            Managed & fulfilled by this society
+          <span className="text-[11px] text-[#665A50] font-light block mt-1">
+            Fulfillments assigned to this house
           </span>
         </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-handloom-200 shadow-sm">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-semibold text-gray-500 uppercase">Active Products</span>
-            <div className="p-2 bg-goldenZari-50 text-goldenZari-600 rounded-lg">
-              <Sparkles className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="font-serif text-3xl font-bold text-handloom-950">
+        <div className="bg-[#FFFFFF] p-6 rounded-[8px] border border-[#E5D9C9] shadow-sm">
+          <span className="text-[10px] font-semibold text-[#665A50] uppercase tracking-wider block mb-1">Active Products</span>
+          <div className="font-serif text-2xl sm:text-3xl font-bold text-[#332B27]">
             {companyProducts.length}
           </div>
-          <span className="text-[11px] text-gray-500 block mt-1">
+          <span className="text-[11px] text-[#665A50] font-light block mt-1">
             Live in the intermediate catalog
           </span>
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-handloom-200 gap-4">
+      <div className="flex border-b border-[#E5D9C9] gap-4">
         <button
           onClick={() => setActiveTab("orders")}
-          className={`pb-3 text-sm font-bold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
             activeTab === "orders"
-              ? "border-handloom-800 text-handloom-900"
-              : "border-transparent text-gray-500 hover:text-gray-900"
+              ? "border-[#722F37] text-[#722F37]"
+              : "border-transparent text-[#665A50] hover:text-[#332B27]"
           }`}
         >
           <Truck className="w-4 h-4" />
-          <span>Customer Orders & Tracking ({companyOrders.length})</span>
+          <span>Fulfillments & Checkpoints ({companyOrders.length})</span>
         </button>
 
         <button
           onClick={() => setActiveTab("add-product")}
-          className={`pb-3 text-sm font-bold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
             activeTab === "add-product"
-              ? "border-handloom-800 text-handloom-900"
-              : "border-transparent text-gray-500 hover:text-gray-900"
+              ? "border-[#722F37] text-[#722F37]"
+              : "border-transparent text-[#665A50] hover:text-[#332B27]"
           }`}
         >
           <PlusCircle className="w-4 h-4" />
-          <span>Add New Handloom Product</span>
+          <span>Add New Product</span>
         </button>
 
         <button
           onClick={() => setActiveTab("bank-settings")}
-          className={`pb-3 text-sm font-bold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
             activeTab === "bank-settings"
-              ? "border-handloom-800 text-handloom-900"
-              : "border-transparent text-gray-500 hover:text-gray-900"
+              ? "border-[#722F37] text-[#722F37]"
+              : "border-transparent text-[#665A50] hover:text-[#332B27]"
           }`}
         >
           <CreditCard className="w-4 h-4" />
-          <span>Bank & UPI Routing Settings</span>
+          <span>Direct UPI & Bank Settings</span>
         </button>
       </div>
 
-      {/* TAB 1: Orders & Fulfillment Tracker */}
+      {/* TAB 1: Orders */}
       {activeTab === "orders" && (
-        <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-handloom-200 overflow-hidden shadow-sm">
-            <div className="p-5 bg-[#faf6f0] border-b border-handloom-200 flex items-center justify-between">
-              <div>
-                <h3 className="font-serif text-base font-bold text-handloom-950">
-                  Incoming Orders for {currentCompany?.name}
-                </h3>
-                <p className="text-xs text-gray-500">
-                  Update fulfillment checkpoints and tracking numbers. Changes immediately reflect on the customer’s live tracking page.
-                </p>
-              </div>
+        <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] overflow-hidden shadow-sm">
+          <div className="p-4 bg-[#FAF7F1] border-b border-[#E5D9C9]">
+            <h3 className="font-serif text-sm font-bold text-[#332B27]">
+              Incoming Orders for {currentCompany?.name}
+            </h3>
+          </div>
+
+          {companyOrders.length === 0 ? (
+            <div className="p-12 text-center text-[#665A50] text-xs font-light">
+              No orders received yet for this house.
             </div>
-
-            {companyOrders.length === 0 ? (
-              <div className="p-12 text-center text-gray-500 text-xs">
-                No orders received yet for this society. Place an order on the storefront to test live tracking!
-              </div>
-            ) : (
-              <div className="divide-y divide-gray-100">
-                {companyOrders.map((ord) => (
-                  <div key={ord.id} className="p-6 space-y-4 hover:bg-gray-50/50 transition-colors">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono font-bold text-sm text-handloom-950">
-                          {ord.id}
-                        </span>
-                        <span className="text-xs text-gray-500">
-                          {new Date(ord.createdAt).toLocaleDateString("en-IN", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          })}
-                        </span>
-                        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                          {ord.payment.status}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-handloom-950 px-3 py-1 bg-handloom-100 rounded-full">
-                          Status: {ord.status.replace(/_/g, " ")}
-                        </span>
-                        <Link
-                          href={`/orders/${ord.id}`}
-                          target="_blank"
-                          className="text-xs text-handloom-700 hover:text-handloom-950 flex items-center gap-1 font-semibold"
-                        >
-                          Customer View <ExternalLink className="w-3.5 h-3.5" />
-                        </Link>
-                      </div>
+          ) : (
+            <div className="divide-y divide-[#E5D9C9]/50">
+              {companyOrders.map((ord) => (
+                <div key={ord.id} className="p-5 space-y-3 hover:bg-[#FAF7F1] transition-colors">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono font-bold text-xs text-[#332B27]">{ord.id}</span>
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-[#254C3A]/10 text-[#254C3A]">
+                        {ord.payment.status}
+                      </span>
                     </div>
 
-                    {/* Customer & Item info */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-                      <div className="space-y-0.5">
-                        <span className="text-gray-500 block uppercase text-[10px]">Customer Details</span>
-                        <p className="font-bold text-gray-900">{ord.customer.name}</p>
-                        <p className="text-gray-600">{ord.customer.phone}</p>
-                        <p className="text-gray-600 truncate">{ord.customer.city}, {ord.customer.state}</p>
-                      </div>
-
-                      <div className="space-y-0.5">
-                        <span className="text-gray-500 block uppercase text-[10px]">UPI Bank Payment</span>
-                        <p className="font-bold text-emerald-800">₹{ord.totalAmount.toLocaleString("en-IN")}</p>
-                        <p className="text-gray-600 font-mono">UTR: {ord.payment.transactionRef || "Verified"}</p>
-                        <p className="text-gray-600">UPI: {ord.payment.upiId}</p>
-                      </div>
-
-                      <div className="space-y-0.5">
-                        <span className="text-gray-500 block uppercase text-[10px]">Shipping Details</span>
-                        <p className="font-medium text-gray-900">{ord.shipping.carrier}</p>
-                        <p className="font-mono text-gray-600">AWB: {ord.shipping.trackingNumber}</p>
-                        <p className="text-gray-600">Est. Delivery: {ord.shipping.estimatedDeliveryDate}</p>
-                      </div>
-                    </div>
-
-                    {/* Update Action Button */}
-                    <div className="pt-2 flex justify-end">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-[4px] bg-[#F7F2E8] text-[#722F37] border border-[#E5D9C9]">
+                        {ord.status.replace(/_/g, " ")}
+                      </span>
                       <button
                         onClick={() => {
                           setSelectedOrderToUpdate(ord);
@@ -476,50 +409,65 @@ export default function VendorDashboardPage() {
                           setCarrierName(ord.shipping.carrier);
                           setTrackingAwb(ord.shipping.trackingNumber);
                         }}
-                        className="px-4 py-2 bg-handloom-800 hover:bg-handloom-900 text-white rounded-xl text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5"
+                        className="px-3 py-1 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[6px] text-xs font-semibold flex items-center gap-1 shadow-sm"
                       >
-                        <Truck className="w-3.5 h-3.5 text-goldenZari-400" />
-                        <span>Update Tracking & Checkpoints</span>
+                        <Truck className="w-3.5 h-3.5 text-[#C5A46D]" />
+                        <span>Update Tracking</span>
                       </button>
                     </div>
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-wider text-[#665A50] block">Customer</span>
+                      <p className="font-bold text-[#332B27]">{ord.customer.name}</p>
+                      <p className="text-[#665A50]">{ord.customer.phone}</p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase tracking-wider text-[#665A50] block">Amount Credited</span>
+                      <p className="font-serif font-bold text-[#722F37] text-sm">₹{ord.totalAmount.toLocaleString("en-IN")}</p>
+                      <p className="text-[#665A50] font-mono text-[11px]">{ord.payment.upiId}</p>
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase tracking-wider text-[#665A50] block">Consignment AWB</span>
+                      <p className="font-medium text-[#332B27]">{ord.shipping.carrier}</p>
+                      <p className="font-mono text-[#665A50] text-[11px]">{ord.shipping.trackingNumber}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
-      {/* MODAL: Update Order Fulfillment Checkpoint */}
+      {/* Update Checkpoint Modal */}
       {selectedOrderToUpdate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-5 border border-handloom-200 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-handloom-100 pb-3">
-              <div>
-                <h3 className="font-serif text-lg font-bold text-handloom-950">
-                  Update Order #{selectedOrderToUpdate.id}
-                </h3>
-                <p className="text-xs text-gray-500">Live tracking updates for the customer</p>
-              </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#332B27]/70 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-[#FFFFFF] rounded-[8px] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 border border-[#E5D9C9] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#E5D9C9] pb-3">
+              <h3 className="font-serif text-base font-bold text-[#332B27]">
+                Update Order #{selectedOrderToUpdate.id}
+              </h3>
               <button
                 onClick={() => setSelectedOrderToUpdate(null)}
-                className="text-gray-400 hover:text-gray-600 text-sm font-bold"
+                className="text-[#665A50] hover:text-[#332B27] text-sm font-bold"
               >
                 ✕
               </button>
             </div>
 
-            <form onSubmit={handleUpdateOrderStatus} className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700 block">Fulfillment Stage:</label>
+            <form onSubmit={handleUpdateOrderStatus} className="space-y-3.5">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#332B27] block">Fulfillment Stage:</label>
                 <select
                   value={updateStatus}
                   onChange={(e) => setUpdateStatus(e.target.value as OrderStatus)}
-                  className="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg focus:ring-2 focus:ring-handloom-500 font-semibold"
+                  className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-semibold"
                 >
                   <option value="PAYMENT_CONFIRMED">Payment Confirmed</option>
-                  <option value="PREPARING">Preparing & Quality Inspection (Silk Mark QC)</option>
-                  <option value="DISPATCHED">Dispatched with Courier Carrier</option>
+                  <option value="PREPARING">Preparing & Quality Check</option>
+                  <option value="DISPATCHED">Dispatched with Courier</option>
                   <option value="IN_TRANSIT">In Transit (Hub Checkpoint)</option>
                   <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
                   <option value="DELIVERED">Delivered</option>
@@ -527,58 +475,34 @@ export default function VendorDashboardPage() {
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700 block">Carrier Service:</label>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[#332B27] block">Carrier:</label>
                   <input
                     type="text"
                     value={carrierName}
                     onChange={(e) => setCarrierName(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg"
-                    placeholder="e.g. India Post Speed Post"
+                    className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
                   />
                 </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700 block">Consignment / AWB No:</label>
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[#332B27] block">AWB No:</label>
                   <input
                     type="text"
                     value={trackingAwb}
                     onChange={(e) => setTrackingAwb(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg font-mono"
-                    placeholder="e.g. EM920491820IN"
+                    className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono"
                   />
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700 block">Checkpoint Title:</label>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[#332B27] block">Checkpoint Title:</label>
                 <input
                   type="text"
+                  placeholder="e.g. Package inspected & dispatched"
                   value={timelineTitle}
                   onChange={(e) => setTimelineTitle(e.target.value)}
-                  placeholder="e.g. Passed Silk Mark quality check and packed"
-                  className="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700 block">Checkpoint Location:</label>
-                <input
-                  type="text"
-                  value={timelineLocation}
-                  onChange={(e) => setTimelineLocation(e.target.value)}
-                  placeholder="e.g. Kanchipuram Weaving Facility, Tamil Nadu"
-                  className="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700 block">Checkpoint Description:</label>
-                <textarea
-                  rows={2}
-                  value={timelineDesc}
-                  onChange={(e) => setTimelineDesc(e.target.value)}
-                  placeholder="e.g. Traditional packaging completed. Handed to postal pickup executive."
-                  className="w-full px-3 py-2 text-xs border border-gray-300 rounded-lg"
+                  className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -586,16 +510,16 @@ export default function VendorDashboardPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedOrderToUpdate(null)}
-                  className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg text-xs font-semibold"
+                  className="px-4 py-2 bg-[#F7F2E8] text-[#332B27] rounded-[6px] text-xs font-semibold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdatingOrder}
-                  className="px-5 py-2 bg-handloom-800 hover:bg-handloom-900 text-white rounded-lg text-xs font-semibold shadow flex items-center gap-1.5"
+                  className="px-5 py-2 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[6px] text-xs font-semibold shadow-sm"
                 >
-                  {isUpdatingOrder ? "Saving Checkpoint..." : "Save & Update Live Tracking"}
+                  Save Checkpoint
                 </button>
               </div>
             </form>
@@ -603,45 +527,45 @@ export default function VendorDashboardPage() {
         </div>
       )}
 
-      {/* TAB 2: Add Handloom Product Form */}
+      {/* TAB 2: Add Product */}
       {activeTab === "add-product" && (
-        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-handloom-200 shadow-sm space-y-6">
-          <div>
-            <h3 className="font-serif text-lg font-bold text-handloom-950">
-              List a New Handloom Masterpiece
+        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-6">
+          <div className="border-b border-[#E5D9C9] pb-3">
+            <h3 className="font-serif text-base font-bold text-[#332B27]">
+              List Product under {currentCompany?.name}
             </h3>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Product will be listed under <strong>{currentCompany?.name}</strong> with direct UPI payments directed to <strong>{currentCompany?.bankDetails.upiId}</strong>.
+            <p className="text-xs text-[#665A50] font-light">
+              Customer payments route directly to <strong>{currentCompany?.bankDetails.upiId}</strong>.
             </p>
           </div>
 
           {productSuccess && (
-            <div className="p-3 bg-green-50 border border-green-200 text-green-800 rounded-xl text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
+            <div className="p-3 bg-[#254C3A]/10 border border-[#254C3A]/30 text-[#254C3A] rounded-[6px] text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{productSuccess}</span>
             </div>
           )}
 
-          <form onSubmit={handleAddProduct} className="space-y-5">
+          <form onSubmit={handleAddProduct} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-gray-700">Product Title *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Product Title *</label>
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Handwoven Pure Mulberry Silk Saree with Temple Korvai Zari"
+                  placeholder="e.g. 100% Combed Cotton Jacquard Bedsheet"
                   value={newProduct.title}
                   onChange={(e) => setNewProduct({ ...newProduct, title: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-handloom-500"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Category *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Category *</label>
                 <select
                   value={newProduct.category}
                   onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 >
                   <option value="Bedsheet">Bedsheet</option>
                   <option value="Towels">Towels</option>
@@ -650,219 +574,169 @@ export default function VendorDashboardPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Sub-Category / Craft Style</label>
+                <label className="text-xs font-semibold text-[#332B27]">Sub-Category</label>
                 <input
                   type="text"
-                  placeholder="e.g. Kanchipuram Korvai / Double Ikat"
+                  placeholder="e.g. King Size Double Bedsheet"
                   value={newProduct.subCategory}
                   onChange={(e) => setNewProduct({ ...newProduct, subCategory: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Selling Price (₹) *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Selling Price (₹) *</label>
                 <input
                   type="number"
                   required
-                  placeholder="14500"
+                  placeholder="1299"
                   value={newProduct.price}
                   onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Original MRP (₹)</label>
+                <label className="text-xs font-semibold text-[#332B27]">Original MRP (₹)</label>
                 <input
                   type="number"
-                  placeholder="18000"
+                  placeholder="1899"
                   value={newProduct.originalPrice}
                   onChange={(e) => setNewProduct({ ...newProduct, originalPrice: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Fabric Composition *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Fabric Composition</label>
                 <input
                   type="text"
-                  required
-                  placeholder="100% Pure Mulberry Silk with Silk Mark"
+                  placeholder="100% Pure Combed Cotton"
                   value={newProduct.fabric}
                   onChange={(e) => setNewProduct({ ...newProduct, fabric: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Loom Type *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Dimensions</label>
                 <input
                   type="text"
-                  required
-                  placeholder="Traditional Pit Loom"
-                  value={newProduct.loomType}
-                  onChange={(e) => setNewProduct({ ...newProduct, loomType: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Crafting Time (Days) *</label>
-                <input
-                  type="number"
-                  required
-                  placeholder="18"
-                  value={newProduct.craftTimeDays}
-                  onChange={(e) => setNewProduct({ ...newProduct, craftTimeDays: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
-                />
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Master Weaver / Artisan Name</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Master Weaver S. Arumugam"
-                  value={newProduct.artisanName}
-                  onChange={(e) => setNewProduct({ ...newProduct, artisanName: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                  placeholder="108 x 108 inches"
+                  value={newProduct.dimensions}
+                  onChange={(e) => setNewProduct({ ...newProduct, dimensions: e.target.value })}
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-gray-700">High Resolution Image URL *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Image URL</label>
                 <input
                   type="url"
-                  placeholder="https://images.unsplash.com/photo-..."
+                  placeholder="https://images.unsplash.com/..."
                   value={newProduct.imageUrl}
                   onChange={(e) => setNewProduct({ ...newProduct, imageUrl: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-gray-700">Craft Description</label>
+                <label className="text-xs font-semibold text-[#332B27]">Description</label>
                 <textarea
-                  rows={3}
-                  placeholder="Describe the weaving technique, motif symbolism, dye heritage..."
+                  rows={2}
                   value={newProduct.description}
                   onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end pt-3">
+            <div className="pt-2 flex justify-end">
               <button
                 type="submit"
-                className="px-6 py-3 bg-handloom-800 hover:bg-handloom-900 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-md flex items-center gap-2"
+                className="px-6 py-2.5 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[8px] text-xs uppercase tracking-wider font-semibold shadow-sm flex items-center gap-2"
               >
                 <PlusCircle className="w-4 h-4" />
-                <span>Publish Handloom Product</span>
+                <span>Publish Product</span>
               </button>
             </div>
           </form>
         </div>
       )}
 
-      {/* TAB 3: Bank & UPI Routing Settings */}
+      {/* TAB 3: Bank Settings */}
       {activeTab === "bank-settings" && (
-        <div className="bg-white p-6 sm:p-8 rounded-2xl border border-handloom-200 shadow-sm space-y-6 max-w-2xl">
-          <div>
-            <h3 className="font-serif text-lg font-bold text-handloom-950">
-              Direct UPI Bank Settlement Configuration
+        <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-6 max-w-xl">
+          <div className="border-b border-[#E5D9C9] pb-3">
+            <h3 className="font-serif text-base font-bold text-[#332B27]">
+              Direct Bank Settlement Settings
             </h3>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Whenever a customer purchases products crafted by <strong>{currentCompany?.name}</strong>, customer UPI app payments are dispatched straight to this account.
+            <p className="text-xs text-[#665A50] font-light">
+              Customer payments for {currentCompany?.name} deposit directly into this UPI ID.
             </p>
           </div>
 
           {bankSuccess && (
-            <div className="p-3 bg-green-50 border border-green-200 text-green-800 rounded-xl text-xs flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-green-600 shrink-0" />
+            <div className="p-3 bg-[#254C3A]/10 border border-[#254C3A]/30 text-[#254C3A] rounded-[6px] text-xs flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{bankSuccess}</span>
             </div>
           )}
 
           <form onSubmit={handleSaveBank} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-gray-700 block">
-                Primary UPI ID (VPA) *
-              </label>
+              <label className="text-xs font-semibold text-[#332B27] block">Primary UPI ID (VPA) *</label>
               <input
                 type="text"
                 required
                 value={bankForm.upiId}
                 onChange={(e) => setBankForm({ ...bankForm, upiId: e.target.value })}
-                className="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-xl font-mono focus:ring-2 focus:ring-handloom-500 font-bold"
+                className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono font-bold text-[#722F37]"
               />
-              <span className="text-[11px] text-gray-500 block">
-                e.g. societyname@sbi, weaversguild@upi, 9840123456@pnb
-              </span>
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-gray-700 block">
-                Bank Name & Branch *
-              </label>
+              <label className="text-xs font-semibold text-[#332B27] block">Bank Name *</label>
               <input
                 type="text"
                 required
                 value={bankForm.bankName}
                 onChange={(e) => setBankForm({ ...bankForm, bankName: e.target.value })}
-                className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
+                className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700 block">
-                  Account Number *
-                </label>
+                <label className="text-xs font-semibold text-[#332B27] block">Account Number *</label>
                 <input
                   type="text"
                   required
                   value={bankForm.accountNumber}
                   onChange={(e) => setBankForm({ ...bankForm, accountNumber: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl font-mono"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700 block">
-                  IFSC Code *
-                </label>
+                <label className="text-xs font-semibold text-[#332B27] block">IFSC Code *</label>
                 <input
                   type="text"
                   required
                   value={bankForm.ifsc}
                   onChange={(e) => setBankForm({ ...bankForm, ifsc: e.target.value })}
-                  className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl font-mono uppercase"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono uppercase"
                 />
               </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-gray-700 block">
-                Account Holder / Society Legal Entity Name *
-              </label>
-              <input
-                type="text"
-                required
-                value={bankForm.accountHolderName}
-                onChange={(e) => setBankForm({ ...bankForm, accountHolderName: e.target.value })}
-                className="w-full px-3.5 py-2 text-xs sm:text-sm border border-gray-300 rounded-xl"
-              />
             </div>
 
             <div className="pt-2">
               <button
                 type="submit"
-                className="px-6 py-2.5 bg-handloom-800 hover:bg-handloom-900 text-white rounded-xl text-xs sm:text-sm font-semibold shadow-md flex items-center gap-2"
+                className="px-6 py-2.5 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[8px] text-xs uppercase tracking-wider font-semibold shadow-sm flex items-center gap-2"
               >
                 <Save className="w-4 h-4" />
-                <span>Save Bank & UPI Settings</span>
+                <span>Save Bank Settings</span>
               </button>
             </div>
           </form>

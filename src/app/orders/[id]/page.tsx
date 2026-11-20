@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Order } from "@/types";
 import OrderTracker from "@/components/OrderTracker";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function OrderConfirmationPage() {
   const params = useParams();
@@ -33,35 +33,35 @@ export default function OrderConfirmationPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-handloom-700 border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[#F7F2E8]">
+        <div className="w-8 h-8 border-2 border-[#722F37] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   if (!order) {
     return (
-      <div className="max-w-xl mx-auto py-24 text-center px-4">
-        <h2 className="font-serif text-2xl font-bold text-gray-900">Order Not Found</h2>
-        <p className="text-sm text-gray-500 mt-2">Could not find order #{params.id}.</p>
+      <div className="max-w-xl mx-auto py-24 text-center px-4 bg-[#F7F2E8]">
+        <h2 className="font-serif text-2xl font-bold text-[#332B27]">Order Not Found</h2>
+        <p className="text-xs text-[#665A50] mt-2">Could not locate order #{params.id}.</p>
         <Link
           href="/track-order"
-          className="mt-6 inline-block px-6 py-2.5 bg-handloom-700 text-white rounded-xl text-sm font-semibold hover:bg-handloom-800"
+          className="mt-6 inline-block px-6 py-2.5 bg-[#722F37] text-white rounded-[8px] text-xs uppercase tracking-wider font-semibold"
         >
-          Track another order
+          Track another consignment
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8 bg-[#F7F2E8]">
       <div>
         <Link
           href="/products"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-handloom-800 hover:text-handloom-950 mb-3"
+          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-[#722F37] hover:underline mb-3"
         >
-          <ArrowLeft className="w-4 h-4" /> Return to Catalog
+          <ArrowLeft className="w-3.5 h-3.5" /> Return to Catalog
         </Link>
       </div>
 

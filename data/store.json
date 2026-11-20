@@ -505,6 +505,124 @@
   ],
   "orders": [
     {
+      "id": "ORD-2026-9714",
+      "createdAt": "2026-11-20T06:30:42.911Z",
+      "customer": {
+        "name": "Meera Krishnan",
+        "email": "meera.krishnan@example.com",
+        "phone": "+91 98401 92834",
+        "address": "Flat 302, Palm Grove Apartments, 14th Main Road, Indiranagar",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560038"
+      },
+      "items": [
+        {
+          "productId": "prod-bedsheet-01",
+          "title": "Sri Traders 100% Pure Cotton King Size Bedsheet with 2 Pillow Covers",
+          "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
+          "price": 1299,
+          "quantity": 1,
+          "companyId": "comp-sri-traders",
+          "companyName": "Sri Traders",
+          "companyUpiId": "sritraders@sbi",
+          "companyBankName": "State Bank of India (Karur)"
+        }
+      ],
+      "companyId": "comp-sri-traders",
+      "companyName": "Sri Traders",
+      "totalAmount": 1299,
+      "payment": {
+        "method": "UPI",
+        "upiId": "sritraders@sbi",
+        "recipientName": "Sri Traders Commercial Account",
+        "recipientBank": "State Bank of India (A/C: ...0194)",
+        "status": "VERIFIED",
+        "upiDeepLink": "upi://pay?pa=sritraders@sbi&pn=Sri%20Traders&am=1299&cu=INR&tn=ORD-2026-9714",
+        "transactionRef": "UPI/391284974180/AutoVerified",
+        "paidAt": "2026-11-20T06:30:44.763Z"
+      },
+      "status": "PAYMENT_CONFIRMED",
+      "shipping": {
+        "carrier": "India Post Speed Post",
+        "trackingNumber": "HLM283495437IN",
+        "trackingUrl": "https://www.indiapost.gov.in/",
+        "estimatedDeliveryDate": "2026-11-24"
+      },
+      "timeline": [
+        {
+          "status": "PAYMENT_CONFIRMED",
+          "title": "Direct UPI Payment Credited",
+          "description": "Payment of ₹1,299 confirmed to Sri Traders Commercial Account (sritraders@sbi). UTR: UPI/391284974180/AutoVerified",
+          "location": "State Bank of India (A/C: ...0194)",
+          "timestamp": "20 Nov 2026, 12:00 pm",
+          "completed": true
+        },
+        {
+          "status": "PAYMENT_PENDING",
+          "title": "Order Initiated - Direct UPI Payment Requested",
+          "description": "Awaiting direct UPI payment of ₹1,299 to Sri Traders UPI ID: sritraders@sbi.",
+          "location": "Payment Gateway",
+          "timestamp": "20 Nov 2026, 12:00 pm",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": "ORD-2026-1967",
+      "createdAt": "2026-11-20T06:28:38.614Z",
+      "customer": {
+        "name": "Meera Krishnan",
+        "email": "meera.krishnan@example.com",
+        "phone": "+91 98401 92834",
+        "address": "Flat 302, Palm Grove Apartments, 14th Main Road, Indiranagar",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560038"
+      },
+      "items": [
+        {
+          "productId": "prod-bedsheet-01",
+          "title": "Sri Traders 100% Pure Cotton King Size Bedsheet with 2 Pillow Covers",
+          "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
+          "price": 1299,
+          "quantity": 1,
+          "companyId": "comp-sri-traders",
+          "companyName": "Sri Traders",
+          "companyUpiId": "sritraders@sbi",
+          "companyBankName": "State Bank of India (Karur)"
+        }
+      ],
+      "companyId": "comp-sri-traders",
+      "companyName": "Sri Traders",
+      "totalAmount": 1299,
+      "payment": {
+        "method": "UPI",
+        "upiId": "sritraders@sbi",
+        "recipientName": "Sri Traders Commercial Account",
+        "recipientBank": "State Bank of India (A/C: ...0194)",
+        "status": "PENDING",
+        "upiDeepLink": "upi://pay?pa=sritraders@sbi&pn=Sri%20Traders&am=1299&cu=INR&tn=ORD-2026-1967"
+      },
+      "status": "PAYMENT_PENDING",
+      "shipping": {
+        "carrier": "India Post Speed Post",
+        "trackingNumber": "HLM728675981IN",
+        "trackingUrl": "https://www.indiapost.gov.in/",
+        "estimatedDeliveryDate": "2026-11-24"
+      },
+      "timeline": [
+        {
+          "status": "PAYMENT_PENDING",
+          "title": "Order Initiated - Direct UPI Payment Requested",
+          "description": "Awaiting direct UPI payment of ₹1,299 to Sri Traders UPI ID: sritraders@sbi.",
+          "location": "Payment Gateway",
+          "timestamp": "20 Nov 2026, 11:58 am",
+          "completed": true
+        }
+      ]
+    },
+    {
       "id": "ORD-2026-7961",
       "createdAt": "2026-11-20T06:20:10.052Z",
       "customer": {

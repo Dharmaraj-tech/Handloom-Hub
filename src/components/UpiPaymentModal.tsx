@@ -11,8 +11,6 @@ import {
   CreditCard,
   ShieldCheck,
   ExternalLink,
-  ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import confetti from "canvas-confetti";
 import { useRouter } from "next/navigation";
@@ -49,7 +47,6 @@ export default function UpiPaymentModal({
 
   if (!isOpen) return null;
 
-  // Standard Indian UPI Deep Link
   const encodedName = encodeURIComponent(companyName.slice(0, 30));
   const upiDeepLink = `upi://pay?pa=${companyUpiId}&pn=${encodedName}&am=${totalAmount}&cu=INR&tn=Order_${orderId}`;
 
@@ -79,10 +76,10 @@ export default function UpiPaymentModal({
       if (data.success) {
         setPaymentSuccess(true);
         confetti({
-          particleCount: 100,
-          spread: 70,
+          particleCount: 80,
+          spread: 60,
           origin: { y: 0.6 },
-          colors: ["#d97d44", "#c98b18", "#1e3a5f", "#22c55e"],
+          colors: ["#722F37", "#C5A46D", "#254C3A"],
         });
 
         if (onPaymentSuccess) {
@@ -91,7 +88,7 @@ export default function UpiPaymentModal({
 
         setTimeout(() => {
           router.push(`/orders/${orderId}`);
-        }, 1800);
+        }, 1600);
       } else {
         setErrorMsg(data.message || "Verification failed. Please retry.");
       }
@@ -104,24 +101,24 @@ export default function UpiPaymentModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white rounded-2xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-handloom-200">
-        {/* Header */}
-        <div className="bg-gradient-to-r from-handloom-900 to-handloom-800 text-white p-5 rounded-t-2xl flex items-center justify-between">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#332B27]/70 backdrop-blur-sm animate-fadeIn">
+      <div className="bg-[#FFFFFF] rounded-[8px] max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E5D9C9]">
+        {/* Header in Heritage Burgundy */}
+        <div className="bg-[#722F37] text-white p-5 rounded-t-[8px] flex items-center justify-between border-b border-[#5e262c]">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-goldenZari-500/20 border border-goldenZari-400 flex items-center justify-center text-goldenZari-400">
+            <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#C5A46D]">
               <CreditCard className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-serif text-lg font-bold">Direct UPI Payment</h3>
-              <p className="text-xs text-handloom-200">
+              <h3 className="font-serif text-base font-bold text-white tracking-wide">Direct UPI Payment</h3>
+              <p className="text-[11px] text-[#E8DDCC] font-light">
                 Order #{orderId} • Funds route directly to Weavers Bank
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-handloom-300 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+            className="text-[#E8DDCC] hover:text-white p-1 rounded hover:bg-white/10 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -129,67 +126,67 @@ export default function UpiPaymentModal({
 
         {paymentSuccess ? (
           <div className="p-8 text-center space-y-4">
-            <div className="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto animate-bounce">
-              <CheckCircle2 className="w-10 h-10" />
+            <div className="w-14 h-14 bg-[#254C3A]/10 text-[#254C3A] rounded-full flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h4 className="text-2xl font-bold text-gray-900 font-serif">
-              Payment Credited to Weavers!
+            <h4 className="text-xl font-bold text-[#332B27] font-serif">
+              Payment Credited Directly
             </h4>
-            <p className="text-sm text-gray-600 max-w-sm mx-auto">
+            <p className="text-xs text-[#665A50] font-light max-w-sm mx-auto">
               ₹{totalAmount.toLocaleString("en-IN")} has been deposited directly into{" "}
               <strong>{companyName}</strong>’s bank account.
             </p>
-            <div className="p-4 bg-[#fdf8f4] rounded-xl border border-handloom-200 text-xs text-left space-y-1">
-              <p className="text-gray-500">Transaction Status: <span className="font-semibold text-green-600">VERIFIED</span></p>
-              <p className="text-gray-500">Beneficiary: <span className="font-semibold text-gray-800">{companyName}</span></p>
-              <p className="text-gray-500">Bank Account: <span className="font-semibold text-gray-800">{companyBankName}</span></p>
-              <p className="text-gray-500">Beneficiary UPI: <span className="font-semibold text-gray-800">{companyUpiId}</span></p>
+            <div className="p-3.5 bg-[#F7F2E8] rounded-[6px] border border-[#E5D9C9] text-xs text-left space-y-1">
+              <p className="text-[#665A50]">Status: <span className="font-semibold text-[#254C3A]">VERIFIED</span></p>
+              <p className="text-[#665A50]">Beneficiary: <span className="font-semibold text-[#332B27]">{companyName}</span></p>
+              <p className="text-[#665A50]">Bank: <span className="font-semibold text-[#332B27]">{companyBankName}</span></p>
+              <p className="text-[#665A50]">UPI ID: <span className="font-mono font-semibold text-[#722F37]">{companyUpiId}</span></p>
             </div>
-            <p className="text-xs text-gray-500 animate-pulse">
-              Redirecting to your live order tracking timeline...
+            <p className="text-[11px] text-[#665A50] animate-pulse">
+              Redirecting to live consignment tracking...
             </p>
           </div>
         ) : (
           <div className="p-6 space-y-5">
-            {/* Recipient Artisan Society Card */}
-            <div className="bg-[#fdf8f4] border border-handloom-200 rounded-xl p-4 space-y-2">
+            {/* Beneficiary Card */}
+            <div className="bg-[#F7F2E8] border border-[#E5D9C9] rounded-[6px] p-4 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs uppercase tracking-wider font-semibold text-handloom-700 flex items-center gap-1.5">
-                  <Building2 className="w-4 h-4 text-handloom-600" /> Beneficiary Weaving Society
+                <span className="text-[10px] uppercase tracking-wider font-semibold text-[#665A50] flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-[#722F37]" /> Beneficiary House
                 </span>
-                <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Verified Account
+                <span className="text-[10px] bg-[#FFFFFF] text-[#254C3A] px-2 py-0.5 rounded-[4px] font-semibold border border-[#E5D9C9]">
+                  Verified Account
                 </span>
               </div>
               <div>
-                <h4 className="font-semibold text-handloom-950 text-base">
+                <h4 className="font-serif text-sm font-bold text-[#332B27]">
                   {recipientName || companyName}
                 </h4>
-                <p className="text-xs text-gray-600">
-                  Bank: <span className="font-medium text-gray-800">{companyBankName}</span>
+                <p className="text-xs text-[#665A50] font-light">
+                  Bank: <span className="font-medium text-[#332B27]">{companyBankName}</span>
                 </p>
               </div>
 
               {/* UPI ID with Copy Button */}
-              <div className="pt-2 border-t border-handloom-200 flex items-center justify-between">
+              <div className="pt-2 border-t border-[#E5D9C9] flex items-center justify-between">
                 <div>
-                  <span className="text-[11px] text-gray-500 block">Direct UPI ID:</span>
-                  <span className="text-sm font-mono font-bold text-handloom-900 select-all">
+                  <span className="text-[10px] text-[#665A50] block">Direct UPI ID:</span>
+                  <span className="text-xs font-mono font-bold text-[#722F37] select-all">
                     {companyUpiId}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={copyToClipboard}
-                  className="flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-handloom-700 bg-white border border-handloom-300 rounded-lg hover:bg-handloom-50 transition-colors shadow-sm"
+                  className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#332B27] bg-[#FFFFFF] border border-[#E5D9C9] rounded-[4px] hover:bg-[#F7F2E8] transition-colors"
                 >
                   {copiedUpi ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-green-600" /> Copied
+                      <Check className="w-3 h-3 text-[#254C3A]" /> Copied
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5" /> Copy UPI
+                      <Copy className="w-3 h-3" /> Copy
                     </>
                   )}
                 </button>
@@ -197,54 +194,53 @@ export default function UpiPaymentModal({
             </div>
 
             {/* Amount Banner */}
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-center justify-between">
+            <div className="bg-[#FAF7F1] border border-[#E5D9C9] rounded-[6px] p-3 flex items-center justify-between">
               <div>
-                <span className="text-xs text-amber-800 block">Total Amount to Pay</span>
-                <span className="text-2xl font-bold text-amber-950 font-serif">
+                <span className="text-[10px] uppercase tracking-wider text-[#665A50] block">Payable to Weavers</span>
+                <span className="text-xl font-serif font-bold text-[#722F37]">
                   ₹{totalAmount.toLocaleString("en-IN")}
                 </span>
               </div>
-              <span className="text-xs text-amber-700 bg-amber-100/80 px-2.5 py-1 rounded-md font-medium">
-                No Extra Convenience Fees
+              <span className="text-[10px] font-medium text-[#254C3A] bg-[#FFFFFF] px-2 py-0.5 rounded border border-[#E5D9C9]">
+                Zero Convenience Fee
               </span>
             </div>
 
-            {/* Dynamic QR Code Section */}
-            <div className="text-center bg-white p-4 rounded-xl border border-gray-200 shadow-inner flex flex-col items-center">
-              <p className="text-xs font-medium text-gray-700 mb-2.5">
-                Scan with Any UPI App (Google Pay, PhonePe, Paytm, BHIM)
+            {/* Dynamic QR Code */}
+            <div className="text-center bg-[#FFFFFF] p-4 rounded-[6px] border border-[#E5D9C9] flex flex-col items-center">
+              <p className="text-xs font-medium text-[#332B27] mb-2.5">
+                Scan with Any UPI App (GPay, PhonePe, Paytm, BHIM)
               </p>
-              <div className="p-3 bg-white border-2 border-dashed border-handloom-400 rounded-xl shadow-sm">
+              <div className="p-2.5 bg-white border border-[#E5D9C9] rounded-[6px] shadow-sm">
                 <QRCodeSVG
                   value={upiDeepLink}
-                  size={190}
+                  size={175}
                   level="H"
                   includeMargin={false}
                 />
               </div>
 
-              {/* Supported UPI App Logos / Names */}
-              <div className="flex flex-wrap items-center justify-center gap-2 mt-3 text-[11px] text-gray-600 font-medium">
-                <span className="px-2 py-0.5 bg-gray-100 rounded border border-gray-200">GPay</span>
-                <span className="px-2 py-0.5 bg-gray-100 rounded border border-gray-200">PhonePe</span>
-                <span className="px-2 py-0.5 bg-gray-100 rounded border border-gray-200">Paytm</span>
-                <span className="px-2 py-0.5 bg-gray-100 rounded border border-gray-200">BHIM UPI</span>
-                <span className="px-2 py-0.5 bg-gray-100 rounded border border-gray-200">Any Bank App</span>
+              <div className="flex flex-wrap items-center justify-center gap-1.5 mt-3 text-[10px] text-[#665A50] font-medium">
+                <span className="px-2 py-0.5 bg-[#F7F2E8] rounded border border-[#E5D9C9]">GPay</span>
+                <span className="px-2 py-0.5 bg-[#F7F2E8] rounded border border-[#E5D9C9]">PhonePe</span>
+                <span className="px-2 py-0.5 bg-[#F7F2E8] rounded border border-[#E5D9C9]">Paytm</span>
+                <span className="px-2 py-0.5 bg-[#F7F2E8] rounded border border-[#E5D9C9]">BHIM</span>
+                <span className="px-2 py-0.5 bg-[#F7F2E8] rounded border border-[#E5D9C9]">Any Bank UPI</span>
               </div>
             </div>
 
             {/* Mobile Direct Pay Button */}
             <a
               href={upiDeepLink}
-              className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-handloom-700 hover:bg-handloom-800 text-white rounded-xl font-semibold text-sm shadow-md hover:shadow-lg transition-all"
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[8px] font-semibold text-xs uppercase tracking-wider transition-all"
             >
-              <span>Pay with UPI App on This Device</span>
-              <ExternalLink className="w-4 h-4" />
+              <span>Pay with UPI App on Mobile</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
 
             {/* Payment Confirmation / UTR Entry */}
-            <div className="border-t border-gray-200 pt-4 space-y-3">
-              <label className="block text-xs font-semibold text-gray-700">
+            <div className="border-t border-[#E5D9C9] pt-3.5 space-y-2.5">
+              <label className="block text-xs font-semibold text-[#332B27]">
                 After paying, enter UPI Reference ID / UTR (or leave blank to auto-verify):
               </label>
               <input
@@ -252,7 +248,7 @@ export default function UpiPaymentModal({
                 placeholder="e.g. 423984019284"
                 value={utrNumber}
                 onChange={(e) => setUtrNumber(e.target.value)}
-                className="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-handloom-500 focus:outline-none font-mono"
+                className="w-full px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none font-mono"
               />
 
               {errorMsg && (
@@ -263,17 +259,14 @@ export default function UpiPaymentModal({
                 type="button"
                 onClick={handleVerifyPayment}
                 disabled={isVerifying}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-green-600 hover:bg-green-700 text-white rounded-xl font-semibold text-sm shadow transition-all disabled:opacity-60"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#254C3A] hover:bg-[#1a3528] text-white rounded-[8px] font-semibold text-xs uppercase tracking-wider transition-all disabled:opacity-60"
               >
                 {isVerifying ? (
-                  <span className="flex items-center gap-2">
-                    <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                    Verifying with Weavers Bank...
-                  </span>
+                  <span>Verifying with Beneficiary Bank...</span>
                 ) : (
                   <>
                     <CheckCircle2 className="w-4 h-4" />
-                    <span>I Have Paid — Confirm & Track Order</span>
+                    <span>I Have Paid — Confirm & Track Consignment</span>
                   </>
                 )}
               </button>

@@ -9,8 +9,7 @@ import {
   ArrowRight,
   Building2,
   Lock,
-  Layers,
-  Search,
+  Sparkles,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -22,251 +21,329 @@ export default function HomePage() {
   const floorMats = products.filter((p) => p.category === "Floor mat");
 
   return (
-    <div className="space-y-14 sm:space-y-20 pb-20">
-      {/* Clean, Classic Hero Section */}
-      <section className="bg-white border-b border-handloom-200/80 py-12 sm:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-handloom-100 text-handloom-900 text-xs font-semibold border border-handloom-300">
-              <Building2 className="w-3.5 h-3.5 text-handloom-700" />
-              <span>Sri Traders • Intermediate Textile Marketplace</span>
+    <div className="space-y-20 sm:space-y-28 pb-24 bg-[#F7F2E8]">
+      {/* 1. Large Editorial Hero Section */}
+      <section className="relative overflow-hidden border-b border-[#E5D9C9]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            {/* Left Editorial Copy (7 cols) */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[6px] bg-[#E8DDCC]/70 border border-[#E5D9C9] text-xs font-medium text-[#332B27]">
+                <span className="w-2 h-2 rounded-full bg-[#722F37]"></span>
+                <span className="tracking-[0.1em] uppercase text-[11px] font-semibold">
+                  Direct Multi-Vendor Handloom House
+                </span>
+              </div>
+
+              {/* Exact Prompt Headline & Subheading */}
+              <h1 className="font-serif text-4xl sm:text-6xl font-normal text-[#332B27] tracking-tight leading-[1.12]">
+                Woven with Tradition.
+                <span className="block italic text-[#722F37] font-serif">
+                  Made for Generations.
+                </span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#665A50] font-light leading-relaxed max-w-xl">
+                Discover India's finest handloom creations, woven with craftsmanship and heritage. Sri Traders intermediate platform directs 100% of your payments straight into the bank accounts of <strong>AKM Textiles</strong>, <strong>ABC Textiles</strong>, <strong>Sri Traders</strong>, and <strong>Pranav Impex</strong>.
+              </p>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4 pt-4">
+                <Link
+                  href="/products"
+                  className="px-8 py-3.5 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[8px] text-xs uppercase tracking-[0.14em] font-semibold transition-all shadow-sm flex items-center gap-2 group"
+                >
+                  <span>Explore Collection</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+
+                <Link
+                  href="/track-order"
+                  className="px-6 py-3.5 bg-[#F7F2E8] hover:bg-[#E8DDCC] text-[#722F37] border border-[#722F37] rounded-[8px] text-xs uppercase tracking-[0.14em] font-semibold transition-all flex items-center gap-2"
+                >
+                  <Truck className="w-3.5 h-3.5" />
+                  <span>Track Consignment</span>
+                </Link>
+              </div>
+
+              {/* Trust Indicators */}
+              <div className="pt-8 border-t border-[#E5D9C9] grid grid-cols-3 gap-6 max-w-lg">
+                <div>
+                  <div className="font-serif text-xl sm:text-2xl font-bold text-[#332B27]">100%</div>
+                  <div className="text-[11px] text-[#665A50] uppercase tracking-wider font-light mt-0.5">
+                    Direct UPI Settlements
+                  </div>
+                </div>
+                <div>
+                  <div className="font-serif text-xl sm:text-2xl font-bold text-[#332B27]">3 Clusters</div>
+                  <div className="text-[11px] text-[#665A50] uppercase tracking-wider font-light mt-0.5">
+                    Karur, Salem, Solapur
+                  </div>
+                </div>
+                <div>
+                  <div className="font-serif text-xl sm:text-2xl font-bold text-[#332B27]">Real-Time</div>
+                  <div className="text-[11px] text-[#665A50] uppercase tracking-wider font-light mt-0.5">
+                    Postal & Air Cargo Track
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-handloom-950 tracking-tight leading-[1.15]">
-              Classic Handlooms & Home Textiles.
-              <span className="block text-handloom-700 font-normal">
-                Direct to Company Bank Accounts via UPI.
-              </span>
-            </h1>
-
-            <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-2xl">
-              Sri Traders connects certified manufacturers — <strong>AKM Textiles</strong>, <strong>ABC Textiles</strong>, <strong>Sri Traders</strong>, and <strong>Pranav Impex</strong>. When you order Bedsheets, Towels, or Floor Mats, your money routes directly into that specific company's verified bank account via UPI, with real-time consignment tracking.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/products"
-                className="px-6 py-3 bg-handloom-900 hover:bg-black text-white rounded-xl text-xs sm:text-sm font-semibold transition-all shadow-md flex items-center gap-2"
-              >
-                <span>View Full Catalog</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/track-order"
-                className="px-5 py-3 bg-[#faf6f0] hover:bg-handloom-100 text-handloom-950 border border-handloom-300 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-2"
-              >
-                <Truck className="w-4 h-4 text-handloom-700" />
-                <span>Track Consignment</span>
-              </Link>
-              <Link
-                href="/admin"
-                className="px-4 py-3 text-xs sm:text-sm font-semibold text-gray-700 hover:text-black flex items-center gap-1.5"
-              >
-                <Lock className="w-3.5 h-3.5" />
-                <span>Admin Portal</span>
-              </Link>
+            {/* Right Large Editorial Indian Textile Photography (5 cols) */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative aspect-[3/4] rounded-[8px] overflow-hidden border border-[#E5D9C9] bg-[#E8DDCC] shadow-sm">
+                <img
+                  src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=1000&q=80"
+                  alt="Traditional Indian Handloom Textile"
+                  className="w-full h-full object-cover"
+                />
+                {/* Subtle Overlay Badge */}
+                <div className="absolute bottom-4 inset-x-4 bg-[#FFFFFF]/95 backdrop-blur-md p-4 rounded-[8px] border border-[#E5D9C9]">
+                  <div className="flex items-center justify-between text-xs">
+                    <div>
+                      <span className="text-[10px] tracking-wider uppercase text-[#665A50] font-medium block">
+                        Featured Craftsmanship
+                      </span>
+                      <span className="font-serif font-bold text-[#332B27]">
+                        King Size Combed Cotton Weave
+                      </span>
+                    </div>
+                    <span className="font-serif font-bold text-[#722F37] text-sm">
+                      ₹1,299
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* The 3 Core Product Categories */}
+      {/* 2. The 3 Core Product Categories in Editorial Styling */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-6">
-          <span className="text-xs uppercase tracking-widest font-semibold text-handloom-700">
-            Product Line
-          </span>
-          <h2 className="font-serif text-2xl font-bold text-handloom-950 mt-0.5">
-            Select by Category
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Link
-            href="/products?category=Bedsheet"
-            className="group bg-white p-6 rounded-2xl border border-handloom-200 hover:border-handloom-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-          >
-            <div>
-              <div className="aspect-[16/9] rounded-xl overflow-hidden bg-handloom-50 mb-4">
-                <img
-                  src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=600&q=80"
-                  alt="Bedsheets"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <h3 className="font-serif text-lg font-bold text-handloom-950 group-hover:text-handloom-700 transition-colors">
-                Bedsheets
-              </h3>
-              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                100% Cotton King/Queen Size, Jacquard weaves, and 300 TC Luxury Sateen Stripes.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-gray-100 mt-4 flex items-center justify-between text-xs font-semibold text-handloom-800">
-              <span>{bedsheets.length} Products</span>
-              <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </div>
-          </Link>
-
-          <Link
-            href="/products?category=Towels"
-            className="group bg-white p-6 rounded-2xl border border-handloom-200 hover:border-handloom-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-          >
-            <div>
-              <div className="aspect-[16/9] rounded-xl overflow-hidden bg-handloom-50 mb-4">
-                <img
-                  src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=600&q=80"
-                  alt="Towels"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <h3 className="font-serif text-lg font-bold text-handloom-950 group-hover:text-handloom-700 transition-colors">
-                Towels
-              </h3>
-              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                Plush 600-700 GSM Terry Bath Sheets, Honeycomb Waffle Towels, and Yarn-Dyed Handloom Cotton.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-gray-100 mt-4 flex items-center justify-between text-xs font-semibold text-handloom-800">
-              <span>{towels.length} Products</span>
-              <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </div>
-          </Link>
-
-          <Link
-            href="/products?category=Floor mat"
-            className="group bg-white p-6 rounded-2xl border border-handloom-200 hover:border-handloom-400 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-          >
-            <div>
-              <div className="aspect-[16/9] rounded-xl overflow-hidden bg-handloom-50 mb-4">
-                <img
-                  src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=600&q=80"
-                  alt="Floor Mats"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <h3 className="font-serif text-lg font-bold text-handloom-950 group-hover:text-handloom-700 transition-colors">
-                Floor Mats
-              </h3>
-              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                Thick Anti-Skid Cotton Chenille, Hand-Braided Golden Jute, and High-Density Microfiber Runners.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-gray-100 mt-4 flex items-center justify-between text-xs font-semibold text-handloom-800">
-              <span>{floorMats.length} Products</span>
-              <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
-            </div>
-          </Link>
-        </div>
-      </section>
-
-      {/* Partner Companies (AKM Textiles, ABC Textiles, Sri Traders, Pranav Impex) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-[#E5D9C9]">
           <div>
-            <span className="text-xs uppercase tracking-widest font-semibold text-handloom-700">
-              Suppliers & Direct Settlement
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#722F37]">
+              Curated Collections
             </span>
-            <h2 className="font-serif text-2xl font-bold text-handloom-950 mt-0.5">
-              The 4 Participating Companies
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#332B27] mt-1">
+              Select by Textile Discipline
             </h2>
           </div>
           <Link
-            href="/companies"
-            className="text-xs font-semibold text-handloom-800 hover:text-black flex items-center gap-1"
+            href="/products"
+            className="text-xs uppercase tracking-[0.14em] font-semibold text-[#722F37] hover:text-[#5e262c] flex items-center gap-1"
           >
-            <span>View All Details</span>
+            <span>View All Collections</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Bedsheet Card */}
+          <Link
+            href="/products?category=Bedsheet"
+            className="group bg-[#FFFFFF] rounded-[8px] overflow-hidden border border-[#E5D9C9] hover:border-[#C5A46D] transition-all flex flex-col justify-between"
+          >
+            <div className="aspect-[4/3] overflow-hidden bg-[#F7F2E8]">
+              <img
+                src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80"
+                alt="Bedsheets"
+                className="w-full h-full object-cover editorial-img-zoom"
+              />
+            </div>
+            <div className="p-6">
+              <span className="text-[10px] tracking-wider uppercase text-[#C5A46D] font-semibold block mb-1">
+                01 • Bedding
+              </span>
+              <h3 className="font-serif text-xl font-semibold text-[#332B27] group-hover:text-[#722F37] transition-colors">
+                Bedsheets
+              </h3>
+              <p className="text-xs text-[#665A50] font-light mt-1.5 leading-relaxed">
+                Pure cotton king-size double bedsheets, sateen weaves, and traditional Dabu resist-dyed patterns.
+              </p>
+              <div className="pt-4 border-t border-[#E5D9C9]/60 mt-4 flex items-center justify-between text-xs text-[#722F37] font-semibold">
+                <span>{bedsheets.length} Products</span>
+                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </div>
+          </Link>
+
+          {/* Towels Card */}
+          <Link
+            href="/products?category=Towels"
+            className="group bg-[#FFFFFF] rounded-[8px] overflow-hidden border border-[#E5D9C9] hover:border-[#C5A46D] transition-all flex flex-col justify-between"
+          >
+            <div className="aspect-[4/3] overflow-hidden bg-[#F7F2E8]">
+              <img
+                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80"
+                alt="Towels"
+                className="w-full h-full object-cover editorial-img-zoom"
+              />
+            </div>
+            <div className="p-6">
+              <span className="text-[10px] tracking-wider uppercase text-[#C5A46D] font-semibold block mb-1">
+                02 • Bath Linens
+              </span>
+              <h3 className="font-serif text-xl font-semibold text-[#332B27] group-hover:text-[#722F37] transition-colors">
+                Towels
+              </h3>
+              <p className="text-xs text-[#665A50] font-light mt-1.5 leading-relaxed">
+                600-700 GSM plush zero-twist terry bath sheets, fast-dry honeycomb waffle weaves, and yarn-dyed stripes.
+              </p>
+              <div className="pt-4 border-t border-[#E5D9C9]/60 mt-4 flex items-center justify-between text-xs text-[#722F37] font-semibold">
+                <span>{towels.length} Products</span>
+                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </div>
+          </Link>
+
+          {/* Floor Mats Card */}
+          <Link
+            href="/products?category=Floor mat"
+            className="group bg-[#FFFFFF] rounded-[8px] overflow-hidden border border-[#E5D9C9] hover:border-[#C5A46D] transition-all flex flex-col justify-between"
+          >
+            <div className="aspect-[4/3] overflow-hidden bg-[#F7F2E8]">
+              <img
+                src="https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=700&q=80"
+                alt="Floor Mats"
+                className="w-full h-full object-cover editorial-img-zoom"
+              />
+            </div>
+            <div className="p-6">
+              <span className="text-[10px] tracking-wider uppercase text-[#C5A46D] font-semibold block mb-1">
+                03 • Floor Furnishings
+              </span>
+              <h3 className="font-serif text-xl font-semibold text-[#332B27] group-hover:text-[#722F37] transition-colors">
+                Floor Mats
+              </h3>
+              <p className="text-xs text-[#665A50] font-light mt-1.5 leading-relaxed">
+                Non-slip thick cotton chenille, hand-braided golden jute, and high-density bedside runner mats.
+              </p>
+              <div className="pt-4 border-t border-[#E5D9C9]/60 mt-4 flex items-center justify-between text-xs text-[#722F37] font-semibold">
+                <span>{floorMats.length} Products</span>
+                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </div>
+          </Link>
+        </div>
+      </section>
+
+      {/* 3. The 4 Participating Companies with Direct Bank UPI Accounts */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-[#E5D9C9]">
+          <div>
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#722F37]">
+              Participating Weaving Houses
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#332B27] mt-1">
+              Direct Settlement Partners
+            </h2>
+          </div>
+          <Link
+            href="/companies"
+            className="text-xs uppercase tracking-[0.14em] font-semibold text-[#722F37] hover:text-[#5e262c] flex items-center gap-1"
+          >
+            <span>Learn About All Houses</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {companies.map((c) => (
             <div
               key={c.id}
-              className={`p-5 rounded-2xl border transition-all ${
+              className={`p-6 rounded-[8px] border transition-all ${
                 c.id === "comp-sri-traders"
-                  ? "bg-[#faf6f0] border-handloom-400 ring-1 ring-handloom-400/30"
-                  : "bg-white border-handloom-200 hover:border-handloom-300 shadow-sm"
+                  ? "bg-[#FFFFFF] border-[#C5A46D] ring-1 ring-[#C5A46D]/30"
+                  : "bg-[#FFFFFF] border-[#E5D9C9] hover:border-[#C5A46D]"
               }`}
             >
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-gray-900 line-clamp-1">{c.name}</span>
+                <span className="font-serif text-base font-bold text-[#332B27] truncate">
+                  {c.name}
+                </span>
                 {c.id === "comp-sri-traders" && (
-                  <span className="text-[10px] bg-handloom-200 text-handloom-900 px-1.5 py-0.5 rounded font-bold">
-                    Primary
+                  <span className="text-[10px] tracking-wider uppercase font-semibold bg-[#722F37] text-white px-2 py-0.5 rounded-[4px]">
+                    Central Hub
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-gray-500 line-clamp-2 leading-relaxed mb-3">
+              <p className="text-xs text-[#665A50] font-light line-clamp-2 leading-relaxed mb-4">
                 {c.tagline}
               </p>
-              <div className="bg-white p-2.5 rounded-xl border border-gray-200 text-[11px] space-y-1">
-                <div className="text-gray-500 text-[10px]">Direct UPI Account:</div>
-                <div className="font-mono font-bold text-handloom-900 select-all truncate">
+              <div className="p-3 bg-[#F7F2E8] rounded-[6px] border border-[#E5D9C9] space-y-1 text-xs">
+                <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">
+                  Direct UPI Account
+                </span>
+                <span className="font-mono font-bold text-[#722F37] block truncate select-all">
                   {c.bankDetails.upiId}
-                </div>
-                <div className="text-[10px] text-gray-600 truncate">{c.bankDetails.bankName}</div>
+                </span>
+                <span className="text-[11px] text-[#665A50] font-light block truncate">
+                  {c.bankDetails.bankName}
+                </span>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Featured Products */}
+      {/* 4. Featured Product Grid (4 Columns Desktop, 2 Columns Mobile) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-[#E5D9C9]">
           <div>
-            <span className="text-xs uppercase tracking-widest font-semibold text-handloom-700">
-              Textile Catalog
+            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-[#722F37]">
+              Handloom Collection
             </span>
-            <h2 className="font-serif text-2xl font-bold text-handloom-950 mt-0.5">
-              Featured Handloom Products
+            <h2 className="font-serif text-2xl sm:text-3xl font-normal text-[#332B27] mt-1">
+              Curated Textile Masterpieces
             </h2>
           </div>
           <Link
             href="/products"
-            className="text-xs font-semibold text-handloom-800 hover:text-black flex items-center gap-1"
+            className="text-xs uppercase tracking-[0.14em] font-semibold text-[#722F37] hover:text-[#5e262c] flex items-center gap-1"
           >
-            <span>Explore All ({products.length})</span>
+            <span>Explore Entire Catalog ({products.length})</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 4-Column Desktop, 2-Column Mobile Grid as specified */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {products.slice(0, 8).map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       </section>
 
-      {/* Quick Consignment Tracking Bar */}
+      {/* 5. Minimal Editorial Tracking Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-handloom-950 rounded-2xl p-6 sm:p-8 text-white shadow-lg">
+        <div className="bg-[#332B27] rounded-[8px] p-8 sm:p-12 text-[#F7F2E8] border border-[#433A35]">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/10 text-goldenZari-400 text-xs font-semibold">
-              <Truck className="w-3.5 h-3.5" /> Live Consignment Tracker
-            </div>
-            <h3 className="font-serif text-xl sm:text-2xl font-bold">
+            <span className="text-[11px] uppercase tracking-[0.18em] text-[#C5A46D] font-semibold block">
+              Consignment Tracking
+            </span>
+            <h3 className="font-serif text-2xl sm:text-3xl font-normal text-white">
               Track Consignment & Direct UPI Settlement
             </h3>
-            <p className="text-xs text-handloom-200">
-              Enter your Order ID (e.g. <code>ORD-2026-8942</code>) to view postal/courier checkpoints.
+            <p className="text-xs text-[#E8DDCC] font-light leading-relaxed">
+              Enter your Order ID (e.g. <code>ORD-2026-8942</code>) to view live inspection records, postal AWB numbers, and direct settlement proof.
             </p>
 
-            <form action="/track-order" method="GET" className="flex flex-col sm:flex-row gap-2 pt-1">
+            <form action="/track-order" method="GET" className="flex flex-col sm:flex-row gap-3 pt-2">
               <input
                 type="text"
                 name="q"
                 placeholder="Enter Order ID (e.g. ORD-2026-8942)"
                 defaultValue="ORD-2026-8942"
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-white text-gray-900 placeholder-gray-500 text-xs sm:text-sm focus:outline-none"
+                className="flex-1 px-4 py-3 bg-[#FFFFFF] text-[#332B27] placeholder-[#665A50] rounded-[8px] text-xs sm:text-sm focus:outline-none"
               />
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-goldenZari-500 hover:bg-goldenZari-400 text-handloom-950 font-bold text-xs sm:text-sm rounded-xl transition-colors shadow flex items-center justify-center gap-1.5"
+                className="px-6 py-3 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[8px] text-xs uppercase tracking-[0.14em] font-semibold transition-colors flex items-center justify-center gap-2"
               >
-                <span>Track Order</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Track Consignment</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </form>
           </div>

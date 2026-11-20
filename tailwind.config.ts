@@ -9,36 +9,48 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        handloom: {
-          50: "#fdf8f4",
-          100: "#f9ede2",
-          200: "#f3dac3",
-          300: "#ebbf99",
-          400: "#e09c6a",
-          500: "#d97d44",
-          600: "#cb6233",
-          700: "#a94a28",
-          800: "#883d26",
-          900: "#6e3522",
-          950: "#3c190f",
+        burgundy: {
+          DEFAULT: "#722F37",
+          50: "#faf4f5",
+          100: "#f5e8e9",
+          200: "#edd4d6",
+          300: "#dfb5b8",
+          400: "#cb8d92",
+          500: "#b3646b",
+          600: "#98474f",
+          700: "#722F37",
+          800: "#5e262c",
+          900: "#512429",
+          950: "#2d1013",
         },
-        terracotta: {
-          500: "#c85a32",
-          600: "#b34722",
+        ivory: {
+          DEFAULT: "#F7F2E8",
+          light: "#FAF7F1",
+          dark: "#ECE4D5",
         },
-        indigoCraft: {
-          600: "#1e3a5f",
-          800: "#0f233d",
+        gold: {
+          DEFAULT: "#C5A46D",
+          light: "#D8C198",
+          dark: "#A7864E",
         },
-        goldenZari: {
-          400: "#f5c542",
-          500: "#d49f19",
-          600: "#b5810d",
-        }
+        forest: {
+          DEFAULT: "#254C3A",
+          light: "#33674f",
+          dark: "#1a3528",
+        },
+        sand: "#E8DDCC",
+        charcoal: "#332B27",
+        terracotta: "#A65A42",
+        heritageBorder: "#E5D9C9",
+        mutedText: "#665A50",
       },
       fontFamily: {
-        serif: ["var(--font-playfair)", "serif"],
-        sans: ["var(--font-inter)", "sans-serif"],
+        serif: ["'Playfair Display'", "Georgia", "serif"],
+        cormorant: ["'Cormorant Garamond'", "Georgia", "serif"],
+        sans: ["'Inter'", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+      },
+      borderRadius: {
+        classic: "8px",
       }
     },
   },

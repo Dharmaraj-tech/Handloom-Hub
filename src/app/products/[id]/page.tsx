@@ -2,28 +2,23 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { Product, Company } from "@/types";
 import { useCart } from "@/context/CartContext";
 import UpiPaymentModal from "@/components/UpiPaymentModal";
 import {
-  Sparkles,
   ShieldCheck,
   CreditCard,
   Truck,
-  Heart,
-  Share2,
-  Clock,
   CheckCircle2,
   Building2,
   ShoppingBag,
   ArrowRight,
-  Info,
+  Heart,
 } from "lucide-react";
 
 export default function ProductDetailPage() {
   const params = useParams();
-  const router = useRouter();
   const { addToCart } = useCart();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -33,7 +28,7 @@ export default function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [addedToast, setAddedToast] = useState(false);
 
-  // Quick direct UPI buy modal state
+  // Direct UPI buy modal state
   const [isUpiModalOpen, setIsUpiModalOpen] = useState(false);
   const [directOrderId, setDirectOrderId] = useState<string>("");
 
@@ -46,7 +41,6 @@ export default function ProductDetailPage() {
           setProduct(data.product);
           setSelectedImage(data.product.images[0]);
 
-          // Fetch company details
           const compRes = await fetch(`/api/companies/${data.product.companyId}`);
           const compData = await compRes.json();
           if (compData.success) {
@@ -66,20 +60,20 @@ export default function ProductDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-[60vh] flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-handloom-700 border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[#F7F2E8]">
+        <div className="w-8 h-8 border-2 border-[#722F37] border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   if (!product) {
     return (
-      <div className="max-w-xl mx-auto py-24 text-center px-4">
-        <h2 className="font-serif text-2xl font-bold text-gray-900">Product Not Found</h2>
-        <p className="text-sm text-gray-500 mt-2">The handloom textile you are looking for may have been sold or moved.</p>
+      <div className="max-w-xl mx-auto py-24 text-center px-4 bg-[#F7F2E8]">
+        <h2 className="font-serif text-2xl font-bold text-[#332B27]">Textile Not Found</h2>
+        <p className="text-xs text-[#665A50] mt-2">The textile item you requested is not currently in the catalog.</p>
         <Link
           href="/products"
-          className="mt-6 inline-block px-6 py-2.5 bg-handloom-700 text-white rounded-xl text-sm font-semibold hover:bg-handloom-800"
+          className="mt-6 inline-block px-6 py-2.5 bg-[#722F37] text-white rounded-[8px] text-xs uppercase tracking-wider font-semibold"
         >
           Return to Catalog
         </Link>
@@ -94,7 +88,6 @@ export default function ProductDetailPage() {
   };
 
   const handleDirectBuyWithUpi = async () => {
-    // Generate a quick direct order
     try {
       const orderRes = await fetch("/api/orders", {
         method: "POST",
@@ -102,13 +95,13 @@ export default function ProductDetailPage() {
         body: JSON.stringify({
           companyId: product.companyId,
           customer: {
-            name: "Direct UPI Patron",
+            name: "Direct Patron",
             email: "patron@example.com",
-            phone: "+91 98401 23456",
-            address: "Customer Address",
-            city: "Bangalore",
-            state: "Karnataka",
-            pincode: "560001",
+            phone: "+91 94432 10987",
+            address: "Delivery Address",
+            city: "Chennai",
+            state: "Tamil Nadu",
+            pincode: "600001",
           },
           items: [
             {
@@ -137,31 +130,31 @@ export default function ProductDetailPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12">
-      {/* Breadcrumb */}
-      <nav className="text-xs text-gray-500 flex items-center gap-2">
-        <Link href="/" className="hover:text-handloom-900">Home</Link>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12 bg-[#F7F2E8]">
+      {/* Editorial Breadcrumbs */}
+      <nav className="text-xs tracking-wider uppercase text-[#665A50] font-light flex items-center gap-2">
+        <Link href="/" className="hover:text-[#722F37]">Sri Traders</Link>
         <span>/</span>
-        <Link href="/products" className="hover:text-handloom-900">Handlooms</Link>
+        <Link href="/products" className="hover:text-[#722F37]">Textiles</Link>
         <span>/</span>
-        <span className="text-gray-900 font-medium truncate max-w-xs">{product.title}</span>
+        <Link href={`/products?category=${product.category}`} className="hover:text-[#722F37]">{product.category}</Link>
+        <span>/</span>
+        <span className="text-[#332B27] font-medium truncate max-w-xs">{product.title}</span>
       </nav>
 
       {/* Main Product Showcase */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        {/* Left Col: Image Gallery (5 cols) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+        {/* Left Column: Large Image Gallery (6 cols) */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="aspect-[4/5] rounded-2xl overflow-hidden bg-handloom-100 border border-handloom-200 shadow-md relative">
+          <div className="aspect-[3/4] rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-[#E5D9C9] shadow-sm relative">
             <img
               src={selectedImage || product.images[0]}
               alt={product.title}
               className="w-full h-full object-cover"
             />
-            {product.weaveDetails.giCertified && (
-              <div className="absolute top-4 left-4 bg-handloom-950/90 text-goldenZari-400 backdrop-blur-md px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1.5 shadow">
-                <Sparkles className="w-4 h-4 text-goldenZari-400" /> GI Certified Craft
-              </div>
-            )}
+            <div className="absolute top-4 left-4 bg-[#FFFFFF]/95 text-[#332B27] px-3 py-1 rounded-[6px] text-[10px] uppercase tracking-wider font-semibold border border-[#E5D9C9]">
+              {product.category}
+            </div>
           </div>
 
           {/* Thumbnails */}
@@ -171,10 +164,10 @@ export default function ProductDetailPage() {
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(img)}
-                  className={`w-20 h-24 rounded-xl overflow-hidden border-2 shrink-0 transition-all ${
+                  className={`w-20 h-24 rounded-[6px] overflow-hidden border transition-all ${
                     selectedImage === img
-                      ? "border-handloom-700 ring-2 ring-handloom-700/20"
-                      : "border-gray-200 opacity-70 hover:opacity-100"
+                      ? "border-[#722F37] ring-1 ring-[#722F37]"
+                      : "border-[#E5D9C9] opacity-75 hover:opacity-100"
                   }`}
                 >
                   <img src={img} alt="" className="w-full h-full object-cover" />
@@ -184,167 +177,158 @@ export default function ProductDetailPage() {
           )}
         </div>
 
-        {/* Right Col: Details, Direct UPI Info & Purchase (6 cols) */}
+        {/* Right Column: Editorial Product Information (6 cols) */}
         <div className="lg:col-span-6 space-y-6">
-          {/* Artisan Society Card Banner */}
-          <Link
-            href={`/companies/${product.companyId}`}
-            className="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-handloom-200 hover:border-handloom-400 shadow-sm transition-all group"
-          >
-            <div className="w-10 h-10 rounded-lg bg-handloom-100 overflow-hidden shrink-0">
-              <img
-                src={company?.logo || "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=200&q=80"}
-                alt=""
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex-1 min-w-0">
-              <span className="text-[10px] text-gray-500 uppercase tracking-wider block">
-                Handcrafted By Cooperative
-              </span>
-              <h4 className="text-xs font-bold text-gray-900 group-hover:text-handloom-700 transition-colors truncate">
+          {/* Vendor / Company Header */}
+          <div className="border-b border-[#E5D9C9] pb-4">
+            <div className="flex items-center justify-between">
+              <Link
+                href={`/companies/${product.companyId}`}
+                className="text-xs uppercase tracking-[0.16em] text-[#665A50] hover:text-[#722F37] font-medium"
+              >
                 {product.companyName}
-              </h4>
+              </Link>
+              <span className="text-[10px] tracking-wider uppercase font-semibold text-[#254C3A] bg-[#FFFFFF] px-2.5 py-0.5 rounded-[4px] border border-[#E5D9C9]">
+                Verified House
+              </span>
             </div>
-            <span className="text-xs text-handloom-700 font-semibold group-hover:translate-x-0.5 transition-transform">
-              View Profile &rarr;
-            </span>
-          </Link>
 
-          <div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-handloom-950 leading-tight">
+            <h1 className="font-serif text-2xl sm:text-3xl font-normal text-[#332B27] mt-2 leading-tight">
               {product.title}
             </h1>
-            <p className="text-xs text-gray-500 mt-1">
-              Category: <span className="capitalize text-gray-800 font-medium">{product.category}</span> • Origin: <span className="font-medium text-gray-800">{product.weaveDetails.originState}</span>
-            </p>
           </div>
 
-          {/* Price & Direct UPI settlement guarantee */}
-          <div className="p-4 bg-gradient-to-br from-[#faf6f0] to-handloom-100/70 rounded-2xl border border-handloom-200 space-y-2">
+          {/* Clearly Visible Price in Burgundy (#722F37) */}
+          <div className="space-y-1">
             <div className="flex items-baseline gap-3">
-              <span className="font-serif text-3xl font-bold text-handloom-950">
+              <span className="font-serif text-3xl font-bold text-[#722F37]">
                 ₹{product.price.toLocaleString("en-IN")}
               </span>
               {product.originalPrice > product.price && (
                 <>
-                  <span className="text-sm text-gray-400 line-through">
+                  <span className="text-sm text-[#665A50]/70 line-through font-light">
                     ₹{product.originalPrice.toLocaleString("en-IN")}
                   </span>
-                  <span className="text-xs bg-terracotta-600 text-white font-bold px-2 py-0.5 rounded-full">
-                    {product.discountPercentage}% OFF
+                  <span className="text-xs text-[#722F37] font-semibold">
+                    ({product.discountPercentage}% OFF)
                   </span>
                 </>
               )}
             </div>
-            <div className="flex items-center gap-2 text-xs text-emerald-800 font-semibold">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>Direct Bank Payment via UPI: 100% credited to {product.companyName}</span>
+            <p className="text-[11px] text-[#665A50] font-light">
+              Inclusive of all taxes. Free Pan-India insured consignment delivery.
+            </p>
+          </div>
+
+          {/* Direct UPI Routing Assurance Box */}
+          <div className="bg-[#FFFFFF] p-4 rounded-[8px] border border-[#E5D9C9] space-y-1.5">
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-[11px] font-semibold text-[#332B27] uppercase tracking-wider flex items-center gap-1.5">
+                <CreditCard className="w-3.5 h-3.5 text-[#722F37]" />
+                <span>Direct UPI Settlement</span>
+              </span>
+              <span className="font-mono text-[11px] font-bold text-[#722F37]">
+                {product.companyUpiId}
+              </span>
             </div>
-            <div className="text-[11px] text-gray-600 font-mono">
-              Society UPI: <strong>{product.companyUpiId}</strong> ({product.companyBankName})
-            </div>
+            <p className="text-[11px] text-[#665A50] font-light leading-relaxed">
+              Payments made for this textile are dispatched directly into the verified bank account of <strong>{product.companyName}</strong> ({product.companyBankName}).
+            </p>
           </div>
 
           {/* Description */}
-          <div className="space-y-2 text-xs sm:text-sm text-gray-700 leading-relaxed">
+          <div className="text-xs sm:text-sm text-[#665A50] font-light leading-relaxed space-y-2">
             <p>{product.description}</p>
           </div>
 
-          {/* Weave Specifications Table */}
-          <div className="bg-white rounded-2xl p-5 border border-handloom-200 shadow-sm space-y-3">
-            <h3 className="font-serif text-sm font-bold text-handloom-950 flex items-center gap-1.5 uppercase tracking-wider">
-              <Sparkles className="w-4 h-4 text-goldenZari-500" /> Authentic Craft Specifications
+          {/* Fabric & Weaving Specifications */}
+          <div className="bg-[#FFFFFF] p-5 rounded-[8px] border border-[#E5D9C9] space-y-3">
+            <h3 className="font-serif text-xs uppercase tracking-[0.15em] font-semibold text-[#332B27]">
+              Textile Specifications
             </h3>
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-2.5 bg-[#faf6f0] rounded-xl">
-                <span className="text-gray-500 block text-[10px] uppercase">Fabric Composition</span>
-                <span className="font-semibold text-gray-900">{product.weaveDetails.fabric}</span>
+              <div className="p-2.5 bg-[#F7F2E8] rounded-[6px]">
+                <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-light">Material</span>
+                <span className="font-semibold text-[#332B27]">{product.weaveDetails.fabric}</span>
               </div>
-              <div className="p-2.5 bg-[#faf6f0] rounded-xl">
-                <span className="text-gray-500 block text-[10px] uppercase">Loom Type</span>
-                <span className="font-semibold text-gray-900">{product.weaveDetails.loomType}</span>
+              <div className="p-2.5 bg-[#F7F2E8] rounded-[6px]">
+                <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-light">Loom Type</span>
+                <span className="font-semibold text-[#332B27]">{product.weaveDetails.loomType}</span>
               </div>
-              <div className="p-2.5 bg-[#faf6f0] rounded-xl">
-                <span className="text-gray-500 block text-[10px] uppercase">Crafting Time</span>
-                <span className="font-semibold text-gray-900">{product.weaveDetails.craftTimeDays} Days to Weave</span>
+              <div className="p-2.5 bg-[#F7F2E8] rounded-[6px]">
+                <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-light">Dimensions</span>
+                <span className="font-semibold text-[#332B27]">{product.dimensions}</span>
               </div>
-              <div className="p-2.5 bg-[#faf6f0] rounded-xl">
-                <span className="text-gray-500 block text-[10px] uppercase">Master Weaver</span>
-                <span className="font-semibold text-gray-900">{product.weaveDetails.artisanName}</span>
+              <div className="p-2.5 bg-[#F7F2E8] rounded-[6px]">
+                <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-light">Origin Cluster</span>
+                <span className="font-semibold text-[#332B27]">{product.weaveDetails.originState}</span>
               </div>
-              {product.weaveDetails.zariType && (
-                <div className="p-2.5 bg-[#faf6f0] rounded-xl col-span-2">
-                  <span className="text-gray-500 block text-[10px] uppercase">Zari & Embellishment</span>
-                  <span className="font-semibold text-gray-900">{product.weaveDetails.zariType}</span>
-                </div>
-              )}
             </div>
           </div>
 
-          {/* Quantity & Action Buttons */}
-          <div className="space-y-3 pt-2">
+          {/* Clean Quantity Selector & Action Buttons */}
+          <div className="space-y-4 pt-2">
             <div className="flex items-center gap-4">
-              <label className="text-xs font-semibold text-gray-700">Quantity:</label>
-              <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden bg-white">
+              <label className="text-xs uppercase tracking-wider font-semibold text-[#332B27]">Quantity:</label>
+              <div className="flex items-center border border-[#E5D9C9] rounded-[6px] bg-[#FFFFFF]">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="px-3 py-1.5 text-sm hover:bg-gray-100"
+                  className="px-3 py-1.5 text-xs text-[#332B27] hover:bg-[#F7F2E8]"
                 >
                   -
                 </button>
-                <span className="px-4 py-1.5 text-sm font-semibold">{quantity}</span>
+                <span className="px-3.5 py-1.5 text-xs font-semibold text-[#332B27]">{quantity}</span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="px-3 py-1.5 text-sm hover:bg-gray-100"
+                  className="px-3 py-1.5 text-xs text-[#332B27] hover:bg-[#F7F2E8]"
                 >
                   +
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            {/* Buttons: Burgundy Add to Cart + Ivory Buy Now Secondary */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <button
                 onClick={handleAddToCart}
-                className="w-full py-3.5 px-4 bg-white border-2 border-handloom-700 hover:bg-handloom-50 text-handloom-900 rounded-xl font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-4 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[8px] text-xs uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-2 shadow-sm"
               >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Add to Handloom Bag</span>
+                <ShoppingBag className="w-4 h-4 stroke-[1.75]" />
+                <span>Add to Shopping Bag</span>
               </button>
 
               <button
                 onClick={handleDirectBuyWithUpi}
-                className="w-full py-3.5 px-4 bg-gradient-to-r from-handloom-800 to-handloom-900 hover:from-handloom-900 hover:to-black text-white rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-4 bg-[#F7F2E8] hover:bg-[#E8DDCC] text-[#722F37] border border-[#722F37] rounded-[8px] text-xs uppercase tracking-[0.14em] font-semibold transition-all flex items-center justify-center gap-2"
               >
-                <CreditCard className="w-4 h-4 text-goldenZari-400" />
-                <span>Direct Buy with UPI</span>
+                <CreditCard className="w-4 h-4" />
+                <span>Buy Now with UPI</span>
               </button>
             </div>
 
             {addedToast && (
-              <div className="p-3 bg-green-50 border border-green-200 rounded-xl text-xs text-green-800 flex items-center justify-between animate-fadeIn">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-green-600" /> Added to your shopping bag!
+              <div className="p-3 bg-[#FFFFFF] border border-[#254C3A] rounded-[8px] text-xs text-[#254C3A] flex items-center justify-between animate-fadeIn">
+                <span className="flex items-center gap-2 font-medium">
+                  <CheckCircle2 className="w-4 h-4" /> Added to your shopping bag
                 </span>
-                <Link href="/cart" className="font-bold underline">
+                <Link href="/cart" className="font-bold underline text-[#722F37]">
                   View Bag &rarr;
                 </Link>
               </div>
             )}
           </div>
 
-          {/* Delivery & Live Tracking Assurance */}
-          <div className="p-4 bg-white rounded-xl border border-handloom-200 flex items-start gap-3">
-            <Truck className="w-5 h-5 text-handloom-700 shrink-0 mt-0.5" />
-            <div className="text-xs text-gray-600">
-              <strong className="text-gray-900 block">Live Consignment Tracking Included</strong>
-              Dispatched with India Post Speed Post / BlueDart Express directly from the weaving society. Real-time checkpoints will be viewable on your tracking page.
-            </div>
+          {/* Consignment Tracking Note */}
+          <div className="p-3.5 bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] flex items-center gap-3">
+            <Truck className="w-4 h-4 text-[#722F37] shrink-0" />
+            <span className="text-xs text-[#665A50] font-light">
+              Trackable via India Post Speed Post / BlueDart with live consignment checkpoints on this site.
+            </span>
           </div>
         </div>
       </div>
 
-      {/* UPI Payment Modal for Direct Buy */}
+      {/* Direct UPI Modal */}
       {isUpiModalOpen && (
         <UpiPaymentModal
           isOpen={isUpiModalOpen}

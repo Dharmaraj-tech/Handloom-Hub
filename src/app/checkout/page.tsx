@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Truck,
   Building2,
-  CheckCircle2,
   Lock,
   ArrowRight,
   ArrowLeft,
@@ -21,7 +20,6 @@ export default function CheckoutPage() {
   const router = useRouter();
   const { cart, totalAmount, groupedByCompany, clearCart } = useCart();
 
-  // Shipping Form State
   const [formData, setFormData] = useState({
     name: "Meera Krishnan",
     email: "meera.krishnan@example.com",
@@ -35,27 +33,25 @@ export default function CheckoutPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
-  // UPI Modal State
   const [isUpiModalOpen, setIsUpiModalOpen] = useState(false);
   const [activeOrder, setActiveOrder] = useState<any>(null);
 
   if (cart.length === 0 && !activeOrder) {
     return (
-      <div className="max-w-xl mx-auto py-24 px-4 text-center space-y-4">
-        <h2 className="font-serif text-2xl font-bold text-gray-900">Your Bag is Empty</h2>
-        <p className="text-sm text-gray-500">Please add handloom products to proceed with checkout.</p>
+      <div className="max-w-xl mx-auto py-24 px-4 text-center space-y-4 bg-[#F7F2E8]">
+        <h2 className="font-serif text-2xl font-bold text-[#332B27]">Your Bag is Empty</h2>
+        <p className="text-xs text-[#665A50]">Please add textiles to proceed with checkout.</p>
         <Link
           href="/products"
-          className="inline-block mt-4 px-6 py-2.5 bg-handloom-700 text-white rounded-xl text-sm font-semibold"
+          className="inline-block mt-4 px-6 py-2.5 bg-[#722F37] text-white rounded-[8px] text-xs uppercase tracking-wider font-semibold"
         >
-          Explore Handlooms
+          Explore Collection
         </Link>
       </div>
     );
   }
 
   const companyKeys = Object.keys(groupedByCompany);
-  // Default to first company group
   const primaryCompanyId = companyKeys[0];
   const primaryGroup = groupedByCompany[primaryCompanyId];
 
@@ -69,7 +65,6 @@ export default function CheckoutPage() {
     setErrorMessage("");
 
     try {
-      // Create order for the primary society or multi-company
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -108,176 +103,167 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10 bg-[#F7F2E8]">
       <div>
         <Link
           href="/cart"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-handloom-800 hover:text-handloom-950 mb-3"
+          className="inline-flex items-center gap-1.5 text-xs uppercase tracking-wider font-semibold text-[#722F37] hover:underline mb-3"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Handloom Bag
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to Shopping Bag
         </Link>
-        <h1 className="font-serif text-3xl font-bold text-handloom-950">
-          Checkout & Direct UPI Routing
+        <h1 className="font-serif text-3xl font-normal text-[#332B27]">
+          Consignment Details & Direct Settlement
         </h1>
-        <p className="text-xs sm:text-sm text-gray-600 mt-1">
-          Provide your delivery address. Payment routes directly to the artisan cooperative’s bank account.
+        <p className="text-xs text-[#665A50] font-light mt-1">
+          Provide your shipping address. Payments route directly to the vendor's verified bank account via UPI.
         </p>
       </div>
 
       <form onSubmit={handlePlaceOrder} className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         {/* Left Form: Delivery Information (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-white p-6 sm:p-8 rounded-2xl border border-handloom-200 shadow-sm space-y-5">
-            <h3 className="font-serif text-lg font-bold text-handloom-950 flex items-center gap-2 border-b border-handloom-100 pb-3">
-              <Truck className="w-5 h-5 text-handloom-700" />
-              <span>Customer & Consignment Delivery Address</span>
+          <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-5">
+            <h3 className="font-serif text-base font-bold text-[#332B27] flex items-center gap-2 border-b border-[#E5D9C9] pb-3">
+              <Truck className="w-4 h-4 text-[#722F37]" />
+              <span>Consignment Delivery Destination</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Full Name *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Full Name *</label>
                 <input
                   type="text"
                   name="name"
                   required
                   value={formData.name}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-handloom-500 focus:outline-none"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Phone Number (For Tracking Updates) *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Phone Number (For Tracking Updates) *</label>
                 <input
                   type="tel"
                   name="phone"
                   required
                   value={formData.phone}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-handloom-500 focus:outline-none"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-gray-700">Email Address (For Invoice & Receipt) *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Email Address (For Invoices) *</label>
                 <input
                   type="email"
                   name="email"
                   required
                   value={formData.email}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-handloom-500 focus:outline-none"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-gray-700">Street Address & Landmark *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Street Address & Landmark *</label>
                 <input
                   type="text"
                   name="address"
                   required
                   value={formData.address}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-handloom-500 focus:outline-none"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">City / District *</label>
+                <label className="text-xs font-semibold text-[#332B27]">City / District *</label>
                 <input
                   type="text"
                   name="city"
                   required
                   value={formData.city}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-handloom-500 focus:outline-none"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">State *</label>
+                <label className="text-xs font-semibold text-[#332B27]">State *</label>
                 <input
                   type="text"
                   name="state"
                   required
                   value={formData.state}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-handloom-500 focus:outline-none"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">Postal PIN Code *</label>
+                <label className="text-xs font-semibold text-[#332B27]">Postal PIN Code *</label>
                 <input
                   type="text"
                   name="pincode"
                   required
                   value={formData.pincode}
                   onChange={handleInputChange}
-                  className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-handloom-500 focus:outline-none font-mono"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2.5 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none font-mono"
                 />
               </div>
             </div>
           </div>
 
           {/* Payment Method Notice */}
-          <div className="bg-[#faf6f0] p-6 rounded-2xl border border-handloom-300 space-y-3">
+          <div className="bg-[#FAF7F1] p-5 rounded-[8px] border border-[#E5D9C9] space-y-2">
             <div className="flex items-center gap-2">
-              <div className="p-2 bg-goldenZari-500 text-handloom-950 rounded-lg">
-                <CreditCard className="w-5 h-5" />
-              </div>
-              <div>
-                <h4 className="font-serif text-base font-bold text-handloom-950">
-                  Payment Mode: Direct UPI (Unified Payments Interface)
-                </h4>
-                <p className="text-xs text-gray-600">
-                  Google Pay, PhonePe, Paytm, BHIM, CRED, or Any Indian Bank UPI
-                </p>
-              </div>
+              <CreditCard className="w-4 h-4 text-[#722F37]" />
+              <h4 className="font-serif text-sm font-bold text-[#332B27]">
+                Payment Mode: Direct UPI (Unified Payments Interface)
+              </h4>
             </div>
-
-            <div className="p-3 bg-white rounded-xl border border-handloom-200 text-xs text-gray-700 leading-relaxed">
-              When you click <strong>"Proceed to Pay via UPI"</strong>, a dynamic QR code will be generated with the verified UPI ID of <strong>{primaryGroup?.companyName}</strong>. You can scan it on desktop or tap to open directly on your mobile UPI app.
-            </div>
+            <p className="text-xs text-[#665A50] font-light leading-relaxed">
+              Upon clicking "Proceed to Pay via UPI", a dynamic QR code will be generated containing the verified UPI ID of <strong>{primaryGroup?.companyName}</strong>. You can scan on desktop or tap to open your mobile UPI app directly.
+            </p>
           </div>
         </div>
 
-        {/* Right Column: Order Summary & Trigger (5 cols) */}
+        {/* Right Column: Order Summary (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-white p-6 rounded-2xl border border-handloom-200 shadow-sm space-y-5">
-            <h3 className="font-serif text-base font-bold text-handloom-950 border-b border-handloom-100 pb-3">
-              Shipment & Beneficiary Summary
+          <div className="bg-[#FFFFFF] p-6 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-5">
+            <h3 className="font-serif text-sm font-bold text-[#332B27] border-b border-[#E5D9C9] pb-3 uppercase tracking-wider">
+              Beneficiary Summary
             </h3>
 
-            {/* Recipient Artisan details */}
             {primaryGroup && (
-              <div className="p-4 bg-[#fdf8f4] rounded-xl border border-handloom-200 text-xs space-y-1.5">
+              <div className="p-3.5 bg-[#F7F2E8] rounded-[6px] border border-[#E5D9C9] text-xs space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-handloom-800 uppercase flex items-center gap-1">
-                    <Building2 className="w-3.5 h-3.5" /> Beneficiary Company
+                  <span className="text-[10px] uppercase tracking-wider font-semibold text-[#665A50]">
+                    Beneficiary House
                   </span>
-                  <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
-                    Direct Bank Settlement
+                  <span className="text-[10px] font-semibold text-[#254C3A]">
+                    Direct Settlement
                   </span>
                 </div>
-                <p className="font-serif text-sm font-bold text-gray-900">{primaryGroup.companyName}</p>
-                <p className="text-gray-600">Bank: {primaryGroup.companyBankName}</p>
-                <p className="font-mono font-semibold text-handloom-900">UPI: {primaryGroup.companyUpiId}</p>
+                <p className="font-serif text-sm font-bold text-[#332B27]">{primaryGroup.companyName}</p>
+                <p className="text-[#665A50] font-light text-[11px]">{primaryGroup.companyBankName}</p>
+                <p className="font-mono font-bold text-[#722F37] text-[11px]">{primaryGroup.companyUpiId}</p>
               </div>
             )}
 
             {/* Items summary */}
-            <div className="space-y-3 max-h-56 overflow-y-auto pr-1">
+            <div className="space-y-3 max-h-52 overflow-y-auto pr-1">
               {cart.map((item) => (
                 <div key={item.product.id} className="flex gap-3 text-xs items-center">
-                  <div className="w-12 h-14 rounded-lg overflow-hidden bg-gray-100 shrink-0">
+                  <div className="w-12 h-14 rounded-[4px] overflow-hidden bg-[#F7F2E8] shrink-0 border border-[#E5D9C9]">
                     <img src={item.product.images[0]} alt="" className="w-full h-full object-cover" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-gray-900 truncate">{item.product.title}</p>
-                    <p className="text-gray-500">Qty: {item.quantity}</p>
+                    <p className="font-semibold text-[#332B27] truncate">{item.product.title}</p>
+                    <p className="text-[#665A50] font-light">Qty: {item.quantity}</p>
                   </div>
-                  <span className="font-bold text-gray-900">
+                  <span className="font-bold text-[#332B27]">
                     ₹{(item.product.price * item.quantity).toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -285,25 +271,25 @@ export default function CheckoutPage() {
             </div>
 
             {/* Amounts */}
-            <div className="border-t border-gray-100 pt-3 space-y-2 text-xs">
-              <div className="flex justify-between text-gray-600">
+            <div className="border-t border-[#E5D9C9] pt-3 space-y-2 text-xs">
+              <div className="flex justify-between text-[#665A50]">
                 <span>Subtotal:</span>
-                <span className="font-semibold text-gray-900">₹{totalAmount.toLocaleString("en-IN")}</span>
+                <span className="font-semibold text-[#332B27]">₹{totalAmount.toLocaleString("en-IN")}</span>
               </div>
-              <div className="flex justify-between text-gray-600">
-                <span>Postal / Courier Delivery:</span>
-                <span className="font-semibold text-emerald-700">FREE</span>
+              <div className="flex justify-between text-[#665A50]">
+                <span>Insured Consignment Shipping:</span>
+                <span className="font-semibold text-[#254C3A]">FREE</span>
               </div>
-              <div className="border-t border-gray-100 pt-2 flex justify-between items-baseline">
-                <span className="text-sm font-bold text-gray-900">Total to Pay Weavers:</span>
-                <span className="font-serif text-2xl font-bold text-handloom-950">
+              <div className="border-t border-[#E5D9C9] pt-2 flex justify-between items-baseline">
+                <span className="text-xs uppercase tracking-wider font-bold text-[#332B27]">Total Payable:</span>
+                <span className="font-serif text-2xl font-bold text-[#722F37]">
                   ₹{totalAmount.toLocaleString("en-IN")}
                 </span>
               </div>
             </div>
 
             {errorMessage && (
-              <div className="p-3 bg-red-50 text-red-700 text-xs rounded-xl flex items-center gap-2">
+              <div className="p-3 bg-red-50 text-red-700 text-xs rounded-[6px] flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMessage}</span>
               </div>
@@ -312,24 +298,17 @@ export default function CheckoutPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-4 px-4 bg-gradient-to-r from-handloom-800 to-handloom-900 hover:from-handloom-900 hover:to-black text-white rounded-xl font-bold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3.5 px-4 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[8px] font-semibold text-xs uppercase tracking-[0.14em] shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isSubmitting ? (
-                <span className="flex items-center gap-2">
-                  <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
-                  Initiating Direct UPI Payment...
-                </span>
+                <span>Initiating Direct Payment...</span>
               ) : (
                 <>
-                  <Lock className="w-4 h-4 text-goldenZari-400" />
-                  <span>Proceed to Pay ₹{totalAmount.toLocaleString("en-IN")} via UPI</span>
+                  <Lock className="w-3.5 h-3.5 text-[#C5A46D]" />
+                  <span>Pay ₹{totalAmount.toLocaleString("en-IN")} via UPI</span>
                 </>
               )}
             </button>
-
-            <p className="text-[11px] text-center text-gray-500">
-              Instant verification & real-time courier tracking number issued immediately.
-            </p>
           </div>
         </div>
       </form>
