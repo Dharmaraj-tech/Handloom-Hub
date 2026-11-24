@@ -6,6 +6,8 @@ export async function GET(
   { params }: { params: { id: string } }
 ) {
   try {
+    const { searchParams } = new URL(request.url);
+    const scope = searchParams.get("scope");
     const product = getProductById(params.id);
     if (!product) {
       return NextResponse.json(
@@ -13,7 +15,18 @@ export async function GET(
         { status: 404 }
       );
     }
-    return NextResponse.json({ success: true, product });
+
+    if (scope === "admin" || scope === "vendor") {
+      return NextResponse.json({ success: true, product });
+    }
+
+    const sanitizedProduct = {
+      ...product,
+      companyUpiId: "",
+      companyBankName: "",
+    };
+
+    return NextResponse.json({ success: true, product: sanitizedProduct });
   } catch (error) {
     console.error("GET /api/products/[id] error:", error);
     return NextResponse.json(

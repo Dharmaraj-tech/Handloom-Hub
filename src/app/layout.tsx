@@ -5,9 +5,12 @@ import Footer from "@/components/Footer";
 import { CartProvider } from "@/context/CartContext";
 
 export const metadata: Metadata = {
-  title: "Sri Traders | Intermediate Handloom & Home Textiles",
+  title: "HANDLOOM HUB | 100% Authentic Handloom Products Direct from Weavers Society",
   description:
-    "Direct intermediate handloom and home textiles platform connecting AKM Textiles, ABC Textiles, Sri Traders, and Pranav Impex. Premium Bedsheets, Towels, and Floor Mats with direct UPI payments to company bank accounts and live consignment tracking.",
+    "Traditional products woven on a handloom for generations. Preserving centuries of weaving heritage in every thread. Directly connecting Weavers Societies to your home. Pure cotton bedsheets, plush bath towels, and handwoven floor furnishings with live consignment tracking.",
+  icons: {
+    icon: "/logo.jpg",
+  },
 };
 
 export default function RootLayout({
@@ -17,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col bg-[#faf6f0] text-[#2b1f1d] antialiased selection:bg-handloom-200 selection:text-handloom-900">
+      <body className="min-h-screen flex flex-col bg-[#FAF6EE] text-[#1A1412] antialiased selection:bg-[#E5B869] selection:text-[#1A1412]">
         <CartProvider>
           <Navbar />
           <main className="flex-1">{children}</main>

@@ -8,12 +8,12 @@ function getAdminPassword(): string {
   try {
     if (fs.existsSync(CONFIG_PATH)) {
       const data = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
-      return data.password || "admin@sritraders";
+      return data.password || "admin123";
     }
   } catch (e) {
     console.error("Error reading admin config", e);
   }
-  return "admin@sritraders";
+  return "admin123";
 }
 
 function setAdminPassword(newPassword: string): void {

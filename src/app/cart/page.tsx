@@ -76,18 +76,18 @@ export default function CartPage() {
                 {/* Company Routing Header */}
                 <div className="bg-[#FAF7F1] px-6 py-4 border-b border-[#E5D9C9] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <Building2 className="w-4 h-4 text-[#722F37]" />
+                    <Building2 className="w-4 h-4 text-[#801824]" />
                     <div>
-                      <h3 className="font-serif text-sm font-bold text-[#332B27]">
+                      <h3 className="font-serif text-sm font-bold text-[#1A1412]">
                         {group.companyName}
                       </h3>
-                      <p className="text-[11px] text-[#665A50] font-light">
-                        Direct UPI: <span className="font-mono font-medium text-[#722F37]">{group.companyUpiId}</span> • {group.companyBankName}
+                      <p className="text-xs text-[#2E2420] font-normal">
+                        Direct Weaver Dispatch • Handloom Certified
                       </p>
                     </div>
                   </div>
-                  <span className="text-[10px] tracking-wider uppercase font-semibold text-[#254C3A] bg-[#FFFFFF] px-2 py-0.5 rounded-[4px] border border-[#E5D9C9] self-start sm:self-auto">
-                    Direct Settlement
+                  <span className="text-[10px] tracking-wider uppercase font-semibold text-[#254C3A] bg-[#FFFFFF] px-2.5 py-0.5 rounded-[4px] border border-[#E5D9C9] self-start sm:self-auto">
+                    Verified House
                   </span>
                 </div>
 

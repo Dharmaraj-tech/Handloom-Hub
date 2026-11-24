@@ -137,10 +137,9 @@ export default function UpiPaymentModal({
               <strong>{companyName}</strong>’s bank account.
             </p>
             <div className="p-3.5 bg-[#F7F2E8] rounded-[6px] border border-[#E5D9C9] text-xs text-left space-y-1">
-              <p className="text-[#665A50]">Status: <span className="font-semibold text-[#254C3A]">VERIFIED</span></p>
-              <p className="text-[#665A50]">Beneficiary: <span className="font-semibold text-[#332B27]">{companyName}</span></p>
-              <p className="text-[#665A50]">Bank: <span className="font-semibold text-[#332B27]">{companyBankName}</span></p>
-              <p className="text-[#665A50]">UPI ID: <span className="font-mono font-semibold text-[#722F37]">{companyUpiId}</span></p>
+              <p className="text-[#665A50]">Status: <span className="font-semibold text-[#254C3A]">VERIFIED & PAID</span></p>
+              <p className="text-[#665A50]">Merchant: <span className="font-semibold text-[#332B27]">{companyName}</span></p>
+              <p className="text-[#665A50]">Payment Method: <span className="font-semibold text-[#722F37]">UPI Instant Settlement</span></p>
             </div>
             <p className="text-[11px] text-[#665A50] animate-pulse">
               Redirecting to live consignment tracking...
@@ -163,33 +162,13 @@ export default function UpiPaymentModal({
                   {recipientName || companyName}
                 </h4>
                 <p className="text-xs text-[#665A50] font-light">
-                  Bank: <span className="font-medium text-[#332B27]">{companyBankName}</span>
+                  Order ID: <span className="font-medium text-[#332B27]">#{orderId}</span>
                 </p>
               </div>
 
-              {/* UPI ID with Copy Button */}
-              <div className="pt-2 border-t border-[#E5D9C9] flex items-center justify-between">
-                <div>
-                  <span className="text-[10px] text-[#665A50] block">Direct UPI ID:</span>
-                  <span className="text-xs font-mono font-bold text-[#722F37] select-all">
-                    {companyUpiId}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={copyToClipboard}
-                  className="flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-[#332B27] bg-[#FFFFFF] border border-[#E5D9C9] rounded-[4px] hover:bg-[#F7F2E8] transition-colors"
-                >
-                  {copiedUpi ? (
-                    <>
-                      <Check className="w-3 h-3 text-[#254C3A]" /> Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3 h-3" /> Copy
-                    </>
-                  )}
-                </button>
+              <div className="pt-2 border-t border-[#E5D9C9] flex items-center justify-between text-xs text-[#665A50]">
+                <span>Payment Mode:</span>
+                <span className="font-semibold text-[#254C3A]">Scan QR or Launch UPI App</span>
               </div>
             </div>
 

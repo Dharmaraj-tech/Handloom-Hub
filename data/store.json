@@ -1,11 +1,11 @@
 {
   "companies": [
     {
-      "id": "comp-sri-traders",
-      "name": "Sri Traders",
-      "slug": "sri-traders",
+      "id": "comp-kaveri-weavers",
+      "name": "Kaveri Handloom Weavers Society",
+      "slug": "kaveri-weavers",
       "tagline": "Primary Intermediate Distributor & Handloom Manufacturer",
-      "description": "Sri Traders is our flagship textile house and central intermediate trading hub, specializing in premium grade 100% cotton bedsheets, high-absorption terry towels, and handwoven floor mats sourced with direct artisan partnerships.",
+      "description": "Kaveri Handloom Weavers Society is our flagship textile house and central intermediate trading hub, specializing in premium grade 100% cotton bedsheets, high-absorption terry towels, and handwoven floor mats sourced with direct artisan partnerships.",
       "state": "Tamil Nadu",
       "city": "Karur",
       "registeredYear": 2011,
@@ -13,7 +13,7 @@
       "rating": 4.9,
       "reviewCount": 520,
       "verified": true,
-      "logo": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=200&q=80",
+      "logo": "/logo.jpg",
       "bannerImage": "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=1200&q=80",
       "specialties": [
         "100% Pure Cotton Bedsheets",
@@ -21,23 +21,23 @@
         "Chenille Floor Mats"
       ],
       "bankDetails": {
-        "accountHolderName": "Sri Traders Commercial Account",
+        "accountHolderName": "Kaveri Handloom Weavers Society",
         "bankName": "State Bank of India",
         "accountNumber": "389104820194",
         "ifsc": "SBIN0001248",
-        "upiId": "sritraders@sbi",
-        "merchantCode": "SBISRI9210"
+        "upiId": "kaveriweavers@sbi",
+        "merchantCode": "SBIKAV9210"
       },
       "contactPhone": "+91 94432 10987",
-      "contactEmail": "orders@sritraders.com",
+      "contactEmail": "orders@kaveriweavers.org",
       "address": "24, Textile Commercial Complex, Kovai Road, Karur - 639002, Tamil Nadu"
     },
     {
-      "id": "comp-akm-textiles",
-      "name": "AKM Textiles",
-      "slug": "akm-textiles",
+      "id": "comp-mayil-textiles",
+      "name": "Mayil Weavers Cooperative",
+      "slug": "mayil-textiles",
       "tagline": "Master Jacquard Weaves & Woven Floor Furnishings",
-      "description": "Renowned handloom textile mill based in Salem textile cluster. AKM Textiles is celebrated for its durable double bedsheets with traditional jacquard borders, yarn-dyed striped towels, and thick braided jute-cotton floor mats.",
+      "description": "Renowned handloom textile cooperative based in Salem textile cluster. Mayil Weavers Cooperative is celebrated for its durable double bedsheets with traditional jacquard borders, yarn-dyed striped towels, and thick braided jute-cotton floor mats.",
       "state": "Tamil Nadu",
       "city": "Salem",
       "registeredYear": 2015,
@@ -53,23 +53,23 @@
         "Braided Floor Mats"
       ],
       "bankDetails": {
-        "accountHolderName": "AKM Textiles Partnership",
+        "accountHolderName": "Mayil Weavers Cooperative Society",
         "bankName": "HDFC Bank",
         "accountNumber": "50200084120934",
         "ifsc": "HDFC0000412",
-        "upiId": "akmtextiles@hdfcbank",
-        "merchantCode": "HDFCAKM8192"
+        "upiId": "mayilweavers@hdfcbank",
+        "merchantCode": "HDFCMAY8192"
       },
       "contactPhone": "+91 98421 55432",
-      "contactEmail": "contact@akmtextiles.in",
+      "contactEmail": "contact@mayilweavers.org",
       "address": "18, Weavers Nagar, Omalur Main Road, Salem - 636004, Tamil Nadu"
     },
     {
-      "id": "comp-abc-textiles",
-      "name": "ABC Textiles",
-      "slug": "abc-textiles",
+      "id": "comp-deccan-handloom",
+      "name": "Deccan Handloom Producers",
+      "slug": "deccan-handloom",
       "tagline": "Fine Sateen Linens & Quick-Dry Waffle Towels",
-      "description": "Established textile company delivering premium home textiles. Produces 300 Thread Count sateen stripe bedsheets, ultra-light honeycomb waffle towels, and plush tufted anti-skid floor mats.",
+      "description": "Established textile cooperative delivering premium home textiles. Produces 300 Thread Count sateen stripe bedsheets, ultra-light honeycomb waffle towels, and plush tufted anti-skid floor mats.",
       "state": "Maharashtra",
       "city": "Solapur",
       "registeredYear": 2017,
@@ -85,23 +85,23 @@
         "Tufted Bath Mats"
       ],
       "bankDetails": {
-        "accountHolderName": "ABC Textiles Manufacturing Ltd",
+        "accountHolderName": "Deccan Handloom Producers Collective",
         "bankName": "ICICI Bank",
         "accountNumber": "024805004192",
         "ifsc": "ICIC0000248",
-        "upiId": "abctextiles@icicibank",
-        "merchantCode": "ICICIABC3391"
+        "upiId": "deccanhandloom@icicibank",
+        "merchantCode": "ICICIDEC3391"
       },
       "contactPhone": "+91 97654 32109",
-      "contactEmail": "sales@abctextiles.com",
+      "contactEmail": "sales@deccanhandloom.org",
       "address": "Plot 104, MIDC Textile Zone, Akkalkot Road, Solapur - 413006, Maharashtra"
     },
     {
-      "id": "comp-pranav-impex",
-      "name": "Pranav Impex",
-      "slug": "pranav-impex",
+      "id": "comp-vedic-crafts",
+      "name": "Vedic Crafts Artisan Guild",
+      "slug": "vedic-crafts",
       "tagline": "Export Quality Terry Towels & Heavy Duty Mats",
-      "description": "Export-oriented textile manufacturer and intermediate supplier. Specialists in heavy GSM plush hospitality towels, traditional Indian block-printed bedsheets, and high-density microfiber floor runners.",
+      "description": "Export-oriented textile guild and intermediate supplier. Specialists in heavy GSM plush hospitality towels, traditional Indian block-printed bedsheets, and high-density microfiber floor runners.",
       "state": "Haryana",
       "city": "Panipat",
       "registeredYear": 2014,
@@ -117,26 +117,26 @@
         "High-Density Floor Runners"
       ],
       "bankDetails": {
-        "accountHolderName": "Pranav Impex Exports",
+        "accountHolderName": "Vedic Crafts Artisan Guild",
         "bankName": "Canara Bank",
         "accountNumber": "1140101039821",
         "ifsc": "CNRB0001140",
-        "upiId": "pranavimpex@canarabank",
-        "merchantCode": "CNRBPRAN7421"
+        "upiId": "vediccrafts@canarabank",
+        "merchantCode": "CNRBVED7421"
       },
       "contactPhone": "+91 98120 44321",
-      "contactEmail": "info@pranavimpex.com",
+      "contactEmail": "info@vediccrafts.org",
       "address": "52, Industrial Area, Sector 25, Panipat - 132103, Haryana"
     }
   ],
   "products": [
     {
       "id": "prod-bedsheet-01",
-      "companyId": "comp-sri-traders",
-      "companyName": "Sri Traders",
-      "companyUpiId": "sritraders@sbi",
+      "companyId": "comp-kaveri-weavers",
+      "companyName": "Kaveri Handloom Weavers Society",
+      "companyUpiId": "kaveriweavers@sbi",
       "companyBankName": "State Bank of India (Karur)",
-      "title": "Sri Traders 100% Pure Cotton King Size Bedsheet with 2 Pillow Covers",
+      "title": "100% Pure Cotton King Size Bedsheet with 2 Pillow Covers",
       "category": "Bedsheet",
       "subCategory": "King Size Double Bedsheet",
       "price": 1299,
@@ -147,14 +147,14 @@
         "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Premium breathable 100% combed cotton double bedsheet crafted by Sri Traders. Features authentic handloom weave with fast reactive dyes that maintain rich vibrancy after repeated washing.",
+      "description": "Premium breathable 100% combed cotton double bedsheet crafted with authentic handloom weave and fast reactive dyes that maintain rich vibrancy after repeated washing.",
       "weaveDetails": {
         "fabric": "100% Pure Combed Cotton (220 TC)",
         "loomType": "Handloom / Auto-Loom Weave",
         "craftTimeDays": 4,
         "originState": "Tamil Nadu",
         "giCertified": true,
-        "artisanName": "Sri Traders Weaving Unit"
+        "artisanName": "Karur Handloom Weavers Unit"
       },
       "dimensions": "108 x 108 inches (King Size) + 2 Pillow Covers (18 x 27 inches)",
       "washCare": "Machine wash cold with like colors. Tumble dry gentle.",
@@ -163,11 +163,11 @@
     },
     {
       "id": "prod-bedsheet-02",
-      "companyId": "comp-akm-textiles",
-      "companyName": "AKM Textiles",
-      "companyUpiId": "akmtextiles@hdfcbank",
+      "companyId": "comp-mayil-textiles",
+      "companyName": "Mayil Weavers Cooperative",
+      "companyUpiId": "mayilweavers@hdfcbank",
       "companyBankName": "HDFC Bank (Salem)",
-      "title": "AKM Textiles Heavy Jacquard Glace Cotton Double Bedsheet",
+      "title": "Heavy Jacquard Glace Cotton Double Bedsheet",
       "category": "Bedsheet",
       "subCategory": "Jacquard Double Bedsheet",
       "price": 1450,
@@ -178,14 +178,14 @@
         "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Heavy-duty jacquard woven bedsheet from AKM Textiles with elegant geometric self-weave patterns. Wrinkle-resistant and tailored for all-season everyday luxury.",
+      "description": "Heavy-duty jacquard woven bedsheet with elegant geometric self-weave patterns. Wrinkle-resistant and tailored for all-season everyday luxury.",
       "weaveDetails": {
         "fabric": "Glace Cotton & Mercerized Yarn Blend",
         "loomType": "Jacquard Powerloom",
         "craftTimeDays": 5,
         "originState": "Tamil Nadu",
         "giCertified": false,
-        "artisanName": "AKM Weaving Division"
+        "artisanName": "Salem Master Weavers Division"
       },
       "dimensions": "90 x 100 inches (Queen/Double) + 2 Pillow Covers",
       "washCare": "Normal wash, do not bleach.",
@@ -194,11 +194,11 @@
     },
     {
       "id": "prod-bedsheet-03",
-      "companyId": "comp-abc-textiles",
-      "companyName": "ABC Textiles",
-      "companyUpiId": "abctextiles@icicibank",
+      "companyId": "comp-deccan-handloom",
+      "companyName": "Deccan Handloom Producers",
+      "companyUpiId": "deccanhandloom@icicibank",
       "companyBankName": "ICICI Bank (Solapur)",
-      "title": "ABC Textiles 300 TC Luxury Sateen Stripe Bedsheet Set",
+      "title": "300 TC Luxury Sateen Stripe Bedsheet Set",
       "category": "Bedsheet",
       "subCategory": "Hotel Collection Stripe Bedsheet",
       "price": 1699,
@@ -216,7 +216,7 @@
         "craftTimeDays": 3,
         "originState": "Maharashtra",
         "giCertified": false,
-        "artisanName": "ABC Solapur Unit"
+        "artisanName": "Solapur Weaving Unit"
       },
       "dimensions": "100 x 108 inches with 2 Queen Pillowcases",
       "washCare": "Warm machine wash, iron on cotton setting.",
@@ -225,11 +225,11 @@
     },
     {
       "id": "prod-bedsheet-04",
-      "companyId": "comp-pranav-impex",
-      "companyName": "Pranav Impex",
-      "companyUpiId": "pranavimpex@canarabank",
+      "companyId": "comp-vedic-crafts",
+      "companyName": "Vedic Crafts Artisan Guild",
+      "companyUpiId": "vediccrafts@canarabank",
       "companyBankName": "Canara Bank (Panipat)",
-      "title": "Pranav Impex Traditional Hand-Woven Indigo Dabu Print Double Bedsheet",
+      "title": "Traditional Hand-Woven Indigo Dabu Print Double Bedsheet",
       "category": "Bedsheet",
       "subCategory": "Ethnic Handloom Bedsheet",
       "price": 1199,
@@ -247,7 +247,7 @@
         "craftTimeDays": 7,
         "originState": "Haryana",
         "giCertified": true,
-        "artisanName": "Master Printer R. Sharma"
+        "artisanName": "Master Block-Print Guild"
       },
       "dimensions": "90 x 100 inches (Double Bed)",
       "washCare": "Gentle cold wash for natural dyes.",
@@ -256,436 +256,254 @@
     },
     {
       "id": "prod-towel-01",
-      "companyId": "comp-sri-traders",
-      "companyName": "Sri Traders",
-      "companyUpiId": "sritraders@sbi",
+      "companyId": "comp-kaveri-weavers",
+      "companyName": "Kaveri Handloom Weavers Society",
+      "companyUpiId": "kaveriweavers@sbi",
       "companyBankName": "State Bank of India (Karur)",
-      "title": "Sri Traders 600 GSM Ultra Soft Terry Bath Towels (Pack of 2)",
+      "title": "600 GSM Ultra Soft Terry Bath Towels (Pack of 2)",
       "category": "Towels",
-      "subCategory": "Luxury Bath Towels",
+      "subCategory": "Heavy Terry Bath Towel",
       "price": 799,
       "originalPrice": 1199,
       "discountPercentage": 33,
-      "stock": 40,
+      "stock": 35,
       "images": [
         "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80"
+        "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Plush 600 GSM thick combed cotton towels manufactured in Karur by Sri Traders. Dense zero-twist loops provide instant moisture absorption and cloud-like softness.",
+      "description": "Plush, heavy absorption combed cotton bath towels featuring double-stitched hemmed borders. Soft on sensitive skin and ultra-durable.",
       "weaveDetails": {
-        "fabric": "100% Zero-Twist Combed Cotton (600 GSM)",
-        "loomType": "Terry Rapier Loom",
+        "fabric": "100% Ring Spun Combed Terry Cotton (600 GSM)",
+        "loomType": "Terry Shuttle Loom",
         "craftTimeDays": 2,
         "originState": "Tamil Nadu",
-        "giCertified": true,
-        "artisanName": "Sri Traders Terry Division"
+        "giCertified": false,
+        "artisanName": "Karur Terry Division"
       },
-      "dimensions": "70 x 140 cm (Large Bath Towel) - Set of 2",
-      "washCare": "Wash before first use. Machine wash warm without fabric softener.",
+      "dimensions": "75 x 150 cm (Standard Large)",
+      "washCare": "Machine wash warm with mild detergent. Avoid fabric softeners.",
       "featured": true,
-      "createdAt": "2026-11-16T08:00:00Z"
+      "createdAt": "2026-11-11T08:00:00Z"
     },
     {
       "id": "prod-towel-02",
-      "companyId": "comp-abc-textiles",
-      "companyName": "ABC Textiles",
-      "companyUpiId": "abctextiles@icicibank",
+      "companyId": "comp-deccan-handloom",
+      "companyName": "Deccan Handloom Producers",
+      "companyUpiId": "deccanhandloom@icicibank",
       "companyBankName": "ICICI Bank (Solapur)",
-      "title": "ABC Textiles Quick-Dry Honeycomb Waffle Weave Bath Towel",
+      "title": "Quick-Dry Honeycomb Waffle Weave Bath Towel",
       "category": "Towels",
-      "subCategory": "Waffle Weave Towel",
-      "price": 650,
-      "originalPrice": 899,
-      "discountPercentage": 28,
-      "stock": 35,
+      "subCategory": "Waffle Texture Bath Towel",
+      "price": 549,
+      "originalPrice": 799,
+      "discountPercentage": 31,
+      "stock": 40,
       "images": [
-        "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Lightweight, lint-free waffle weave towel that dries up to 40% faster than standard terry towels. Perfect for daily bath and travel.",
+      "description": "Lightweight, space-saving honeycomb waffle bath towel crafted from pure breathable cotton. Dries 40% faster than conventional terry loops.",
       "weaveDetails": {
-        "fabric": "100% Natural Pre-Washed Cotton (380 GSM)",
-        "loomType": "Honeycomb Waffle Loom",
-        "craftTimeDays": 3,
+        "fabric": "100% Pure Organic Waffle Cotton (380 GSM)",
+        "loomType": "Dobby Loom",
+        "craftTimeDays": 2,
         "originState": "Maharashtra",
         "giCertified": false,
-        "artisanName": "ABC Weaving Floor"
+        "artisanName": "Solapur Craft Weavers"
       },
-      "dimensions": "75 x 150 cm",
-      "washCare": "Machine wash cold, line dry.",
+      "dimensions": "70 x 140 cm",
+      "washCare": "Quick dry cycle or line dry. Gets softer after every wash.",
       "featured": false,
-      "createdAt": "2026-11-16T14:00:00Z"
+      "createdAt": "2026-11-13T10:00:00Z"
     },
     {
       "id": "prod-towel-03",
-      "companyId": "comp-pranav-impex",
-      "companyName": "Pranav Impex",
-      "companyUpiId": "pranavimpex@canarabank",
+      "companyId": "comp-vedic-crafts",
+      "companyName": "Vedic Crafts Artisan Guild",
+      "companyUpiId": "vediccrafts@canarabank",
       "companyBankName": "Canara Bank (Panipat)",
-      "title": "Pranav Impex Super Absorbent 700 GSM Hotel Collection Bath Sheet",
+      "title": "Super Absorbent 700 GSM Hotel Collection Bath Sheet",
       "category": "Towels",
-      "subCategory": "Hotel Bath Sheet",
-      "price": 850,
-      "originalPrice": 1250,
-      "discountPercentage": 32,
-      "stock": 28,
+      "subCategory": "Jumbo Luxury Bath Sheet",
+      "price": 999,
+      "originalPrice": 1499,
+      "discountPercentage": 33,
+      "stock": 18,
       "images": [
         "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
         "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Extra large 700 GSM oversized bath sheet used by 5-star hotel chains. Substantial weight, double-stitched reinforced hem, and maximum absorbency.",
+      "description": "Luxury hospitality extra-large bath sheet with deep pile terry yarn. Cloud-like fluffiness and maximum moisture retention for spa-grade comfort.",
       "weaveDetails": {
-        "fabric": "100% Ring-Spun Long Staple Cotton (700 GSM)",
-        "loomType": "High-Speed Terry Loom",
-        "craftTimeDays": 2,
+        "fabric": "Zero-Twist 100% Cotton Loops (700 GSM)",
+        "loomType": "Precision Air-Jet Weave",
+        "craftTimeDays": 3,
         "originState": "Haryana",
         "giCertified": false,
-        "artisanName": "Pranav Export Division"
+        "artisanName": "Panipat Terry Loom Division"
       },
-      "dimensions": "80 x 160 cm (Extra Large Bath Sheet)",
-      "washCare": "Warm wash, tumble dry medium.",
+      "dimensions": "90 x 180 cm (Extra Large Bath Sheet)",
+      "washCare": "Wash separately before first use.",
       "featured": true,
-      "createdAt": "2026-11-17T11:00:00Z"
+      "createdAt": "2026-11-14T11:00:00Z"
     },
     {
       "id": "prod-towel-04",
-      "companyId": "comp-akm-textiles",
-      "companyName": "AKM Textiles",
-      "companyUpiId": "akmtextiles@hdfcbank",
+      "companyId": "comp-mayil-textiles",
+      "companyName": "Mayil Weavers Cooperative",
+      "companyUpiId": "mayilweavers@hdfcbank",
       "companyBankName": "HDFC Bank (Salem)",
-      "title": "AKM Textiles Handloom Yarn-Dyed Striped Cotton Bath Towel (Set of 2)",
+      "title": "Handloom Yarn-Dyed Striped Cotton Bath Towel (Set of 2)",
       "category": "Towels",
-      "subCategory": "Handloom Striped Towel",
-      "price": 599,
-      "originalPrice": 850,
-      "discountPercentage": 29,
-      "stock": 50,
+      "subCategory": "Heritage Striped Towel",
+      "price": 649,
+      "originalPrice": 899,
+      "discountPercentage": 28,
+      "stock": 28,
       "images": [
-        "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80"
+        "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Traditional yarn-dyed handloom towels woven with double cotton threads for everyday durability and quick drying in Indian tropical climates.",
+      "description": "Traditional yarn-dyed daily use bath towels woven with combed twist cotton. Textured weave offers gentle skin exfoliation and natural breathability.",
       "weaveDetails": {
-        "fabric": "100% Pure Indian Cotton (450 GSM)",
-        "loomType": "Handloom Frame Loom",
+        "fabric": "100% Coarse Weave Cotton (450 GSM)",
+        "loomType": "Handloom Frame Weave",
         "craftTimeDays": 4,
         "originState": "Tamil Nadu",
         "giCertified": true,
         "artisanName": "Salem Handloom Weavers Unit"
       },
-      "dimensions": "75 x 145 cm - Pack of 2",
-      "washCare": "Machine wash cold.",
+      "dimensions": "75 x 145 cm",
+      "washCare": "Colorfast. Machine wash cold.",
       "featured": false,
-      "createdAt": "2026-11-17T16:00:00Z"
+      "createdAt": "2026-11-16T14:00:00Z"
     },
     {
       "id": "prod-mat-01",
-      "companyId": "comp-sri-traders",
-      "companyName": "Sri Traders",
-      "companyUpiId": "sritraders@sbi",
+      "companyId": "comp-kaveri-weavers",
+      "companyName": "Kaveri Handloom Weavers Society",
+      "companyUpiId": "kaveriweavers@sbi",
       "companyBankName": "State Bank of India (Karur)",
-      "title": "Sri Traders Non-Slip Cotton Chenille Thick Floor Mat (Set of 2)",
+      "title": "Non-Slip Cotton Chenille Thick Floor Mat (Set of 2)",
       "category": "Floor mat",
-      "subCategory": "Anti-Skid Floor Mat",
+      "subCategory": "Chenille Bath & Door Mat",
       "price": 499,
-      "originalPrice": 750,
-      "discountPercentage": 33,
-      "stock": 60,
+      "originalPrice": 799,
+      "discountPercentage": 38,
+      "stock": 45,
       "images": [
         "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80"
+        "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Ultra absorbent thick cotton chenille floor mat with hot-melt anti-skid rubber backing. Ideal for bedroom entrance, bathroom doors, and kitchen areas.",
+      "description": "High-density micro-chenille yarns tufted for cloud-soft cushioning underfoot. Includes high-durability latex spray anti-skid bottom backing.",
       "weaveDetails": {
-        "fabric": "Thick Cotton Chenille with Non-Slip TPR Backing",
-        "loomType": "Tufting Loom",
-        "craftTimeDays": 2,
+        "fabric": "Pure Micro-Chenille Cotton + TPR Non-Slip Backing",
+        "loomType": "Tufted Handloom",
+        "craftTimeDays": 1,
         "originState": "Tamil Nadu",
         "giCertified": false,
-        "artisanName": "Sri Traders Furnishings"
+        "artisanName": "Karur Furnishings Unit"
       },
-      "dimensions": "40 x 60 cm (Set of 2 Mats)",
-      "washCare": "Machine wash cold gentle cycle. Do not wring.",
+      "dimensions": "40 x 60 cm (Set of 2 Pieces)",
+      "washCare": "Machine wash cold gentle cycle. Do not iron backing.",
       "featured": true,
-      "createdAt": "2026-11-18T09:00:00Z"
+      "createdAt": "2026-11-12T13:00:00Z"
     },
     {
       "id": "prod-mat-02",
-      "companyId": "comp-akm-textiles",
-      "companyName": "AKM Textiles",
-      "companyUpiId": "akmtextiles@hdfcbank",
+      "companyId": "comp-mayil-textiles",
+      "companyName": "Mayil Weavers Cooperative",
+      "companyUpiId": "mayilweavers@hdfcbank",
       "companyBankName": "HDFC Bank (Salem)",
-      "title": "AKM Textiles Heavy Handloom Braided Jute & Cotton Floor Mat",
+      "title": "Heavy Handloom Braided Jute & Cotton Floor Mat",
       "category": "Floor mat",
-      "subCategory": "Eco-Friendly Jute Mat",
-      "price": 550,
-      "originalPrice": 799,
-      "discountPercentage": 31,
-      "stock": 30,
-      "images": [
-        "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80"
-      ],
-      "description": "Hand-braided natural golden jute intermeshed with recycled cotton yarn. Heavyweight, reversible, dirt-trapping, and brings a warm organic feel to any doorway.",
-      "weaveDetails": {
-        "fabric": "Natural Golden Jute & Handloom Cotton Weave",
-        "loomType": "Hand Braided Pit Loom",
-        "craftTimeDays": 5,
-        "originState": "Tamil Nadu",
-        "giCertified": true,
-        "artisanName": "M. Palanisamy & Weavers"
-      },
-      "dimensions": "45 x 75 cm (Large Door Mat)",
-      "washCare": "Spot clean or shake off dirt. Do not soak in water.",
-      "featured": true,
-      "createdAt": "2026-11-18T14:00:00Z"
-    },
-    {
-      "id": "prod-mat-03",
-      "companyId": "comp-pranav-impex",
-      "companyName": "Pranav Impex",
-      "companyUpiId": "pranavimpex@canarabank",
-      "companyBankName": "Canara Bank (Panipat)",
-      "title": "Pranav Impex High-Density Microfiber Living Room Floor Runner Mat",
-      "category": "Floor mat",
-      "subCategory": "Long Floor Runner",
+      "subCategory": "Reversible Braided Oval Mat",
       "price": 699,
       "originalPrice": 999,
       "discountPercentage": 30,
+      "stock": 22,
+      "images": [
+        "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80"
+      ],
+      "description": "Eco-friendly hand-braided mat blending natural raw jute with recycled handloom cotton yarns. Reversible, robust, and ideal for heavy entryway traffic.",
+      "weaveDetails": {
+        "fabric": "70% Golden Jute Fiber + 30% Cotton Weft",
+        "loomType": "Hand-Braided Floor Craft",
+        "craftTimeDays": 3,
+        "originState": "Tamil Nadu",
+        "giCertified": true,
+        "artisanName": "Heritage Artisan Collective"
+      },
+      "dimensions": "50 x 80 cm (Oval)",
+      "washCare": "Spot clean or vacuum. Shake outdoors.",
+      "featured": true,
+      "createdAt": "2026-11-13T15:00:00Z"
+    },
+    {
+      "id": "prod-mat-03",
+      "companyId": "comp-vedic-crafts",
+      "companyName": "Vedic Crafts Artisan Guild",
+      "companyUpiId": "vediccrafts@canarabank",
+      "companyBankName": "Canara Bank (Panipat)",
+      "title": "High-Density Microfiber Living Room Floor Runner Mat",
+      "category": "Floor mat",
+      "subCategory": "Long Bedside & Kitchen Runner",
+      "price": 899,
+      "originalPrice": 1299,
+      "discountPercentage": 31,
       "stock": 25,
       "images": [
-        "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80"
+        "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
+        "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Long bedside and hallway runner mat engineered with high-density microfiber yarns. Cushions feet, traps dust, and features a heavy non-slip rubber grip.",
+      "description": "Ultra-absorbent high-pile floor runner tailored for corridors, kitchens, and bedside walkways. Anti-fade, dust trapping, and machine washable.",
       "weaveDetails": {
-        "fabric": "High Density Microfiber Pile with Rubber Grip",
-        "loomType": "Precision Tufted Machine Loom",
+        "fabric": "Fine Microfiber Shag with Anti-Skid Rubber Bottom",
+        "loomType": "Mechanical Tuft Loom",
         "craftTimeDays": 2,
         "originState": "Haryana",
         "giCertified": false,
-        "artisanName": "Pranav Mat Division"
+        "artisanName": "Panipat Floor Rug Division"
       },
-      "dimensions": "45 x 120 cm (Long Runner)",
-      "washCare": "Vacuum clean or gentle hand wash.",
+      "dimensions": "50 x 140 cm (Long Runner)",
+      "washCare": "Machine wash cold, dry flat in shade.",
       "featured": false,
-      "createdAt": "2026-11-19T08:30:00Z"
+      "createdAt": "2026-11-15T16:00:00Z"
     },
     {
       "id": "prod-mat-04",
-      "companyId": "comp-abc-textiles",
-      "companyName": "ABC Textiles",
-      "companyUpiId": "abctextiles@icicibank",
+      "companyId": "comp-deccan-handloom",
+      "companyName": "Deccan Handloom Producers",
+      "companyUpiId": "deccanhandloom@icicibank",
       "companyBankName": "ICICI Bank (Solapur)",
-      "title": "ABC Textiles Textured Hand-Tufted Cotton Bathroom & Living Floor Mat",
+      "title": "Textured Hand-Tufted Cotton Bathroom & Living Floor Mat",
       "category": "Floor mat",
-      "subCategory": "Textured Cotton Mat",
+      "subCategory": "Geometric Relief Bath Mat",
       "price": 599,
       "originalPrice": 850,
       "discountPercentage": 29,
-      "stock": 35,
+      "stock": 30,
       "images": [
         "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80"
+        "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80"
       ],
-      "description": "Classic geometric embossed pattern with high-low tufted cotton loops. Highly absorbent, machine washable, and crafted with anti-slip backing.",
+      "description": "Artisan-tufted geometric relief patterns rendered on 100% thick unbleached cotton base. Heavyweight construction prevents shifting without synthetic rubber backing.",
       "weaveDetails": {
-        "fabric": "100% Tufted Cotton Surface",
-        "loomType": "Hand-Guided Tuft Loom",
+        "fabric": "100% Unbleached Heavy Handloom Cotton",
+        "loomType": "Hand-Tufted Frame",
         "craftTimeDays": 3,
         "originState": "Maharashtra",
         "giCertified": false,
         "artisanName": "Solapur Craft Cluster"
       },
-      "dimensions": "50 x 80 cm",
-      "washCare": "Machine wash cold separately.",
-      "featured": true,
-      "createdAt": "2026-11-19T10:00:00Z"
+      "dimensions": "45 x 70 cm",
+      "washCare": "Gentle wash cold, natural air dry.",
+      "featured": false,
+      "createdAt": "2026-11-16T17:00:00Z"
     }
   ],
   "orders": [
-    {
-      "id": "ORD-2026-9714",
-      "createdAt": "2026-11-20T06:30:42.911Z",
-      "customer": {
-        "name": "Meera Krishnan",
-        "email": "meera.krishnan@example.com",
-        "phone": "+91 98401 92834",
-        "address": "Flat 302, Palm Grove Apartments, 14th Main Road, Indiranagar",
-        "city": "Bengaluru",
-        "state": "Karnataka",
-        "pincode": "560038"
-      },
-      "items": [
-        {
-          "productId": "prod-bedsheet-01",
-          "title": "Sri Traders 100% Pure Cotton King Size Bedsheet with 2 Pillow Covers",
-          "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
-          "price": 1299,
-          "quantity": 1,
-          "companyId": "comp-sri-traders",
-          "companyName": "Sri Traders",
-          "companyUpiId": "sritraders@sbi",
-          "companyBankName": "State Bank of India (Karur)"
-        }
-      ],
-      "companyId": "comp-sri-traders",
-      "companyName": "Sri Traders",
-      "totalAmount": 1299,
-      "payment": {
-        "method": "UPI",
-        "upiId": "sritraders@sbi",
-        "recipientName": "Sri Traders Commercial Account",
-        "recipientBank": "State Bank of India (A/C: ...0194)",
-        "status": "VERIFIED",
-        "upiDeepLink": "upi://pay?pa=sritraders@sbi&pn=Sri%20Traders&am=1299&cu=INR&tn=ORD-2026-9714",
-        "transactionRef": "UPI/391284974180/AutoVerified",
-        "paidAt": "2026-11-20T06:30:44.763Z"
-      },
-      "status": "PAYMENT_CONFIRMED",
-      "shipping": {
-        "carrier": "India Post Speed Post",
-        "trackingNumber": "HLM283495437IN",
-        "trackingUrl": "https://www.indiapost.gov.in/",
-        "estimatedDeliveryDate": "2026-11-24"
-      },
-      "timeline": [
-        {
-          "status": "PAYMENT_CONFIRMED",
-          "title": "Direct UPI Payment Credited",
-          "description": "Payment of ₹1,299 confirmed to Sri Traders Commercial Account (sritraders@sbi). UTR: UPI/391284974180/AutoVerified",
-          "location": "State Bank of India (A/C: ...0194)",
-          "timestamp": "20 Nov 2026, 12:00 pm",
-          "completed": true
-        },
-        {
-          "status": "PAYMENT_PENDING",
-          "title": "Order Initiated - Direct UPI Payment Requested",
-          "description": "Awaiting direct UPI payment of ₹1,299 to Sri Traders UPI ID: sritraders@sbi.",
-          "location": "Payment Gateway",
-          "timestamp": "20 Nov 2026, 12:00 pm",
-          "completed": true
-        }
-      ]
-    },
-    {
-      "id": "ORD-2026-1967",
-      "createdAt": "2026-11-20T06:28:38.614Z",
-      "customer": {
-        "name": "Meera Krishnan",
-        "email": "meera.krishnan@example.com",
-        "phone": "+91 98401 92834",
-        "address": "Flat 302, Palm Grove Apartments, 14th Main Road, Indiranagar",
-        "city": "Bengaluru",
-        "state": "Karnataka",
-        "pincode": "560038"
-      },
-      "items": [
-        {
-          "productId": "prod-bedsheet-01",
-          "title": "Sri Traders 100% Pure Cotton King Size Bedsheet with 2 Pillow Covers",
-          "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
-          "price": 1299,
-          "quantity": 1,
-          "companyId": "comp-sri-traders",
-          "companyName": "Sri Traders",
-          "companyUpiId": "sritraders@sbi",
-          "companyBankName": "State Bank of India (Karur)"
-        }
-      ],
-      "companyId": "comp-sri-traders",
-      "companyName": "Sri Traders",
-      "totalAmount": 1299,
-      "payment": {
-        "method": "UPI",
-        "upiId": "sritraders@sbi",
-        "recipientName": "Sri Traders Commercial Account",
-        "recipientBank": "State Bank of India (A/C: ...0194)",
-        "status": "PENDING",
-        "upiDeepLink": "upi://pay?pa=sritraders@sbi&pn=Sri%20Traders&am=1299&cu=INR&tn=ORD-2026-1967"
-      },
-      "status": "PAYMENT_PENDING",
-      "shipping": {
-        "carrier": "India Post Speed Post",
-        "trackingNumber": "HLM728675981IN",
-        "trackingUrl": "https://www.indiapost.gov.in/",
-        "estimatedDeliveryDate": "2026-11-24"
-      },
-      "timeline": [
-        {
-          "status": "PAYMENT_PENDING",
-          "title": "Order Initiated - Direct UPI Payment Requested",
-          "description": "Awaiting direct UPI payment of ₹1,299 to Sri Traders UPI ID: sritraders@sbi.",
-          "location": "Payment Gateway",
-          "timestamp": "20 Nov 2026, 11:58 am",
-          "completed": true
-        }
-      ]
-    },
-    {
-      "id": "ORD-2026-7961",
-      "createdAt": "2026-11-20T06:20:10.052Z",
-      "customer": {
-        "name": "Kavitha Ramesh",
-        "email": "kavitha@example.com",
-        "phone": "+91 94421 88990",
-        "address": "12, Sarada College Road",
-        "city": "Salem",
-        "state": "Tamil Nadu",
-        "pincode": "636016"
-      },
-      "items": [
-        {
-          "productId": "prod-bedsheet-02",
-          "title": "AKM Textiles Heavy Jacquard Glace Cotton Double Bedsheet",
-          "image": "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2",
-          "price": 1450,
-          "quantity": 1,
-          "companyId": "comp-akm-textiles",
-          "companyName": "AKM Textiles",
-          "companyUpiId": "akmtextiles@hdfcbank",
-          "companyBankName": "HDFC Bank (Salem)"
-        }
-      ],
-      "companyId": "comp-akm-textiles",
-      "companyName": "AKM Textiles",
-      "totalAmount": 1450,
-      "payment": {
-        "method": "UPI",
-        "upiId": "akmtextiles@hdfcbank",
-        "recipientName": "AKM Textiles Partnership",
-        "recipientBank": "HDFC Bank (A/C: ...0934)",
-        "status": "VERIFIED",
-        "upiDeepLink": "upi://pay?pa=akmtextiles@hdfcbank&pn=AKM%20Textiles&am=1450&cu=INR&tn=ORD-2026-7961",
-        "transactionRef": "UPI/981204821940/PhonePe",
-        "paidAt": "2026-11-20T06:20:25.810Z"
-      },
-      "status": "PAYMENT_CONFIRMED",
-      "shipping": {
-        "carrier": "India Post Speed Post",
-        "trackingNumber": "HLM495644217IN",
-        "trackingUrl": "https://www.indiapost.gov.in/",
-        "estimatedDeliveryDate": "2026-11-24"
-      },
-      "timeline": [
-        {
-          "status": "PAYMENT_CONFIRMED",
-          "title": "Direct UPI Payment Credited",
-          "description": "Payment of ₹1,450 confirmed to AKM Textiles Partnership (akmtextiles@hdfcbank). UTR: UPI/981204821940/PhonePe",
-          "location": "HDFC Bank (A/C: ...0934)",
-          "timestamp": "20 Nov 2026, 11:50 am",
-          "completed": true
-        },
-        {
-          "status": "PAYMENT_PENDING",
-          "title": "Order Initiated - Direct UPI Payment Requested",
-          "description": "Awaiting direct UPI payment of ₹1,450 to AKM Textiles UPI ID: akmtextiles@hdfcbank.",
-          "location": "Payment Gateway",
-          "timestamp": "20 Nov 2026, 11:50 am",
-          "completed": true
-        }
-      ]
-    },
     {
       "id": "ORD-2026-8942",
       "createdAt": "2026-11-18T14:32:00Z",
@@ -701,28 +519,28 @@
       "items": [
         {
           "productId": "prod-bedsheet-01",
-          "title": "Sri Traders 100% Pure Cotton King Size Bedsheet with 2 Pillow Covers",
+          "title": "100% Pure Cotton King Size Bedsheet with 2 Pillow Covers",
           "image": "https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=800&q=80",
           "price": 1299,
           "quantity": 1,
-          "companyId": "comp-sri-traders",
-          "companyName": "Sri Traders",
-          "companyUpiId": "sritraders@sbi",
+          "companyId": "comp-kaveri-weavers",
+          "companyName": "Kaveri Handloom Weavers Society",
+          "companyUpiId": "kaveriweavers@sbi",
           "companyBankName": "State Bank of India (Karur)"
         }
       ],
-      "companyId": "comp-sri-traders",
-      "companyName": "Sri Traders",
+      "companyId": "comp-kaveri-weavers",
+      "companyName": "Kaveri Handloom Weavers Society",
       "totalAmount": 1299,
       "payment": {
         "method": "UPI",
-        "upiId": "sritraders@sbi",
-        "recipientName": "Sri Traders Commercial Account",
+        "upiId": "kaveriweavers@sbi",
+        "recipientName": "Kaveri Handloom Weavers Society",
         "recipientBank": "State Bank of India (A/C: ...0194)",
         "status": "VERIFIED",
         "transactionRef": "UPI/332145981290/Paytm",
         "paidAt": "2026-11-18T14:35:12Z",
-        "upiDeepLink": "upi://pay?pa=sritraders@sbi&pn=Sri%20Traders&am=1299&cu=INR&tr=ORD-2026-8942"
+        "upiDeepLink": "upi://pay?pa=kaveriweavers@sbi&pn=Kaveri%20Handloom&am=1299&cu=INR&tr=ORD-2026-8942"
       },
       "status": "IN_TRANSIT",
       "shipping": {
@@ -736,7 +554,7 @@
         {
           "status": "PAYMENT_CONFIRMED",
           "title": "Direct UPI Payment Credited",
-          "description": "Payment of ₹1,299 successfully deposited directly into Sri Traders SBI Account (UTR: UPI/332145981290).",
+          "description": "Payment of ₹1,299 successfully deposited directly into Kaveri Handloom Weavers Society SBI Account (UTR: UPI/332145981290).",
           "location": "SBI Karur Main Branch",
           "timestamp": "2026-11-18 14:35",
           "completed": true
@@ -745,7 +563,7 @@
           "status": "PREPARING",
           "title": "Quality Inspection & Eco Packaging",
           "description": "Bedsheet inspected for thread consistency and packed in moisture-resistant protective cover.",
-          "location": "Sri Traders Warehouse, Karur",
+          "location": "Society Warehouse, Karur",
           "timestamp": "2026-11-19 08:30",
           "completed": true
         },
@@ -780,6 +598,184 @@
           "location": "Customer Address",
           "timestamp": "Expected Nov 22",
           "completed": false
+        }
+      ]
+    },
+    {
+      "id": "ORD-2026-5510",
+      "createdAt": "2026-11-17T09:15:00Z",
+      "customer": {
+        "name": "Ananya Sharma",
+        "email": "ananya.s@example.com",
+        "phone": "+91 98112 34567",
+        "address": "B-204, Green Glen Layout, Bellandur",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560103"
+      },
+      "items": [
+        {
+          "productId": "prod-mat-01",
+          "title": "Non-Slip Cotton Chenille Thick Floor Mat (Set of 2)",
+          "image": "https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80",
+          "price": 499,
+          "quantity": 1,
+          "companyId": "comp-kaveri-weavers",
+          "companyName": "Kaveri Handloom Weavers Society",
+          "companyUpiId": "kaveriweavers@sbi",
+          "companyBankName": "State Bank of India (Karur)"
+        }
+      ],
+      "companyId": "comp-kaveri-weavers",
+      "companyName": "Kaveri Handloom Weavers Society",
+      "totalAmount": 499,
+      "payment": {
+        "method": "UPI",
+        "upiId": "kaveriweavers@sbi",
+        "recipientName": "Kaveri Handloom Weavers Society",
+        "recipientBank": "State Bank of India (A/C: ...0194)",
+        "status": "VERIFIED",
+        "transactionRef": "UPI/239108420199/GPay",
+        "paidAt": "2026-11-17T09:17:40Z",
+        "upiDeepLink": "upi://pay?pa=kaveriweavers@sbi&pn=Kaveri%20Handloom&am=499&cu=INR&tr=ORD-2026-5510"
+      },
+      "status": "OUT_FOR_DELIVERY",
+      "shipping": {
+        "carrier": "BlueDart Express",
+        "trackingNumber": "BD490218940IN",
+        "trackingUrl": "https://www.bluedart.com/",
+        "estimatedDeliveryDate": "2026-11-20",
+        "dispatchedDate": "2026-11-18T11:00:00Z"
+      },
+      "timeline": [
+        {
+          "status": "PAYMENT_CONFIRMED",
+          "title": "Payment Credited via UPI",
+          "description": "Amount ₹499 credited directly to Kaveri Handloom Weavers Society account (Ref: UPI/239108420199).",
+          "location": "SBI Karur",
+          "timestamp": "2026-11-17 09:17",
+          "completed": true
+        },
+        {
+          "status": "PREPARING",
+          "title": "Finishing & Packaging",
+          "description": "Floor mats packed in sealed polybag with handling instructions.",
+          "location": "Society Warehouse",
+          "timestamp": "2026-11-17 16:30",
+          "completed": true
+        },
+        {
+          "status": "DISPATCHED",
+          "title": "Dispatched via BlueDart Express",
+          "description": "Air Cargo booked under AWB: BD490218940IN.",
+          "location": "Coimbatore Cargo Terminal",
+          "timestamp": "2026-11-18 11:00",
+          "completed": true
+        },
+        {
+          "status": "IN_TRANSIT",
+          "title": "Arrived at Bengaluru Airport Hub",
+          "description": "Processed through Bengaluru domestic cargo sorting facility.",
+          "location": "Bengaluru Hub",
+          "timestamp": "2026-11-19 22:10",
+          "completed": true
+        },
+        {
+          "status": "OUT_FOR_DELIVERY",
+          "title": "Out for Delivery Today",
+          "description": "Courier executive (Rajesh Kumar - +91 99002 11223) has left for delivery.",
+          "location": "Bellandur Delivery Facility, Bengaluru",
+          "timestamp": "2026-11-20 09:15",
+          "completed": true
+        },
+        {
+          "status": "DELIVERED",
+          "title": "Delivered",
+          "description": "Pending delivery confirmation.",
+          "location": "Bellandur, Bengaluru",
+          "timestamp": "Today by 2:00 PM",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "ORD-2026-7961",
+      "createdAt": "2026-11-19T11:15:00Z",
+      "customer": {
+        "name": "Kavitha Ramesh",
+        "email": "kavitha.r@example.com",
+        "phone": "+91 98402 33445",
+        "address": "12, 4th Cross, Malleshwaram",
+        "city": "Bengaluru",
+        "state": "Karnataka",
+        "pincode": "560003"
+      },
+      "items": [
+        {
+          "productId": "prod-bedsheet-02",
+          "title": "Heavy Jacquard Glace Cotton Double Bedsheet",
+          "image": "https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?auto=format&fit=crop&w=800&q=80",
+          "price": 1450,
+          "quantity": 1,
+          "companyId": "comp-mayil-textiles",
+          "companyName": "Mayil Weavers Cooperative",
+          "companyUpiId": "mayilweavers@hdfcbank",
+          "companyBankName": "HDFC Bank (Salem)"
+        }
+      ],
+      "companyId": "comp-mayil-textiles",
+      "companyName": "Mayil Weavers Cooperative",
+      "totalAmount": 1450,
+      "payment": {
+        "method": "UPI",
+        "upiId": "mayilweavers@hdfcbank",
+        "recipientName": "Mayil Weavers Cooperative Society",
+        "recipientBank": "HDFC Bank (A/C: ...0934)",
+        "status": "VERIFIED",
+        "transactionRef": "UPI/558912389104/PhonePe",
+        "paidAt": "2026-11-19T11:20:00Z",
+        "upiDeepLink": "upi://pay?pa=mayilweavers@hdfcbank&pn=Mayil%20Weavers&am=1450&cu=INR&tr=ORD-2026-7961"
+      },
+      "status": "DELIVERED",
+      "shipping": {
+        "carrier": "India Post Speed Post",
+        "trackingNumber": "EM890123456IN",
+        "trackingUrl": "https://www.indiapost.gov.in/",
+        "estimatedDeliveryDate": "2026-11-23",
+        "dispatchedDate": "2026-11-20T10:00:00Z"
+      },
+      "timeline": [
+        {
+          "status": "PAYMENT_CONFIRMED",
+          "title": "Direct UPI Payment Credited",
+          "description": "Payment of ₹1,450 deposited to Mayil Weavers Cooperative HDFC Account.",
+          "location": "HDFC Salem Branch",
+          "timestamp": "2026-11-19 11:20",
+          "completed": true
+        },
+        {
+          "status": "PREPARING",
+          "title": "Quality Check Completed",
+          "description": "Textile quality verified and packed in eco-friendly linen pouch.",
+          "location": "Salem Weaving Hub",
+          "timestamp": "2026-11-19 16:00",
+          "completed": true
+        },
+        {
+          "status": "DISPATCHED",
+          "title": "Dispatched with Carrier",
+          "description": "Dispatched via Speed Post under tracking EM890123456IN.",
+          "location": "Salem HPO",
+          "timestamp": "2026-11-20 10:00",
+          "completed": true
+        },
+        {
+          "status": "DELIVERED",
+          "title": "Delivered to Customer",
+          "description": "Delivered safely and signed by customer.",
+          "location": "Malleshwaram, Bengaluru",
+          "timestamp": "2026-11-23 15:30",
+          "completed": true
         }
       ]
     }

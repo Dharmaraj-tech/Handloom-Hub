@@ -7,6 +7,7 @@ import {
   CreditCard,
   Users,
   ArrowLeft,
+  ShieldCheck,
 } from "lucide-react";
 
 export default function CompanyDetailPage({
@@ -14,9 +15,9 @@ export default function CompanyDetailPage({
 }: {
   params: { id: string };
 }) {
-  const company = getCompanyById(params.id);
+  const rawCompany = getCompanyById(params.id);
 
-  if (!company) {
+  if (!rawCompany) {
     return (
       <div className="max-w-xl mx-auto py-24 text-center px-4 bg-[#F7F2E8]">
         <h2 className="font-serif text-2xl font-bold text-[#332B27]">Company Not Found</h2>
@@ -31,7 +32,25 @@ export default function CompanyDetailPage({
     );
   }
 
-  const products = getProducts({ companyId: company.id });
+  // Sanitize company to hide bank and UPI details for customer
+  const company = {
+    ...rawCompany,
+    bankDetails: {
+      accountHolderName: "",
+      bankName: "",
+      accountNumber: "",
+      ifsc: "",
+      upiId: "",
+      merchantCode: "",
+    },
+  };
+
+  const rawProducts = getProducts({ companyId: company.id });
+  const products = rawProducts.map((p) => ({
+    ...p,
+    companyUpiId: "",
+    companyBankName: "",
+  }));
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12 bg-[#F7F2E8]">
@@ -60,7 +79,7 @@ export default function CompanyDetailPage({
                 <span className="px-2 py-0.5 bg-white/20 backdrop-blur-md text-white text-[10px] font-semibold rounded">
                   Est. {company.registeredYear}
                 </span>
-                {company.name.toLowerCase().includes("sri traders") && (
+                {(company.id === "comp-kaveri-weavers" || company.name.toLowerCase().includes("kaveri")) && (
                   <span className="px-2 py-0.5 bg-[#722F37] text-white text-[10px] font-semibold rounded">
                     Central Platform Hub
                   </span>
@@ -74,27 +93,34 @@ export default function CompanyDetailPage({
           </div>
         </div>
 
-        {/* Bank & UPI Routing Highlight */}
+        {/* Craftsmanship & Guild Highlight */}
         <div className="p-6 sm:p-8 bg-[#FAF7F1] border-t border-[#E5D9C9] grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="space-y-1">
-            <span className="text-[10px] uppercase tracking-wider text-[#665A50] font-semibold block">Overview</span>
-            <p className="text-xs text-[#665A50] font-light leading-relaxed">{company.description}</p>
+            <span className="text-[10px] uppercase tracking-wider text-[#801824] font-bold block">Overview</span>
+            <p className="text-xs text-[#2E2420] font-normal leading-relaxed">{company.description}</p>
           </div>
 
           <div className="space-y-1">
-            <span className="text-[10px] uppercase tracking-wider text-[#665A50] font-semibold block">Official Bank Details</span>
-            <p className="text-xs font-bold text-[#332B27]">{company.bankDetails.bankName}</p>
-            <p className="text-[11px] text-[#665A50] font-mono">A/C: {company.bankDetails.accountNumber}</p>
-            <p className="text-[11px] text-[#665A50] font-mono">IFSC: {company.bankDetails.ifsc}</p>
+            <span className="text-[10px] uppercase tracking-wider text-[#801824] font-bold block">Textile Specialties</span>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {company.specialties.map((spec, i) => (
+                <span key={i} className="text-xs bg-white text-[#1A1412] px-2.5 py-1 rounded border border-[#E5D9C9] font-medium">
+                  {spec}
+                </span>
+              ))}
+            </div>
+            <p className="text-[11px] text-[#735A4B] pt-1">Established {company.registeredYear} • {company.city}, {company.state}</p>
           </div>
 
-          <div className="bg-[#FFFFFF] p-4 rounded-[6px] border border-[#E5D9C9] space-y-1">
-            <span className="text-[10px] text-[#722F37] font-semibold uppercase tracking-wider flex items-center gap-1">
-              <CreditCard className="w-3 h-3" /> Direct UPI VPA
+          <div className="bg-[#FFFFFF] p-4 rounded-[6px] border border-[#E5D9C9] space-y-1.5">
+            <span className="text-[10px] text-[#254C3A] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#254C3A]" /> Certified Handloom Guild
             </span>
-            <p className="text-[11px] text-[#665A50] font-light">Payments for this house deposit directly to:</p>
-            <p className="text-xs font-mono font-bold text-[#722F37] select-all bg-[#F7F2E8] p-1.5 rounded border border-[#E5D9C9]">
-              {company.bankDetails.upiId}
+            <p className="text-xs text-[#2E2420] font-normal leading-relaxed">
+              Every textile from {company.name} undergoes authentic master weaver quality verification and eco-friendly packaging.
+            </p>
+            <p className="text-[11px] font-semibold text-[#801824] pt-1">
+              Direct Weaver Sourcing via HANDLOOM HUB • Direct from Weavers Society
             </p>
           </div>
         </div>

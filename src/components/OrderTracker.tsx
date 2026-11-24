@@ -262,16 +262,10 @@ export default function OrderTracker({ order }: { order: Order }) {
                   {order.payment.recipientName}
                 </span>
               </div>
-              <div className="flex justify-between items-start py-1 border-b border-[#E5D9C9]/50">
-                <span className="text-[#665A50]">Bank:</span>
-                <span className="font-semibold text-right text-[#332B27]">
-                  {order.payment.recipientBank}
-                </span>
-              </div>
               <div className="flex justify-between items-center py-1 border-b border-[#E5D9C9]/50">
-                <span className="text-[#665A50]">Beneficiary UPI ID:</span>
-                <span className="font-mono font-bold text-[#722F37]">
-                  {order.payment.upiId}
+                <span className="text-[#665A50]">Settlement Channel:</span>
+                <span className="font-semibold text-right text-[#254C3A]">
+                  Direct Merchant Settlement
                 </span>
               </div>
               {order.payment.transactionRef && (

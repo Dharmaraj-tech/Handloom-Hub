@@ -232,23 +232,22 @@ export default function CheckoutPage() {
         {/* Right Column: Order Summary (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
           <div className="bg-[#FFFFFF] p-6 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-5">
-            <h3 className="font-serif text-sm font-bold text-[#332B27] border-b border-[#E5D9C9] pb-3 uppercase tracking-wider">
-              Beneficiary Summary
+            <h3 className="font-serif text-sm font-bold text-[#1A1412] border-b border-[#E5D9C9] pb-3 uppercase tracking-wider">
+              Fulfillment Partner
             </h3>
 
             {primaryGroup && (
               <div className="p-3.5 bg-[#F7F2E8] rounded-[6px] border border-[#E5D9C9] text-xs space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-[#665A50]">
-                    Beneficiary House
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-[#801824]">
+                    Weaving House
                   </span>
-                  <span className="text-[10px] font-semibold text-[#254C3A]">
-                    Direct Settlement
+                  <span className="text-[10px] font-semibold text-[#254C3A] bg-white px-2 py-0.5 rounded border border-[#C2DFCF]">
+                    Verified
                   </span>
                 </div>
-                <p className="font-serif text-sm font-bold text-[#332B27]">{primaryGroup.companyName}</p>
-                <p className="text-[#665A50] font-light text-[11px]">{primaryGroup.companyBankName}</p>
-                <p className="font-mono font-bold text-[#722F37] text-[11px]">{primaryGroup.companyUpiId}</p>
+                <p className="font-serif text-sm font-bold text-[#1A1412]">{primaryGroup.companyName}</p>
+                <p className="text-[#3A2D27] text-xs font-normal">Direct artisan dispatch with 100% insured delivery</p>
               </div>
             )}
 

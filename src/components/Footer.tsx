@@ -1,11 +1,30 @@
 import React from "react";
 import Link from "next/link";
-import { ShieldCheck, Truck, CreditCard, Lock, Sparkles } from "lucide-react";
+import { ShieldCheck, Truck, CreditCard, Lock, Sparkles, Award, Heart } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#332B27] text-[#F7F2E8] pt-16 pb-12 border-t-2 border-[#C5A46D]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#2B1F1D] text-[#F7F2E8] pt-16 pb-12 border-t-2 border-[#C5A46D] relative overflow-hidden">
+      {/* Background Watermark Sketch */}
+      <div className="absolute right-0 top-0 w-96 h-96 opacity-5 pointer-events-none">
+        <img src="/handloom-sketch.jpg" alt="" className="w-full h-full object-contain" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Heritage Quote Banner above Pillars */}
+        <div className="mb-12 pb-8 border-b border-[#433A35] flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="w-8 h-[1px] bg-[#C5A46D]"></span>
+            <p className="font-serif italic text-sm sm:text-base text-[#E5B869]">
+              &ldquo;Preserving centuries of weaving heritage in every thread.&rdquo;
+            </p>
+          </div>
+          <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-[#FAF5EB]/80 font-semibold">
+            <span className="w-2 h-2 rounded-full bg-[#E5B869]"></span>
+            <span>100% Authentic Handloom products Direct from Weavers Society</span>
+          </div>
+        </div>
+
         {/* Editorial Value Pillars */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-12 border-b border-[#433A35]">
           <div className="space-y-2">
@@ -14,7 +33,7 @@ export default function Footer() {
             </span>
             <h4 className="font-serif text-lg text-white">Direct UPI to Weavers</h4>
             <p className="text-xs text-[#E8DDCC] font-light leading-relaxed">
-              Your payments route directly to verified bank accounts of AKM Textiles, ABC Textiles, Sri Traders, or Pranav Impex with zero intermediary delay.
+              Your payments route directly to verified bank accounts of authenticated weaver societies in Karur, Salem, Solapur, and Panipat.
             </p>
           </div>
 
@@ -32,19 +51,19 @@ export default function Footer() {
             <span className="text-xs uppercase tracking-[0.18em] text-[#C5A46D] font-semibold block">
               Transparency
             </span>
-            <h4 className="font-serif text-lg text-white">Live Consignment Tracking</h4>
+            <h4 className="font-serif text-lg text-white">Live Tracking</h4>
             <p className="text-xs text-[#E8DDCC] font-light leading-relaxed">
-              Real-time monitoring from quality check and eco-muslin packing to India Post / BlueDart transit and delivery to your door.
+              Real-time monitoring from quality check and eco-muslin packing to postal AWB dispatch and delivery to your door.
             </p>
           </div>
 
           <div className="space-y-2">
             <span className="text-xs uppercase tracking-[0.18em] text-[#C5A46D] font-semibold block">
-              Protected Commerce
+              Protected Heritage
             </span>
-            <h4 className="font-serif text-lg text-white">Ethical Intermediate Bridge</h4>
+            <h4 className="font-serif text-lg text-white">Ethical Weavers Society</h4>
             <p className="text-xs text-[#E8DDCC] font-light leading-relaxed">
-              Sri Traders ensures fair remuneration for over 420 master weavers across Tamil Nadu, Maharashtra, and Haryana.
+              HANDLOOM HUB protects fair remuneration for master weavers across Tamil Nadu, Maharashtra, and Haryana.
             </p>
           </div>
         </div>
@@ -53,80 +72,94 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 py-12 border-b border-[#433A35]">
           {/* Brand Column (5 cols) */}
           <div className="md:col-span-5 space-y-4">
-            <div className="flex items-baseline gap-2">
-              <span className="font-serif text-3xl font-bold tracking-tight text-white">
-                SRI TRADERS
-              </span>
-              <span className="text-[10px] font-sans tracking-[0.25em] text-[#C5A46D] uppercase">
-                TANTU
-              </span>
+            <div className="flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-full overflow-hidden bg-white p-1 border-2 border-[#C5A46D] shadow-sm shrink-0">
+                <img
+                  src="/logo.jpg"
+                  alt="HANDLOOM HUB Logo"
+                  className="w-full h-full object-contain rounded-full"
+                />
+              </div>
+              <div className="flex flex-col">
+                <span className="font-serif text-xl sm:text-2xl font-bold tracking-[0.14em] text-white uppercase leading-none">
+                  HANDLOOM HUB
+                </span>
+                <span className="text-[10px] tracking-[0.12em] text-[#C5A46D] uppercase font-semibold mt-1">
+                  100% Authentic Handloom products Direct from Weavers Society
+                </span>
+              </div>
             </div>
-            <p className="font-serif italic text-sm text-[#C5A46D]">
-              "Woven with Tradition. Made for Generations."
+            <p className="font-serif italic text-sm text-[#E5B869]">
+              &ldquo;Handloom – A legacy woven with love.&rdquo;
             </p>
             <p className="text-xs text-[#E8DDCC] font-light leading-relaxed max-w-sm">
-              An intermediate textile house curating authentic handloom bedsheets, quick-dry bath towels, and hand-tufted floor furnishings directly from premier weaving houses.
+              Connecting traditional master weavers societies directly with conscious households. Authentic bedsheets, waffle towels, and hand-tufted floor furnishings.
             </p>
+            <div className="pt-1">
+              <span className="inline-block bg-[#1A1412] text-[#C5A46D] border border-[#C5A46D]/40 text-[10px] px-3 py-1 rounded font-medium">
+                Timeless traditional weaves from the heart of Tamil Nadu.
+              </span>
+            </div>
           </div>
 
-          {/* Collections (3 cols) */}
+          {/* Categories Navigation (3 cols) */}
           <div className="md:col-span-3 space-y-3">
             <h5 className="text-white text-xs font-semibold tracking-[0.15em] uppercase">
-              Curated Collections
+              Main Categories
             </h5>
             <ul className="space-y-2 text-xs text-[#E8DDCC] font-light">
               <li>
-                <Link href="/products?category=Bedsheet" className="hover:text-[#C5A46D] transition-colors">
-                  Pure Cotton King & Double Bedsheets
+                <Link href="/products" className="hover:text-[#C5A46D] transition-colors">
+                  Collections (Bedsheets, Towels, Mats)
                 </Link>
               </li>
               <li>
-                <Link href="/products?category=Bedsheet" className="hover:text-[#C5A46D] transition-colors">
-                  Jacquard & Sateen Stripe Linens
+                <Link href="/companies" className="hover:text-[#C5A46D] transition-colors">
+                  Suppliers & Weavers Societies
                 </Link>
               </li>
               <li>
-                <Link href="/products?category=Towels" className="hover:text-[#C5A46D] transition-colors">
-                  600-700 GSM Terry Bath Sheets
+                <Link href="/our-prides" className="hover:text-[#C5A46D] transition-colors">
+                  Our prides (GI Weaves & Heritage)
                 </Link>
               </li>
               <li>
-                <Link href="/products?category=Towels" className="hover:text-[#C5A46D] transition-colors">
-                  Honeycomb Waffle Weave Towels
+                <Link href="/track-order" className="hover:text-[#C5A46D] transition-colors">
+                  Tracking (Live Consignment)
                 </Link>
               </li>
               <li>
-                <Link href="/products?category=Floor mat" className="hover:text-[#C5A46D] transition-colors">
-                  Anti-Skid Cotton Chenille & Jute Mats
+                <Link href="/about" className="hover:text-[#C5A46D] transition-colors">
+                  About us (Mission & Heritage)
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Companies & Portals (4 cols) */}
+          {/* Suppliers & Portals (4 cols) */}
           <div className="md:col-span-4 space-y-3">
             <h5 className="text-white text-xs font-semibold tracking-[0.15em] uppercase">
-              Partner Houses & Portals
+              Partner Weavers Societies
             </h5>
             <ul className="space-y-2 text-xs text-[#E8DDCC] font-light">
               <li>
                 <Link href="/companies" className="hover:text-[#C5A46D] transition-colors">
-                  Sri Traders (Karur Cluster)
+                  Kaveri Handloom Weavers Society (Karur Cluster, Tamil Nadu)
                 </Link>
               </li>
               <li>
                 <Link href="/companies" className="hover:text-[#C5A46D] transition-colors">
-                  AKM Textiles (Salem Cluster)
+                  Mayil Weavers Cooperative (Salem Cluster, Tamil Nadu)
                 </Link>
               </li>
               <li>
                 <Link href="/companies" className="hover:text-[#C5A46D] transition-colors">
-                  ABC Textiles (Solapur Cluster)
+                  Deccan Handloom Producers (Solapur Cluster, Maharashtra)
                 </Link>
               </li>
               <li>
                 <Link href="/companies" className="hover:text-[#C5A46D] transition-colors">
-                  Pranav Impex (Panipat Cluster)
+                  Vedic Crafts Artisan Guild (Panipat Cluster, Haryana)
                 </Link>
               </li>
               <li className="pt-2">
@@ -134,7 +167,7 @@ export default function Footer() {
                   href="/admin"
                   className="inline-flex items-center gap-1.5 text-xs font-medium text-[#C5A46D] hover:underline"
                 >
-                  <Lock className="w-3.5 h-3.5" /> Sri Traders Admin Portal &rarr;
+                  <Lock className="w-3.5 h-3.5" /> Society Admin Portal &rarr;
                 </Link>
               </li>
             </ul>
@@ -143,12 +176,12 @@ export default function Footer() {
 
         {/* Bottom Editorial Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-[11px] text-[#A99C94] font-light">
-          <p>© {new Date().getFullYear()} Sri Traders. All Rights Reserved. Indian Heritage Textiles.</p>
+          <p>© {new Date().getFullYear()} HANDLOOM HUB. 100% Authentic Handloom products Direct from Weavers Society.</p>
           <p className="mt-2 md:mt-0 flex items-center gap-2">
-            <span>Direct settlements via UPI to verified company accounts</span>
+            <span>Direct UPI settlements to weavers society accounts</span>
             <span>•</span>
             <Link href="/track-order" className="text-[#C5A46D] hover:underline">
-              Live Consignment Tracking
+              Tracking
             </Link>
           </p>
         </div>

@@ -42,7 +42,7 @@ export default function AdminPortalPage() {
   // --- FORM STATES ---
   // Product Form
   const [productForm, setProductForm] = useState({
-    companyId: "comp-sri-traders",
+    companyId: "comp-kaveri-weavers",
     title: "",
     category: "Bedsheet",
     subCategory: "King Size Double Bedsheet",
@@ -52,7 +52,7 @@ export default function AdminPortalPage() {
     fabric: "100% Combed Cotton (220 TC)",
     loomType: "Handloom / Auto Weave",
     craftTimeDays: "4",
-    artisanName: "Sri Traders Unit",
+    artisanName: "Master Weavers Unit",
     dimensions: "108 x 108 inches",
     washCare: "Machine wash cold gentle",
     imageUrl: "",
@@ -100,8 +100,8 @@ export default function AdminPortalPage() {
     setLoadingData(true);
     try {
       const [compRes, prodRes, ordRes] = await Promise.all([
-        fetch("/api/companies"),
-        fetch("/api/products"),
+        fetch("/api/companies?scope=admin"),
+        fetch("/api/products?scope=admin"),
         fetch("/api/orders"),
       ]);
       const compData = await compRes.json();
@@ -268,7 +268,7 @@ export default function AdminPortalPage() {
         status: newOrderStatus,
         timelineEvent: {
           title: checkpointTitle || `Status updated to ${newOrderStatus.replace(/_/g, " ")}`,
-          description: checkpointDesc || `Consignment checkpoint recorded by Sri Traders Admin.`,
+          description: checkpointDesc || `Consignment checkpoint recorded by Guild Administrator.`,
           location: checkpointLocation || "Karur Hub",
         },
       };
@@ -335,7 +335,7 @@ export default function AdminPortalPage() {
             <div className="w-12 h-12 bg-[#332B27] text-[#C5A46D] rounded-[8px] flex items-center justify-center mx-auto shadow-sm">
               <Lock className="w-5 h-5" />
             </div>
-            <h1 className="font-serif text-2xl font-bold text-[#332B27]">Sri Traders Admin</h1>
+            <h1 className="font-serif text-2xl font-bold text-[#332B27]">HANDLOOM HUB Admin</h1>
             <p className="text-xs text-[#665A50] font-light">
               Enter master credentials to access the central management console
             </p>
@@ -380,7 +380,7 @@ export default function AdminPortalPage() {
           <div className="bg-[#FAF7F1] p-3 rounded-[6px] border border-[#E5D9C9] text-center">
             <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-light">Default Master Key:</span>
             <code className="text-xs font-mono font-bold text-[#722F37] bg-white px-2 py-0.5 rounded border border-[#E5D9C9] mt-1 inline-block select-all">
-              admin@sritraders
+              admin123
             </code>
           </div>
         </div>
@@ -396,7 +396,7 @@ export default function AdminPortalPage() {
         <div>
           <div className="flex items-baseline gap-2">
             <span className="font-serif text-xl font-bold tracking-tight text-white">
-              SRI TRADERS
+              HANDLOOM HUB
             </span>
             <span className="text-[9px] font-sans tracking-[0.2em] text-[#C5A46D] uppercase">
               TANTU
@@ -497,7 +497,7 @@ export default function AdminPortalPage() {
           <div className="flex items-center gap-2 text-xs">
             <span className="text-[#665A50]">Managing:</span>
             <span className="font-bold text-[#332B27] bg-[#FFFFFF] px-2.5 py-1 rounded-[4px] border border-[#E5D9C9]">
-              AKM • ABC • Sri Traders • Pranav Impex
+              Kaveri • Mayil • Deccan • Vedic Crafts
             </span>
           </div>
         </div>
@@ -530,7 +530,7 @@ export default function AdminPortalPage() {
                   Add New Textile Product
                 </h3>
                 <p className="text-xs text-[#665A50] font-light">
-                  Specify category (Bedsheet, Towels, Floor mat) and assign to AKM Textiles, ABC Textiles, Sri Traders, or Pranav Impex.
+                  Specify category (Bedsheet, Towels, Floor mat) and assign to a participating weavers society.
                 </p>
               </div>
 
@@ -580,7 +580,7 @@ export default function AdminPortalPage() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Sri Traders 100% Pure Cotton King Size Bedsheet with 2 Pillow Covers"
+                      placeholder="e.g. 100% Pure Cotton King Size Bedsheet with 2 Pillow Covers"
                       value={productForm.title}
                       onChange={(e) => setProductForm({ ...productForm, title: e.target.value })}
                       className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
@@ -742,7 +742,7 @@ export default function AdminPortalPage() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. AKM Textiles..."
+                      placeholder="e.g. Kaveri Handloom Weavers Society..."
                       value={companyForm.name}
                       onChange={(e) => setCompanyForm({ ...companyForm, name: e.target.value })}
                       className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
@@ -782,7 +782,7 @@ export default function AdminPortalPage() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. akmtextiles@hdfcbank"
+                      placeholder="e.g. kaveriweavers@sbi"
                       value={companyForm.upiId}
                       onChange={(e) => setCompanyForm({ ...companyForm, upiId: e.target.value })}
                       className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono font-bold"
@@ -794,7 +794,7 @@ export default function AdminPortalPage() {
                     <input
                       type="text"
                       required
-                      placeholder="e.g. HDFC Bank, Salem"
+                      placeholder="e.g. State Bank of India, Karur"
                       value={companyForm.bankName}
                       onChange={(e) => setCompanyForm({ ...companyForm, bankName: e.target.value })}
                       className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
@@ -829,7 +829,7 @@ export default function AdminPortalPage() {
                     <label className="text-xs font-semibold text-[#332B27]">Account Holder Name</label>
                     <input
                       type="text"
-                      placeholder="e.g. AKM Textiles Partnership"
+                      placeholder="e.g. Kaveri Handloom Weavers Society"
                       value={companyForm.accountHolderName}
                       onChange={(e) => setCompanyForm({ ...companyForm, accountHolderName: e.target.value })}
                       className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
@@ -883,7 +883,7 @@ export default function AdminPortalPage() {
                       <tr key={c.id} className="hover:bg-[#FAF7F1]">
                         <td className="p-3 font-bold text-[#332B27]">
                           {c.name}
-                          {c.name.toLowerCase().includes("sri traders") && (
+                          {(c.id === "comp-kaveri-weavers" || c.name.toLowerCase().includes("kaveri")) && (
                             <span className="ml-2 text-[9px] uppercase tracking-wider bg-[#722F37] text-white px-1.5 py-0.5 rounded font-semibold">
                               Hub
                             </span>
@@ -1083,7 +1083,7 @@ export default function AdminPortalPage() {
                 <span>Change Master Password</span>
               </h3>
               <p className="text-xs text-[#665A50] font-light">
-                Update the security key for the Sri Traders Admin Portal.
+                Update the security key for the Society Admin Portal.
               </p>
             </div>
 

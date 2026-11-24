@@ -51,65 +51,68 @@ export default function ProductCard({ product }: { product: Product }) {
             />
           </button>
 
-          {/* Subtle Category Pill */}
-          <div className="absolute bottom-3 left-3">
+          {/* Subtle Category & Authentic Pill */}
+          <div className="absolute bottom-3 left-3 flex items-center gap-1.5">
             <span className="text-[10px] tracking-wider uppercase font-semibold bg-[#FFFFFF]/95 text-[#332B27] px-2.5 py-1 rounded-[6px] border border-[#E5D9C9] shadow-sm">
               {product.category}
+            </span>
+            <span className="text-[9px] uppercase tracking-wider font-bold bg-[#801824] text-white px-2 py-1 rounded-[6px] shadow-sm">
+              100% Authentic
             </span>
           </div>
         </div>
 
         {/* Product Details Section */}
         <div className="p-4 sm:p-5 space-y-1.5">
-          {/* Vendor Name in Muted Text */}
-          <div className="text-[11px] uppercase tracking-wider text-[#665A50] font-medium">
+          {/* Vendor Name in Heritage Burgundy */}
+          <div className="text-xs uppercase tracking-wider text-[#801824] font-bold">
             <Link
               href={`/companies/${product.companyId}`}
-              className="hover:text-[#722F37] transition-colors line-clamp-1"
+              className="hover:text-[#5A101A] transition-colors line-clamp-1"
             >
               {product.companyName}
             </Link>
           </div>
 
-          {/* Product Title in Elegant Serif */}
+          {/* Product Title in Deep Rich Black-Charcoal */}
           <Link href={`/products/${product.id}`} className="block">
-            <h3 className="font-serif text-sm sm:text-base font-semibold text-[#332B27] line-clamp-2 group-hover:text-[#722F37] transition-colors leading-snug">
+            <h3 className="font-serif text-sm sm:text-base font-bold text-[#1A1412] line-clamp-2 group-hover:text-[#801824] transition-colors leading-snug">
               {product.title}
             </h3>
           </Link>
 
           {/* Weave Specification */}
-          <p className="text-[11px] text-[#665A50] font-light line-clamp-1 pt-0.5">
+          <p className="text-xs text-[#3A2D27] font-normal line-clamp-1 pt-0.5">
             {product.weaveDetails.fabric}
           </p>
         </div>
       </div>
 
       {/* Price & Action Bottom Row */}
-      <div className="p-4 sm:p-5 pt-0 border-t border-[#E5D9C9]/50 mt-2 flex items-center justify-between">
+      <div className="p-4 sm:p-5 pt-0 border-t border-[#E5D9C9]/80 mt-2 flex items-center justify-between">
         <div>
           <div className="flex items-baseline gap-2">
-            <span className="font-serif text-base sm:text-lg font-bold text-[#722F37]">
+            <span className="font-serif text-base sm:text-lg font-bold text-[#801824]">
               ₹{product.price.toLocaleString("en-IN")}
             </span>
             {product.originalPrice > product.price && (
-              <span className="text-xs text-[#665A50]/70 line-through font-light">
+              <span className="text-xs text-[#735A4B] line-through font-normal">
                 ₹{product.originalPrice.toLocaleString("en-IN")}
               </span>
             )}
           </div>
-          <span className="text-[10px] font-medium text-[#254C3A] block">
-            Direct UPI to {product.companyName}
+          <span className="text-[10px] font-semibold text-[#185338] bg-[#E7F3EC] px-1.5 py-0.5 rounded border border-[#C2DFCF] inline-block mt-0.5">
+            Handloom Mark • {product.companyName}
           </span>
         </div>
 
         {/* Clean Add to Cart CTA */}
         <button
           onClick={handleAddToCart}
-          className={`py-2 px-3.5 rounded-[8px] text-xs font-semibold flex items-center gap-1.5 transition-all ${
+          className={`py-2 px-3.5 rounded-[8px] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm ${
             isAdded
-              ? "bg-[#254C3A] text-white"
-              : "bg-[#722F37] hover:bg-[#5e262c] text-white"
+              ? "bg-[#185338] text-white"
+              : "bg-[#801824] hover:bg-[#63101A] text-white"
           }`}
           title="Add to Cart"
         >

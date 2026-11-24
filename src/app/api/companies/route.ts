@@ -2,9 +2,29 @@ import { NextResponse } from "next/server";
 import { getCompanies, addCompany } from "@/lib/db";
 import { Company } from "@/types";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const companies = getCompanies();
+    const { searchParams } = new URL(request.url);
+    const scope = searchParams.get("scope");
+    const rawCompanies = getCompanies();
+
+    if (scope === "admin" || scope === "vendor") {
+      return NextResponse.json({ success: true, count: rawCompanies.length, companies: rawCompanies });
+    }
+
+    // Hide bank and UPI details for customer
+    const companies = rawCompanies.map((c) => ({
+      ...c,
+      bankDetails: {
+        accountHolderName: "",
+        bankName: "",
+        accountNumber: "",
+        ifsc: "",
+        upiId: "",
+        merchantCode: "",
+      },
+    }));
+
     return NextResponse.json({ success: true, count: companies.length, companies });
   } catch (error) {
     console.error("GET /api/companies error:", error);

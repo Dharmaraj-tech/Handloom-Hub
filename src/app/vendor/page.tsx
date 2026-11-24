@@ -70,8 +70,8 @@ export default function VendorDashboardPage() {
   const fetchDashboardData = async () => {
     try {
       const [compRes, prodRes, ordRes] = await Promise.all([
-        fetch("/api/companies"),
-        fetch("/api/products"),
+        fetch("/api/companies?scope=vendor"),
+        fetch("/api/products?scope=vendor"),
         fetch("/api/orders"),
       ]);
 

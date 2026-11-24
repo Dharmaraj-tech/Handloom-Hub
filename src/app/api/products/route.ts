@@ -12,7 +12,20 @@ export async function GET(request: Request) {
     const state = searchParams.get("state") || undefined;
     const query = searchParams.get("query") || undefined;
 
-    const products = getProducts({ companyId, category, state, query });
+    const scope = searchParams.get("scope");
+    const rawProducts = getProducts({ companyId, category, state, query });
+
+    if (scope === "admin" || scope === "vendor") {
+      return NextResponse.json({ success: true, count: rawProducts.length, products: rawProducts });
+    }
+
+    // Hide bank and UPI details for customer
+    const products = rawProducts.map((p) => ({
+      ...p,
+      companyUpiId: "",
+      companyBankName: "",
+    }));
+
     return NextResponse.json({ success: true, count: products.length, products });
   } catch (error) {
     console.error("GET /api/products error:", error);
