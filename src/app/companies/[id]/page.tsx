@@ -66,16 +66,16 @@ export default function CompanyDetailPage({
 
       {/* House Hero Banner */}
       <div className="bg-[#FFFFFF] rounded-[8px] overflow-hidden border border-[#E5D9C9] shadow-sm">
-        <div className="h-56 sm:h-64 w-full relative">
+        <div className="min-h-[240px] sm:min-h-[260px] w-full relative flex flex-col justify-end">
           <img
             src={company.bannerImage}
             alt={company.name}
-            className="w-full h-full object-cover"
+            className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-          <div className="absolute bottom-6 inset-x-6 sm:inset-x-8 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
+          <div className="relative z-10 p-5 sm:p-8 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex flex-wrap items-center gap-2 mb-2">
                 <span className="px-2 py-0.5 bg-white/20 backdrop-blur-md text-white text-[10px] font-semibold rounded">
                   Est. {company.registeredYear}
                 </span>
@@ -87,7 +87,7 @@ export default function CompanyDetailPage({
               </div>
               <h1 className="font-serif text-2xl sm:text-4xl font-normal">{company.name}</h1>
               <p className="text-xs text-[#E8DDCC] flex items-center gap-2 mt-1 font-light">
-                <MapPin className="w-3.5 h-3.5" /> {company.city}, {company.state} • {company.artisanCount} Master Weavers
+                <MapPin className="w-3.5 h-3.5 shrink-0" /> {company.city}, {company.state} • {company.artisanCount} Master Weavers
               </p>
             </div>
           </div>

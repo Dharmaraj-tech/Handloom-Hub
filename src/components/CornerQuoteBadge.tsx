@@ -26,12 +26,12 @@ export default function CornerQuoteBadge({
   if (variant === "seal" || variant === "crest") {
     return (
       <div
-        className={`inline-flex items-center gap-3 px-4 py-2 bg-[#FFFDF9] border border-[#C5A46D] rounded-full shadow-[0_2px_12px_rgba(197,164,109,0.18)] ${className}`}
+        className={`inline-flex max-w-full items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2 bg-[#FFFDF9] border border-[#C5A46D] rounded-2xl sm:rounded-full shadow-[0_2px_12px_rgba(197,164,109,0.18)] ${className}`}
       >
         <span className="w-6 h-6 rounded-full bg-[#801824] text-[#E5B869] flex items-center justify-center shrink-0 border border-[#E5B869]/40 shadow-sm">
           <Award className="w-3.5 h-3.5" />
         </span>
-        <div className="flex flex-col text-left">
+        <div className="flex flex-col text-left min-w-0">
           <span className="font-serif italic text-xs font-semibold text-[#1A1412] leading-tight">
             &ldquo;{quote}&rdquo;
           </span>

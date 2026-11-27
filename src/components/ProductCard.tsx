@@ -41,8 +41,9 @@ export default function ProductCard({ product }: { product: Product }) {
           {/* Minimal Wishlist Icon */}
           <button
             onClick={handleWishlist}
-            className="absolute top-3 right-3 w-8 h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#332B27] flex items-center justify-center transition-colors shadow-sm"
+            className="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 w-9 h-9 sm:w-8 sm:h-8 rounded-full bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] text-[#332B27] flex items-center justify-center transition-colors shadow-sm"
             title="Add to Wishlist"
+            aria-label="Add to Wishlist"
           >
             <Heart
               className={`w-4 h-4 ${
@@ -52,20 +53,20 @@ export default function ProductCard({ product }: { product: Product }) {
           </button>
 
           {/* Subtle Category & Authentic Pill */}
-          <div className="absolute bottom-3 left-3 flex items-center gap-1.5">
-            <span className="text-[10px] tracking-wider uppercase font-semibold bg-[#FFFFFF]/95 text-[#332B27] px-2.5 py-1 rounded-[6px] border border-[#E5D9C9] shadow-sm">
+          <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-auto flex flex-wrap items-center gap-1 sm:gap-1.5">
+            <span className="text-[9px] sm:text-[10px] tracking-wider uppercase font-semibold bg-[#FFFFFF]/95 text-[#332B27] px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-[6px] border border-[#E5D9C9] shadow-sm">
               {product.category}
             </span>
-            <span className="text-[9px] uppercase tracking-wider font-bold bg-[#801824] text-white px-2 py-1 rounded-[6px] shadow-sm">
+            <span className="text-[8px] sm:text-[9px] uppercase tracking-wider font-bold bg-[#801824] text-white px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-[6px] shadow-sm">
               100% Authentic
             </span>
           </div>
         </div>
 
         {/* Product Details Section */}
-        <div className="p-4 sm:p-5 space-y-1.5">
+        <div className="p-3 sm:p-5 space-y-1.5">
           {/* Vendor Name in Heritage Burgundy */}
-          <div className="text-xs uppercase tracking-wider text-[#801824] font-bold">
+          <div className="text-[11px] sm:text-xs uppercase tracking-wider text-[#801824] font-bold">
             <Link
               href={`/companies/${product.companyId}`}
               className="hover:text-[#5A101A] transition-colors line-clamp-1"
@@ -89,9 +90,9 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       {/* Price & Action Bottom Row */}
-      <div className="p-4 sm:p-5 pt-0 border-t border-[#E5D9C9]/80 mt-2 flex items-center justify-between">
-        <div>
-          <div className="flex items-baseline gap-2">
+      <div className="p-3 sm:p-5 pt-2 sm:pt-0 border-t border-[#E5D9C9]/80 mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2">
+        <div className="min-w-0">
+          <div className="flex items-baseline gap-2 flex-wrap">
             <span className="font-serif text-base sm:text-lg font-bold text-[#801824]">
               ₹{product.price.toLocaleString("en-IN")}
             </span>
@@ -101,7 +102,7 @@ export default function ProductCard({ product }: { product: Product }) {
               </span>
             )}
           </div>
-          <span className="text-[10px] font-semibold text-[#185338] bg-[#E7F3EC] px-1.5 py-0.5 rounded border border-[#C2DFCF] inline-block mt-0.5">
+          <span className="text-[10px] font-semibold text-[#185338] bg-[#E7F3EC] px-1.5 py-0.5 rounded border border-[#C2DFCF] inline-block mt-0.5 max-w-full truncate">
             Handloom Mark • {product.companyName}
           </span>
         </div>
@@ -109,7 +110,7 @@ export default function ProductCard({ product }: { product: Product }) {
         {/* Clean Add to Cart CTA */}
         <button
           onClick={handleAddToCart}
-          className={`py-2 px-3.5 rounded-[8px] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm ${
+          className={`w-full sm:w-auto justify-center shrink-0 py-2 px-3.5 rounded-[8px] text-xs font-semibold flex items-center gap-1.5 transition-all shadow-sm ${
             isAdded
               ? "bg-[#185338] text-white"
               : "bg-[#801824] hover:bg-[#63101A] text-white"

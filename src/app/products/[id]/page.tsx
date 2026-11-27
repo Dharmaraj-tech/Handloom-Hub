@@ -132,18 +132,18 @@ export default function ProductDetailPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12 bg-[#F7F2E8]">
       {/* Editorial Breadcrumbs */}
-      <nav className="text-xs tracking-wider uppercase text-[#665A50] font-medium flex items-center gap-2">
+      <nav className="text-xs tracking-wider uppercase text-[#665A50] font-medium flex flex-wrap items-center gap-x-2 gap-y-1">
         <Link href="/" className="hover:text-[#801824]">HANDLOOM HUB</Link>
         <span>/</span>
         <Link href="/products" className="hover:text-[#801824]">Collections</Link>
         <span>/</span>
         <Link href={`/products?category=${product.category}`} className="hover:text-[#801824]">{product.category}</Link>
         <span>/</span>
-        <span className="text-[#1A1412] font-bold truncate max-w-xs">{product.title}</span>
+        <span className="text-[#1A1412] font-bold truncate max-w-full sm:max-w-xs">{product.title}</span>
       </nav>
 
       {/* Main Product Showcase */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14">
         {/* Left Column: Large Image Gallery with Corner Quote (6 cols) */}
         <div className="lg:col-span-6 space-y-4">
           <div className="aspect-[3/4] rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-[#E5D9C9] shadow-sm relative">
@@ -157,13 +157,21 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Classic Heritage Seal on Product Image */}
-            <div className="absolute bottom-4 left-4 right-4 z-10 flex justify-center">
+            <div className="hidden sm:flex absolute bottom-4 left-4 right-4 z-10 justify-center">
               <CornerQuoteBadge
                 quote="Crafted by master weavers, passed down through generations."
                 authorOrContext="100% Authentic"
                 variant="crest"
               />
             </div>
+          </div>
+
+          <div className="flex sm:hidden justify-center">
+            <CornerQuoteBadge
+              quote="Crafted by master weavers, passed down through generations."
+              authorOrContext="100% Authentic"
+              variant="crest"
+            />
           </div>
 
           {/* Thumbnails */}
@@ -173,7 +181,7 @@ export default function ProductDetailPage() {
                 <button
                   key={idx}
                   onClick={() => setSelectedImage(img)}
-                  className={`w-20 h-24 rounded-[6px] overflow-hidden border transition-all ${
+                  className={`w-20 h-24 shrink-0 rounded-[6px] overflow-hidden border transition-all ${
                     selectedImage === img
                       ? "border-[#801824] ring-1 ring-[#801824]"
                       : "border-[#E5D9C9] opacity-75 hover:opacity-100"
@@ -190,14 +198,14 @@ export default function ProductDetailPage() {
         <div className="lg:col-span-6 space-y-6">
           {/* Vendor / Company Header */}
           <div className="border-b border-[#E5D9C9] pb-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <Link
                 href={`/companies/${product.companyId}`}
                 className="text-xs uppercase tracking-[0.16em] text-[#801824] hover:underline font-bold"
               >
                 {product.companyName}
               </Link>
-              <span className="text-[10px] tracking-wider uppercase font-bold text-[#254C3A] bg-[#FFFFFF] px-2.5 py-0.5 rounded-[4px] border border-[#E5D9C9] flex items-center gap-1">
+              <span className="text-[10px] tracking-wider uppercase font-bold text-[#254C3A] bg-[#FFFFFF] px-2.5 py-0.5 rounded-[4px] border border-[#E5D9C9] flex items-center gap-1 shrink-0">
                 <ShieldCheck className="w-3 h-3 text-[#254C3A]" /> Direct Weavers Society
               </span>
             </div>
@@ -235,7 +243,7 @@ export default function ProductDetailPage() {
 
           {/* Authentic Handloom Sourcing Assurance Box */}
           <div className="bg-[#FFFFFF] p-4 rounded-[8px] border border-[#E5D9C9] space-y-1.5 shadow-sm">
-            <div className="flex items-center justify-between text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[11px] font-bold text-[#1A1412] uppercase tracking-wider flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#254C3A]" />
                 <span>Authentic Handloom Sourcing</span>
@@ -259,7 +267,7 @@ export default function ProductDetailPage() {
             <h3 className="font-serif text-xs uppercase tracking-[0.15em] font-bold text-[#1A1412]">
               Handloom Textile Specifications
             </h3>
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-2.5 bg-[#FAF6EE] rounded-[6px]">
                 <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">Material</span>
                 <span className="font-bold text-[#1A1412]">{product.weaveDetails.fabric}</span>
@@ -320,7 +328,7 @@ export default function ProductDetailPage() {
             </div>
 
             {addedToast && (
-              <div className="p-3 bg-[#FFFFFF] border border-[#254C3A] rounded-[8px] text-xs text-[#254C3A] flex items-center justify-between animate-fadeIn shadow-sm">
+              <div className="p-3 bg-[#FFFFFF] border border-[#254C3A] rounded-[8px] text-xs text-[#254C3A] flex flex-wrap items-center justify-between gap-2 animate-fadeIn shadow-sm">
                 <span className="flex items-center gap-2 font-bold">
                   <CheckCircle2 className="w-4 h-4 text-[#254C3A]" /> Added to your shopping bag
                 </span>

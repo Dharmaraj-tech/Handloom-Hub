@@ -1,31 +1,32 @@
+
 import { NextResponse } from "next/server";
-import { verifyOrderPayment } from "@/lib/db";
+import { requireAdmin } from "@/lib/supabase/require-admin";
 
 export async function POST(
   request: Request,
   { params }: { params: { id: string } }
 ) {
   try {
-    const body = await request.json();
-    const { transactionRef } = body;
+    // Verify that the requester is an authenticated admin
+    const auth = await requireAdmin();
 
-    const ref = transactionRef || `UPI/${Math.floor(100000000000 + Math.random() * 900000000000)}/AutoVerify`;
-
-    const updated = verifyOrderPayment(params.id, ref);
-    if (!updated) {
-      return NextResponse.json(
-        { success: false, message: "Order not found" },
-        { status: 404 }
-      );
+    if (!auth.authorized) {
+      return auth.response;
     }
 
-    return NextResponse.json({
-      success: true,
-      message: "Payment successfully verified and credited directly to company account",
-      order: updated,
-    });
+    // Do not accept transaction references as proof of payment.
+    // Payment verification will be implemented through Cashfree.
+    return NextResponse.json(
+      {
+        success: false,
+        message:
+          "Manual payment verification is temporarily disabled. Payment verification will be available through the secure payment gateway.",
+      },
+      { status: 503 }
+    );
   } catch (error) {
     console.error("POST /api/orders/[id]/pay error:", error);
+
     return NextResponse.json(
       { success: false, message: "Server error" },
       { status: 500 }

@@ -70,7 +70,7 @@ export default function OurPridesPage() {
     <div className="bg-[#FAF7F2] min-h-screen py-12 sm:py-20 space-y-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header with Classic Provenance Crest */}
-        <div className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-8 sm:p-14 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-14 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1B28]/10 border border-[#7A1B28]/20 text-[#7A1B28] text-[11px] font-bold uppercase tracking-wider">
               <Award className="w-3.5 h-3.5" />
@@ -221,7 +221,7 @@ export default function OurPridesPage() {
                   </div>
                 </div>
 
-                <div className="p-6 pt-0 border-t border-[#E5D9C9]/50 mt-4 flex items-center justify-between">
+                <div className="p-5 sm:p-6 pt-4 border-t border-[#E5D9C9]/50 mt-4 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs text-[#665A50] italic">
                     Direct from Weavers Society
                   </span>
@@ -239,7 +239,7 @@ export default function OurPridesPage() {
         </div>
 
         {/* Master Weaver Quote Card in Classical Plaque Banner */}
-        <div className="bg-[#241A16] text-[#FAF5EB] rounded-[10px] p-8 sm:p-12 border-2 border-[#C5A46D]/60 relative overflow-hidden shadow-xl">
+        <div className="bg-[#241A16] text-[#FAF5EB] rounded-[10px] p-6 sm:p-12 border-2 border-[#C5A46D]/60 relative overflow-hidden shadow-xl">
           <div className="max-w-3xl mx-auto text-center space-y-4">
             <span className="text-xs uppercase tracking-[0.25em] text-[#E5B869] font-bold block">
               Weaver&apos;s Creed
@@ -250,16 +250,16 @@ export default function OurPridesPage() {
             <p className="text-xs sm:text-sm text-[#E8DDCC] max-w-xl mx-auto font-light leading-relaxed">
               When you choose HANDLOOM HUB, you become a patron of living heritage, directly supporting artisan families and ensuring our traditional pit looms hum with vitality.
             </p>
-            <div className="pt-4 flex justify-center gap-4">
+            <div className="pt-4 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
               <Link
                 href="/products"
-                className="px-8 py-3 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.15em] font-bold shadow-md transition-all"
+                className="w-full sm:w-auto text-center px-8 py-3 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.15em] font-bold shadow-md transition-all"
               >
                 Explore Collections
               </Link>
               <Link
                 href="/about"
-                className="px-8 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/40 rounded-[8px] text-xs uppercase tracking-[0.15em] font-bold transition-all"
+                className="w-full sm:w-auto text-center px-8 py-3 bg-white/10 hover:bg-white/20 text-white border border-white/40 rounded-[8px] text-xs uppercase tracking-[0.15em] font-bold transition-all"
               >
                 Read Our Story
               </Link>

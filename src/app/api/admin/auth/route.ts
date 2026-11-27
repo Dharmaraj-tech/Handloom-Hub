@@ -1,60 +1,60 @@
+
 import { NextResponse } from "next/server";
-import fs from "fs";
-import path from "path";
+import { createClient } from "@/lib/supabase/server";
 
-const CONFIG_PATH = path.join(process.cwd(), "data", "admin-config.json");
-
-function getAdminPassword(): string {
+export async function GET() {
   try {
-    if (fs.existsSync(CONFIG_PATH)) {
-      const data = JSON.parse(fs.readFileSync(CONFIG_PATH, "utf8"));
-      return data.password || "admin123";
-    }
-  } catch (e) {
-    console.error("Error reading admin config", e);
-  }
-  return "admin123";
-}
+    const supabase = createClient();
 
-function setAdminPassword(newPassword: string): void {
-  try {
-    const dir = path.dirname(CONFIG_PATH);
-    if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true });
-    }
-    fs.writeFileSync(CONFIG_PATH, JSON.stringify({ password: newPassword }, null, 2), "utf8");
-  } catch (e) {
-    console.error("Error saving admin config", e);
-  }
-}
+    // Verify the actual Supabase session.
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
 
-export async function POST(request: Request) {
-  try {
-    const body = await request.json();
-    const { action, password, newPassword } = body;
-
-    const currentPass = getAdminPassword();
-
-    if (action === "verify") {
-      if (password === currentPass) {
-        return NextResponse.json({ success: true, message: "Authorized" });
-      }
-      return NextResponse.json({ success: false, message: "Incorrect admin password" }, { status: 401 });
+    if (authError || !user) {
+      return NextResponse.json(
+        { success: false, message: "Not authenticated" },
+        { status: 401 }
+      );
     }
 
-    if (action === "change_password") {
-      if (password !== currentPass) {
-        return NextResponse.json({ success: false, message: "Current password is wrong" }, { status: 401 });
-      }
-      if (!newPassword || newPassword.length < 4) {
-        return NextResponse.json({ success: false, message: "Password must be at least 4 characters" }, { status: 400 });
-      }
-      setAdminPassword(newPassword);
-      return NextResponse.json({ success: true, message: "Admin password updated successfully" });
+    // Verify that this user is registered as an admin.
+    const { data: admin, error: adminError } = await supabase
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (adminError) {
+      console.error("Admin verification error:", adminError);
+      return NextResponse.json(
+        { success: false, message: "Unable to verify admin access" },
+        { status: 500 }
+      );
     }
 
-    return NextResponse.json({ success: false, message: "Invalid action" }, { status: 400 });
-  } catch (e) {
-    return NextResponse.json({ success: false, message: "Server error" }, { status: 500 });
+    if (!admin) {
+      return NextResponse.json(
+        { success: false, message: "Admin access denied" },
+        { status: 403 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "Admin verified",
+      user: {
+        id: user.id,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error("Admin auth error:", error);
+
+    return NextResponse.json(
+      { success: false, message: "Server error" },
+      { status: 500 }
+    );
   }
 }

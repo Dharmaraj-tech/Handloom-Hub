@@ -23,7 +23,7 @@ export default function AboutPage() {
     <div className="bg-[#FAF7F2] min-h-screen py-12 sm:py-20 space-y-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Hero Section with Classical Provenance Plaque */}
-        <div className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-8 sm:p-14 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-14 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1B28]/10 border border-[#7A1B28]/20 text-[#7A1B28] text-[11px] font-bold uppercase tracking-wider">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -58,7 +58,7 @@ export default function AboutPage() {
         </div>
 
         {/* Feature Section: The Anatomy of Authentic Handloom with User's Sketch */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-8 sm:p-12 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-12 shadow-sm">
           <div className="lg:col-span-5 flex flex-col items-center">
             <div className="w-full max-w-sm rounded-[10px] overflow-hidden border-2 border-[#C5A46D] shadow-md bg-[#FAF7F2] p-4 text-center">
               <img
@@ -166,7 +166,7 @@ export default function AboutPage() {
         </div>
 
         {/* Ethical Promise Card */}
-        <div className="bg-[#241A16] text-[#FAF5EB] rounded-[10px] p-8 sm:p-14 border-2 border-[#C5A46D]/60 relative overflow-hidden shadow-xl">
+        <div className="bg-[#241A16] text-[#FAF5EB] rounded-[10px] p-6 sm:p-14 border-2 border-[#C5A46D]/60 relative overflow-hidden shadow-xl">
           <div className="max-w-3xl mx-auto text-center space-y-4">
             <span className="text-xs uppercase tracking-[0.25em] text-[#E5B869] font-bold block">
               Our Ethical Promise
@@ -177,17 +177,17 @@ export default function AboutPage() {
             <p className="text-xs sm:text-sm text-[#E8DDCC] leading-relaxed max-w-xl mx-auto">
               Every order placed on HANDLOOM HUB directly funds fair wages, threads, and livelihood security for our weavers societies. No middlemen taking unfair cuts.
             </p>
-            <div className="pt-4 flex flex-wrap justify-center gap-4">
+            <div className="pt-4 flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
               <Link
                 href="/products"
-                className="px-8 py-3.5 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.15em] font-bold shadow-md transition-all flex items-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.15em] font-bold shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <span>Browse Collections</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/companies"
-                className="px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/40 rounded-[8px] text-xs uppercase tracking-[0.15em] font-bold transition-all"
+                className="w-full sm:w-auto text-center px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/40 rounded-[8px] text-xs uppercase tracking-[0.15em] font-bold transition-all"
               >
                 View Suppliers
               </Link>

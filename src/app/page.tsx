@@ -13,6 +13,8 @@ import {
   Sparkles,
   Award,
   Heart,
+  AlignJustify,
+  AlignCenter,
 } from "lucide-react";
 
 export default function HomePage() {
@@ -44,130 +46,116 @@ export default function HomePage() {
   return (
     <div className="space-y-16 sm:space-y-24 pb-24 bg-[#FAF7F2]">
       {/* 1. Grand Editorial Split Hero Section */}
-      <section className="relative w-full min-h-[88vh] flex items-center bg-[#FAF7F2] border-b border-[#E5D9C9] overflow-hidden py-12 sm:py-16">
-        {/* Subtle Warm Linen Grain Background Watermark */}
-        <div className="absolute inset-0 opacity-[0.035] pointer-events-none">
-          <img
-            src="/handloom-sketch.jpg"
-            alt=""
-            className="w-full h-full object-cover scale-125"
-          />
-        </div>
+      
+{/* 1. Full Background Handloom Video Hero */}
+<section className="relative w-full min-h-[calc(100svh-120px)] lg:min-h-[650px] lg:h-[calc(100svh-80px)] lg:max-h-[850px] flex items-center bg-[#241A16] overflow-hidden border-b border-[#C5A46D] py-10 sm:py-12">
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* Left Column: Editorial Typography & Provenance (7 cols) */}
-            <div className="lg:col-span-7 space-y-6">
-              
-              {/* Heraldic Provenance Crest */}
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FFFDF9] border border-[#C5A46D] shadow-sm">
-                <span className="w-5 h-5 rounded-full bg-[#7A1B28] text-[#E5B869] flex items-center justify-center shrink-0">
-                  <Award className="w-3 h-3" />
-                </span>
-                <span className="text-[10.5px] uppercase tracking-[0.2em] font-bold text-[#7A1B28]">
-                  100% Authentic • Direct from Weavers Society
-                </span>
-              </div>
+  {/* Background Video */}
+  <div className="absolute inset-0">
+    <video
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="metadata"
+      poster="/handloom-sketch.jpg"
+      className="w-full h-full object-cover"
+    >
+      <source src="/handloom-hero.mp4" type="video/mp4" />
+    </video>
+  </div>
 
-              {/* User-Requested Grand Headline */}
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-[#1A1412] tracking-tight leading-[1.12]">
-                Traditional products woven on a handloom for generations
-              </h1>
+  {/* Warm Overlay for Text Readability */}
+  <div className="absolute inset-0 bg-[#1A1412]/45 sm:bg-[#1A1412]/25" />
 
-              {/* User-Requested Subheadline */}
-              <p className="font-serif italic text-lg sm:text-2xl text-[#7A1B28] font-semibold leading-snug">
-                &ldquo;Preserving centuries of weaving heritage in every thread.&rdquo;
-              </p>
+  {/* Gradient Overlay - Stronger on Left */}
+  <div className="absolute inset-0 bg-gradient-to-r from-[#241A16]/75 via-[#241A16]/45 via-45% to-transparent" />
 
-              {/* Classical Editorial Narrative */}
-              <p className="text-xs sm:text-sm text-[#4A3B32] font-normal leading-relaxed max-w-xl">
-                Crafted by master weavers, passed down through generations. Authentic pure cotton double bedsheets, plush waffle bath towels, and hand-tufted floor furnishings crafted with timeless handloom mastery and fulfilled directly from certified weaver collectives.
-              </p>
+  {/* Subtle Brand Tint */}
+  <div className="absolute inset-0 bg-[#7A1B28]/[0.03] mix-blend-multiply" />
 
-              {/* Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center gap-3.5 pt-2">
-                <Link
-                  href="/products"
-                  className="w-full sm:w-auto px-8 py-3.5 bg-[#7A1B28] hover:bg-[#60141F] text-white border-2 border-[#C5A46D] rounded-[6px] text-xs uppercase tracking-[0.16em] font-bold transition-all shadow-[0_4px_16px_rgba(122,27,40,0.25)] flex items-center justify-center gap-2.5 group"
-                >
-                  <span>Explore Collections</span>
-                  <ArrowRight className="w-4 h-4 text-[#E5B869] group-hover:translate-x-1 transition-transform" />
-                </Link>
+  {/* Hero Content */}
+  <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+    <div className="max-w-3xl space-y-5 sm:space-y-7">
 
-                <Link
-                  href="/our-prides"
-                  className="w-full sm:w-auto px-8 py-3.5 bg-[#FFFDF9] hover:bg-white text-[#1A1412] border border-[#C5A46D] hover:border-[#7A1B28] rounded-[6px] text-xs uppercase tracking-[0.16em] font-bold transition-all flex items-center justify-center gap-2 shadow-sm"
-                >
-                  <Award className="w-4 h-4 text-[#7A1B28]" />
-                  <span>Our Prides</span>
-                </Link>
+      {/* Heritage Badge */}
+      <div className="inline-flex max-w-full items-center gap-2 sm:gap-2.5 px-3.5 sm:px-4 py-2 rounded-full bg-[#FFFDF9]/10 border border-[#C5A46D]/70 backdrop-blur-md shadow-lg">
+        <span className="w-5 h-5 rounded-full bg-[#7A1B28] text-[#E5B869] flex items-center justify-center shrink-0">
+          <Award className="w-3 h-3" />
+        </span>
+        <span className="text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] font-bold text-[#F5D99D]">
+          100% Authentic • Direct from Weavers Society
+        </span>
+      </div>
 
-                <Link
-                  href="/track-order"
-                  className="w-full sm:w-auto px-7 py-3.5 bg-[#2B1F1D] hover:bg-[#1A1412] text-[#FAF5EB] border border-[#C5A46D]/60 rounded-[6px] text-xs uppercase tracking-[0.16em] font-bold transition-all flex items-center justify-center gap-2 shadow-sm"
-                >
-                  <Truck className="w-4 h-4 text-[#E5B869]" />
-                  <span>Tracking</span>
-                </Link>
-              </div>
+      {/* Main Heading */}
+      <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.12] drop-shadow-lg">
+        Traditional products woven on a handloom for generations
+      </h1>
 
-              {/* Classic Motto Banner below Buttons */}
-              <div className="pt-4 flex items-center gap-3 text-xs text-[#665A50]">
-                <Sparkles className="w-4 h-4 text-[#C5A46D] shrink-0" />
-                <span className="font-serif italic text-xs sm:text-sm text-[#2E2420]">
-                  &ldquo;Handloom – A legacy woven with love.&rdquo;
-                </span>
-                <span className="hidden sm:inline text-[#C5A46D]">•</span>
-                <span className="hidden sm:inline text-[10.5px] uppercase tracking-wider font-semibold text-[#7A1B28]">
-                  Zero Middlemen Exploitation
-                </span>
-              </div>
-            </div>
+      {/* Subheading */}
+      <p className="font-serif italic text-lg sm:text-2xl text-[#E5B869] font-semibold leading-snug">
+        &ldquo;Preserving centuries of weaving heritage in every thread.&rdquo;
+      </p>
 
-            {/* Right Column: Master Gallery Frame of the Handloom Sketch (5 cols) */}
-            <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-md bg-[#FFFDF9] p-4 sm:p-5 rounded-[12px] border-2 border-[#C5A46D] shadow-[0_12px_36px_rgba(43,24,16,0.12)] space-y-3 relative group">
-                
-                {/* Vintage Corner Corner Accents */}
-                <div className="absolute top-2 left-2 w-3 h-3 border-t-2 border-l-2 border-[#C5A46D]" />
-                <div className="absolute top-2 right-2 w-3 h-3 border-t-2 border-r-2 border-[#C5A46D]" />
-                <div className="absolute bottom-2 left-2 w-3 h-3 border-b-2 border-l-2 border-[#C5A46D]" />
-                <div className="absolute bottom-2 right-2 w-3 h-3 border-b-2 border-r-2 border-[#C5A46D]" />
+      {/* Description */}
+      <p className="text-sm sm:text-base text-[#F7F2E8] font-normal leading-relaxed max-w-2xl">
+        Crafted by master weavers, passed down through generations.
+        Authentic pure cotton double bedsheets, plush waffle bath
+        towels, and hand-tufted floor furnishings crafted with
+        timeless handloom mastery and fulfilled directly from
+        certified weaver collectives.
+      </p>
 
-                {/* Handloom Sketched Image in High Fidelity */}
-                <div className="aspect-square rounded-[8px] overflow-hidden bg-[#FAF7F2] border border-[#E5D9C9] relative">
-                  <img
-                    src="/handloom-sketch.jpg"
-                    alt="Traditional Handloom Wooden Pit Loom"
-                    className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-2.5 right-2.5 bg-[#7A1B28] text-white text-[9px] uppercase tracking-widest font-bold px-2.5 py-1 rounded shadow">
-                    100% Authentic
-                  </div>
-                </div>
+      {/* Action Buttons */}
+      <div className="flex flex-col sm:flex-row flex-wrap items-center gap-3.5 pt-3">
 
-                {/* Plaque Mounted beneath the Art Piece */}
-                <div className="p-3.5 bg-[#FAF6EE] rounded-[6px] border border-[#E5D9C9] space-y-1">
-                  <div className="flex items-center justify-between text-[#7A1B28]">
-                    <span className="text-[10px] uppercase tracking-[0.16em] font-bold">
-                      Master Weaver&apos;s Loom
-                    </span>
-                    <span className="text-xs font-serif text-[#C5A46D]">✦</span>
-                  </div>
-                  <p className="font-serif italic text-xs font-semibold text-[#1A1412] leading-snug">
-                    &ldquo;Crafted by master weavers, passed down through generations.&rdquo;
-                  </p>
-                  <p className="text-[10px] text-[#665A50] font-medium pt-0.5">
-                    Authentic fly-shuttle pit loom sketch • Heart of Tamil Nadu
-                  </p>
-                </div>
-              </div>
-            </div>
+        <Link
+          href="/products"
+          className="w-full sm:w-auto px-8 py-4 bg-[#7A1B28] hover:bg-[#60141F] text-white border-2 border-[#C5A46D] rounded-[6px] text-xs uppercase tracking-[0.16em] font-bold transition-all shadow-[0_4px_20px_rgba(0,0,0,0.3)] flex items-center justify-center gap-2.5 group"
+        >
+          <span>Explore Collections</span>
+          <ArrowRight className="w-4 h-4 text-[#E5B869] group-hover:translate-x-1 transition-transform" />
+        </Link>
 
-          </div>
-        </div>
-      </section>
+        <Link
+          href="/our-prides"
+          className="w-full sm:w-auto px-8 py-4 bg-[#FFFDF9]/10 hover:bg-[#FFFDF9]/20 backdrop-blur-md text-white border border-[#C5A46D] rounded-[6px] text-xs uppercase tracking-[0.16em] font-bold transition-all flex items-center justify-center gap-2 shadow-sm"
+        >
+          <Award className="w-4 h-4 text-[#E5B869]" />
+          <span>Our Prides</span>
+        </Link>
+
+        <Link
+          href="/track-order"
+          className="w-full sm:w-auto px-8 py-4 bg-[#241A16]/60 hover:bg-[#1A1412] text-[#FAF5EB] border border-[#C5A46D]/60 rounded-[6px] text-xs uppercase tracking-[0.16em] font-bold transition-all flex items-center justify-center gap-2 backdrop-blur-md"
+        >
+          <Truck className="w-4 h-4 text-[#E5B869]" />
+          <span>Tracking</span>
+        </Link>
+
+      </div>
+
+      {/* Heritage Motto */}
+      <div className="pt-4 flex flex-wrap items-center gap-3 text-xs text-[#FAF5EB]">
+        <Sparkles className="w-4 h-4 text-[#E5B869] shrink-0" />
+        <span className="font-serif italic text-sm text-[#F7F2E8]">
+          &ldquo;Handloom – A legacy woven with love.&rdquo;
+        </span>
+        <span className="hidden sm:inline text-[#C5A46D]">•</span>
+        <span className="hidden sm:inline text-[10px] uppercase tracking-wider font-semibold text-[#E5B869]">
+          Zero Middlemen Exploitation
+        </span>
+      </div>
+
+    </div>
+  </div>
+
+  {/* Bottom Gold Accent */}
+  <div className="absolute bottom-0 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-[#C5A46D] to-transparent" />
+
+</section>
+
 
       {/* 2. Classical Heritage Running Ribbon (Gold-Foil Archival Bar) */}
       <section className="bg-[#241A16] text-[#FAF5EB] border-y-2 border-[#C5A46D] py-4 px-4 overflow-hidden shadow-inner">
@@ -410,7 +398,7 @@ export default function HomePage() {
 
       {/* 6. Consignment Tracking Section with Provenance Assurance */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-[#241A16] rounded-[10px] p-8 sm:p-14 text-white border-2 border-[#C5A46D]/60 shadow-xl relative overflow-hidden">
+        <div className="bg-[#241A16] rounded-[10px] p-6 sm:p-14 text-white border-2 border-[#C5A46D]/60 shadow-xl relative overflow-hidden">
           {/* Subtle Handloom sketch watermark */}
           <div className="absolute right-0 bottom-0 w-80 h-80 opacity-5 pointer-events-none">
             <img src="/handloom-sketch.jpg" alt="" className="w-full h-full object-cover" />
@@ -431,17 +419,18 @@ export default function HomePage() {
             </p>
 
             <form action="/track-order" method="GET" className="flex flex-col sm:flex-row gap-3 pt-4 max-w-xl mx-auto">
-              <input
+              {/* <input
                 type="text"
                 name="q"
                 placeholder="Enter Order ID (e.g. ORD-2026-8942)"
                 defaultValue="ORD-2026-8942"
                 className="flex-1 px-4 py-3.5 bg-[#FFFFFF] text-[#1A1412] placeholder-[#665A50] font-medium rounded-[8px] text-xs sm:text-sm border border-[#E5D9C9] focus:outline-none focus:ring-2 focus:ring-[#E5B869]"
-              />
-              <button
-                type="submit"
-                className="px-8 py-3.5 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.14em] font-bold transition-colors flex items-center justify-center gap-2 shadow-md"
+              /> */}
+              <button 
+                type="submit" 
+                className="mx-auto px-8 py-3.5 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.14em] font-bold transition-colors flex items-center justify-center gap-2 shadow-md"
               >
+
                 <span>Track Consignment</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>

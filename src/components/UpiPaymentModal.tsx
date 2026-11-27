@@ -104,21 +104,22 @@ export default function UpiPaymentModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#332B27]/70 backdrop-blur-sm animate-fadeIn">
       <div className="bg-[#FFFFFF] rounded-[8px] max-w-md w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-[#E5D9C9]">
         {/* Header in Heritage Burgundy */}
-        <div className="bg-[#722F37] text-white p-5 rounded-t-[8px] flex items-center justify-between border-b border-[#5e262c]">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#C5A46D]">
+        <div className="bg-[#722F37] text-white p-4 sm:p-5 rounded-t-[8px] flex items-center justify-between gap-3 border-b border-[#5e262c]">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-[#C5A46D] shrink-0">
               <CreditCard className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h3 className="font-serif text-base font-bold text-white tracking-wide">Direct UPI Payment</h3>
-              <p className="text-[11px] text-[#E8DDCC] font-light">
+              <p className="text-[11px] text-[#E8DDCC] font-light break-all">
                 Order #{orderId} • Funds route directly to Weavers Bank
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-[#E8DDCC] hover:text-white p-1 rounded hover:bg-white/10 transition-colors"
+            className="text-[#E8DDCC] hover:text-white p-1.5 rounded hover:bg-white/10 transition-colors shrink-0"
+            aria-label="Close payment modal"
           >
             <X className="w-5 h-5" />
           </button>
@@ -146,10 +147,10 @@ export default function UpiPaymentModal({
             </p>
           </div>
         ) : (
-          <div className="p-6 space-y-5">
+          <div className="p-4 sm:p-6 space-y-4 sm:space-y-5">
             {/* Beneficiary Card */}
             <div className="bg-[#F7F2E8] border border-[#E5D9C9] rounded-[6px] p-4 space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-[#665A50] flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-[#722F37]" /> Beneficiary House
                 </span>
@@ -161,19 +162,19 @@ export default function UpiPaymentModal({
                 <h4 className="font-serif text-sm font-bold text-[#332B27]">
                   {recipientName || companyName}
                 </h4>
-                <p className="text-xs text-[#665A50] font-light">
+                <p className="text-xs text-[#665A50] font-light break-all">
                   Order ID: <span className="font-medium text-[#332B27]">#{orderId}</span>
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[#E5D9C9] flex items-center justify-between text-xs text-[#665A50]">
+              <div className="pt-2 border-t border-[#E5D9C9] flex flex-wrap items-center justify-between gap-2 text-xs text-[#665A50]">
                 <span>Payment Mode:</span>
                 <span className="font-semibold text-[#254C3A]">Scan QR or Launch UPI App</span>
               </div>
             </div>
 
             {/* Amount Banner */}
-            <div className="bg-[#FAF7F1] border border-[#E5D9C9] rounded-[6px] p-3 flex items-center justify-between">
+            <div className="bg-[#FAF7F1] border border-[#E5D9C9] rounded-[6px] p-3 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <span className="text-[10px] uppercase tracking-wider text-[#665A50] block">Payable to Weavers</span>
                 <span className="text-xl font-serif font-bold text-[#722F37]">
@@ -227,7 +228,7 @@ export default function UpiPaymentModal({
                 placeholder="e.g. 423984019284"
                 value={utrNumber}
                 onChange={(e) => setUtrNumber(e.target.value)}
-                className="w-full px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none font-mono"
+                className="w-full px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px] focus:ring-1 focus:ring-[#722F37] focus:outline-none font-mono"
               />
 
               {errorMsg && (

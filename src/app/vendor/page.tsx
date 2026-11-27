@@ -277,8 +277,8 @@ export default function VendorDashboardPage() {
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#332B27] mt-1">
             {currentCompany?.name}
           </h1>
-          <p className="text-xs text-[#665A50] font-light mt-1">
-            Direct UPI Routing VPA: <strong className="font-mono text-[#722F37]">{currentCompany?.bankDetails.upiId}</strong> ({currentCompany?.bankDetails.bankName})
+          <p className="text-xs text-[#665A50] font-light mt-1 break-words">
+            Direct UPI Routing VPA: <strong className="font-mono text-[#722F37] break-all">{currentCompany?.bankDetails.upiId}</strong> ({currentCompany?.bankDetails.bankName})
           </p>
         </div>
 
@@ -290,7 +290,7 @@ export default function VendorDashboardPage() {
           <select
             value={selectedCompanyId}
             onChange={(e) => setSelectedCompanyId(e.target.value)}
-            className="w-full sm:w-64 px-3 py-1.5 text-xs bg-white border border-[#E5D9C9] rounded-[4px] font-medium focus:outline-none"
+            className="w-full sm:w-64 px-3 py-1.5 text-base sm:text-xs bg-white border border-[#E5D9C9] rounded-[4px] font-medium focus:outline-none"
           >
             {companies.map((c) => (
               <option key={c.id} value={c.id}>
@@ -335,10 +335,10 @@ export default function VendorDashboardPage() {
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex border-b border-[#E5D9C9] gap-4">
+      <div className="flex border-b border-[#E5D9C9] gap-4 sm:gap-6 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
         <button
           onClick={() => setActiveTab("orders")}
-          className={`pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`shrink-0 whitespace-nowrap pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
             activeTab === "orders"
               ? "border-[#722F37] text-[#722F37]"
               : "border-transparent text-[#665A50] hover:text-[#332B27]"
@@ -350,7 +350,7 @@ export default function VendorDashboardPage() {
 
         <button
           onClick={() => setActiveTab("add-product")}
-          className={`pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`shrink-0 whitespace-nowrap pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
             activeTab === "add-product"
               ? "border-[#722F37] text-[#722F37]"
               : "border-transparent text-[#665A50] hover:text-[#332B27]"
@@ -362,7 +362,7 @@ export default function VendorDashboardPage() {
 
         <button
           onClick={() => setActiveTab("bank-settings")}
-          className={`pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
+          className={`shrink-0 whitespace-nowrap pb-3 text-xs uppercase tracking-wider font-bold border-b-2 flex items-center gap-2 transition-colors ${
             activeTab === "bank-settings"
               ? "border-[#722F37] text-[#722F37]"
               : "border-transparent text-[#665A50] hover:text-[#332B27]"
@@ -390,15 +390,15 @@ export default function VendorDashboardPage() {
             <div className="divide-y divide-[#E5D9C9]/50">
               {companyOrders.map((ord) => (
                 <div key={ord.id} className="p-5 space-y-3 hover:bg-[#FAF7F1] transition-colors">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <span className="font-mono font-bold text-xs text-[#332B27]">{ord.id}</span>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                      <span className="font-mono font-bold text-xs text-[#332B27] break-all">{ord.id}</span>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-[4px] bg-[#254C3A]/10 text-[#254C3A]">
                         {ord.payment.status}
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-semibold px-2.5 py-0.5 rounded-[4px] bg-[#F7F2E8] text-[#722F37] border border-[#E5D9C9]">
                         {ord.status.replace(/_/g, " ")}
                       </span>
@@ -444,14 +444,14 @@ export default function VendorDashboardPage() {
       {/* Update Checkpoint Modal */}
       {selectedOrderToUpdate && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#332B27]/70 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#FFFFFF] rounded-[8px] max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 border border-[#E5D9C9] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#E5D9C9] pb-3">
-              <h3 className="font-serif text-base font-bold text-[#332B27]">
+          <div className="bg-[#FFFFFF] rounded-[8px] max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4 border border-[#E5D9C9] shadow-2xl">
+            <div className="flex items-center justify-between gap-3 border-b border-[#E5D9C9] pb-3">
+              <h3 className="font-serif text-base font-bold text-[#332B27] break-all">
                 Update Order #{selectedOrderToUpdate.id}
               </h3>
               <button
                 onClick={() => setSelectedOrderToUpdate(null)}
-                className="text-[#665A50] hover:text-[#332B27] text-sm font-bold"
+                className="text-[#665A50] hover:text-[#332B27] text-sm font-bold shrink-0"
               >
                 ✕
               </button>
@@ -463,7 +463,7 @@ export default function VendorDashboardPage() {
                 <select
                   value={updateStatus}
                   onChange={(e) => setUpdateStatus(e.target.value as OrderStatus)}
-                  className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-semibold"
+                  className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px] font-semibold"
                 >
                   <option value="PAYMENT_CONFIRMED">Payment Confirmed</option>
                   <option value="PREPARING">Preparing & Quality Check</option>
@@ -474,14 +474,14 @@ export default function VendorDashboardPage() {
                 </select>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-[#332B27] block">Carrier:</label>
                   <input
                     type="text"
                     value={carrierName}
                     onChange={(e) => setCarrierName(e.target.value)}
-                    className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
+                    className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
                   />
                 </div>
                 <div className="space-y-1">
@@ -490,7 +490,7 @@ export default function VendorDashboardPage() {
                     type="text"
                     value={trackingAwb}
                     onChange={(e) => setTrackingAwb(e.target.value)}
-                    className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono"
+                    className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px] font-mono"
                   />
                 </div>
               </div>
@@ -502,7 +502,7 @@ export default function VendorDashboardPage() {
                   placeholder="e.g. Package inspected & dispatched"
                   value={timelineTitle}
                   onChange={(e) => setTimelineTitle(e.target.value)}
-                  className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -556,7 +556,7 @@ export default function VendorDashboardPage() {
                   placeholder="e.g. 100% Combed Cotton Jacquard Bedsheet"
                   value={newProduct.title}
                   onChange={(e) => setNewProduct({ ...newProduct, title: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -565,7 +565,7 @@ export default function VendorDashboardPage() {
                 <select
                   value={newProduct.category}
                   onChange={(e) => setNewProduct({ ...newProduct, category: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 >
                   <option value="Bedsheet">Bedsheet</option>
                   <option value="Towels">Towels</option>
@@ -580,7 +580,7 @@ export default function VendorDashboardPage() {
                   placeholder="e.g. King Size Double Bedsheet"
                   value={newProduct.subCategory}
                   onChange={(e) => setNewProduct({ ...newProduct, subCategory: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -592,7 +592,7 @@ export default function VendorDashboardPage() {
                   placeholder="1299"
                   value={newProduct.price}
                   onChange={(e) => setNewProduct({ ...newProduct, price: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -603,7 +603,7 @@ export default function VendorDashboardPage() {
                   placeholder="1899"
                   value={newProduct.originalPrice}
                   onChange={(e) => setNewProduct({ ...newProduct, originalPrice: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -614,7 +614,7 @@ export default function VendorDashboardPage() {
                   placeholder="100% Pure Combed Cotton"
                   value={newProduct.fabric}
                   onChange={(e) => setNewProduct({ ...newProduct, fabric: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -625,7 +625,7 @@ export default function VendorDashboardPage() {
                   placeholder="108 x 108 inches"
                   value={newProduct.dimensions}
                   onChange={(e) => setNewProduct({ ...newProduct, dimensions: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -636,7 +636,7 @@ export default function VendorDashboardPage() {
                   placeholder="https://images.unsplash.com/..."
                   value={newProduct.imageUrl}
                   onChange={(e) => setNewProduct({ ...newProduct, imageUrl: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
 
@@ -646,7 +646,7 @@ export default function VendorDashboardPage() {
                   rows={2}
                   value={newProduct.description}
                   onChange={(e) => setNewProduct({ ...newProduct, description: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs sm:text-sm border border-[#E5D9C9] rounded-[6px]"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-sm border border-[#E5D9C9] rounded-[6px]"
                 />
               </div>
             </div>
@@ -691,7 +691,7 @@ export default function VendorDashboardPage() {
                 required
                 value={bankForm.upiId}
                 onChange={(e) => setBankForm({ ...bankForm, upiId: e.target.value })}
-                className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono font-bold text-[#722F37]"
+                className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px] font-mono font-bold text-[#722F37]"
               />
             </div>
 
@@ -702,11 +702,11 @@ export default function VendorDashboardPage() {
                 required
                 value={bankForm.bankName}
                 onChange={(e) => setBankForm({ ...bankForm, bankName: e.target.value })}
-                className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs border border-[#E5D9C9] rounded-[6px]"
+                className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-[#332B27] block">Account Number *</label>
                 <input
@@ -714,7 +714,7 @@ export default function VendorDashboardPage() {
                   required
                   value={bankForm.accountNumber}
                   onChange={(e) => setBankForm({ ...bankForm, accountNumber: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px] font-mono"
                 />
               </div>
 
@@ -725,7 +725,7 @@ export default function VendorDashboardPage() {
                   required
                   value={bankForm.ifsc}
                   onChange={(e) => setBankForm({ ...bankForm, ifsc: e.target.value })}
-                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-mono uppercase"
+                  className="w-full bg-[#FFFFFF] px-3.5 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px] font-mono uppercase"
                 />
               </div>
             </div>

@@ -100,7 +100,7 @@ function ProductsContent() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10 bg-[#FAF7F2]">
       {/* Editorial Header with Classic Provenance Crest */}
-      <div className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-8 sm:p-12 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-12 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="max-w-2xl space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1B28]/10 border border-[#7A1B28]/20 text-[#7A1B28] text-[11px] font-bold uppercase tracking-wider">
             <Award className="w-3.5 h-3.5" />
@@ -129,26 +129,26 @@ function ProductsContent() {
       {/* Filter Bar (Clean & Horizontal / Minimal) */}
       <div className="bg-[#FFFFFF] p-4 sm:p-5 rounded-[8px] border border-[#E5D9C9] flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
         {/* Search */}
-        <div className="relative flex-1 max-w-sm">
+        <div className="relative flex-1 w-full lg:max-w-sm">
           <input
             type="text"
             placeholder="Search bedsheets, towels, mats..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#FAF7F2] pl-9 pr-3 py-2 text-xs text-[#1A1412] placeholder-[#665A50] border border-[#E5D9C9] rounded-[6px] focus:outline-none focus:border-[#7A1B28]"
+            className="w-full bg-[#FAF7F2] pl-9 pr-3 py-2 text-base sm:text-xs text-[#1A1412] placeholder-[#665A50] border border-[#E5D9C9] rounded-[6px] focus:outline-none focus:border-[#7A1B28]"
           />
-          <Search className="w-3.5 h-3.5 text-[#665A50] absolute left-3 top-2.5" />
+          <Search className="w-3.5 h-3.5 text-[#665A50] absolute left-3 top-1/2 -translate-y-1/2" />
         </div>
 
         {/* Filter Selectors */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap sm:items-center gap-3 w-full lg:w-auto">
           {/* Category */}
-          <div className="flex items-center gap-1.5 text-xs text-[#1A1412]">
-            <span className="font-semibold text-[#665A50]">Category:</span>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5 text-xs text-[#1A1412] min-w-0">
+            <span className="font-semibold text-[#665A50] shrink-0">Category:</span>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#E5D9C9] rounded-[6px] px-3 py-1.5 text-xs font-bold text-[#1A1412] focus:outline-none focus:border-[#7A1B28]"
+              className="w-full sm:w-auto min-w-0 bg-[#FAF7F2] border border-[#E5D9C9] rounded-[6px] px-3 py-2 sm:py-1.5 text-base sm:text-xs font-bold text-[#1A1412] focus:outline-none focus:border-[#7A1B28]"
             >
               <option value="all">All Collections</option>
               <option value="Bedsheet">Bedsheet</option>
@@ -158,12 +158,12 @@ function ProductsContent() {
           </div>
 
           {/* Company */}
-          <div className="flex items-center gap-1.5 text-xs text-[#1A1412]">
-            <span className="font-semibold text-[#665A50]">Society / Supplier:</span>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5 text-xs text-[#1A1412] min-w-0">
+            <span className="font-semibold text-[#665A50] shrink-0">Society / Supplier:</span>
             <select
               value={selectedCompany}
               onChange={(e) => setSelectedCompany(e.target.value)}
-              className="bg-[#FAF7F2] border border-[#E5D9C9] rounded-[6px] px-3 py-1.5 text-xs font-bold text-[#1A1412] focus:outline-none focus:border-[#7A1B28]"
+              className="w-full sm:w-auto sm:max-w-[220px] min-w-0 bg-[#FAF7F2] border border-[#E5D9C9] rounded-[6px] px-3 py-2 sm:py-1.5 text-base sm:text-xs font-bold text-[#1A1412] focus:outline-none focus:border-[#7A1B28]"
             >
               <option value="all">All Societies</option>
               {companies.map((c) => (
@@ -175,12 +175,12 @@ function ProductsContent() {
           </div>
 
           {/* Sort */}
-          <div className="flex items-center gap-1.5 text-xs text-[#1A1412]">
-            <span className="font-semibold text-[#665A50]">Sort:</span>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-1.5 text-xs text-[#1A1412] min-w-0">
+            <span className="font-semibold text-[#665A50] shrink-0">Sort:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="bg-[#FAF7F2] border border-[#E5D9C9] rounded-[6px] px-3 py-1.5 text-xs font-bold text-[#1A1412] focus:outline-none focus:border-[#7A1B28]"
+              className="w-full sm:w-auto min-w-0 bg-[#FAF7F2] border border-[#E5D9C9] rounded-[6px] px-3 py-2 sm:py-1.5 text-base sm:text-xs font-bold text-[#1A1412] focus:outline-none focus:border-[#7A1B28]"
             >
               <option value="featured">Featured Weaves</option>
               <option value="price-asc">Price: Low to High</option>
@@ -192,7 +192,7 @@ function ProductsContent() {
           {(selectedCategory !== "all" || selectedCompany !== "all" || searchQuery.trim()) && (
             <button
               onClick={resetFilters}
-              className="flex items-center gap-1 text-xs text-[#7A1B28] hover:underline font-bold px-2 py-1"
+              className="flex items-center gap-1 text-xs text-[#7A1B28] hover:underline font-bold px-2 py-1 justify-self-start"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Reset</span>

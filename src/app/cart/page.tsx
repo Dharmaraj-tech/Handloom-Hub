@@ -92,13 +92,13 @@ export default function CartPage() {
                 </div>
 
                 {/* Items in this society */}
-                <div className="divide-y divide-[#E5D9C9]/50 p-6 space-y-4">
+                <div className="divide-y divide-[#E5D9C9]/50 p-4 sm:p-6 space-y-4">
                   {group.items.map((item) => (
                     <div
                       key={item.product.id}
                       className="pt-4 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
-                      <div className="flex gap-4">
+                      <div className="flex gap-3 sm:gap-4 min-w-0">
                         <div className="w-16 h-20 rounded-[6px] overflow-hidden bg-[#F7F2E8] shrink-0 border border-[#E5D9C9]">
                           <img
                             src={item.product.images[0]}
@@ -106,8 +106,8 @@ export default function CartPage() {
                             className="w-full h-full object-cover"
                           />
                         </div>
-                        <div className="space-y-1">
-                          <h4 className="font-serif text-sm font-semibold text-[#332B27] line-clamp-1">
+                        <div className="space-y-1 min-w-0 flex-1">
+                          <h4 className="font-serif text-sm font-semibold text-[#332B27] line-clamp-2 sm:line-clamp-1">
                             {item.product.title}
                           </h4>
                           <p className="text-xs text-[#665A50] font-light">
@@ -154,7 +154,7 @@ export default function CartPage() {
                 </div>
 
                 {/* Subtotal */}
-                <div className="bg-[#FAF7F1] px-6 py-3 border-t border-[#E5D9C9] flex items-center justify-between text-xs">
+                <div className="bg-[#FAF7F1] px-4 sm:px-6 py-3 border-t border-[#E5D9C9] flex items-center justify-between gap-2 text-xs">
                   <span className="text-[#665A50]">
                     Subtotal for {group.companyName}:
                   </span>
