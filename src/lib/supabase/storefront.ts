@@ -37,8 +37,15 @@ function mapPublicCompany(row: any): Company {
 }
 
 function mapPublicProduct(row: any): Product {
-  const company = row.companies || {};
-  const weave = row.weave_details || {};
+  const rawCompany = Array.isArray(row.companies) ? row.companies[0] : row.companies;
+  const company = rawCompany && typeof rawCompany === "object" ? rawCompany : {};
+  const weave =
+    row.weave_details && typeof row.weave_details === "object"
+      ? row.weave_details
+      : {};
+  const validImages = Array.isArray(row.images)
+    ? row.images.filter((img: unknown): img is string => typeof img === "string" && Boolean(img.trim()))
+    : [];
 
   return {
     id: row.id,
@@ -53,10 +60,7 @@ function mapPublicProduct(row: any): Product {
     originalPrice: Number(row.original_price ?? row.price),
     discountPercentage: Number(row.discount_percentage || 0),
     stock: Number(row.stock || 0),
-    images:
-      Array.isArray(row.images) && row.images.length > 0
-        ? row.images
-        : [DEFAULT_COMPANY_BANNER],
+    images: validImages.length > 0 ? validImages : [DEFAULT_COMPANY_BANNER],
     description: row.description || "",
     weaveDetails: {
       fabric: weave.fabric || "100% Pure Handloom",
@@ -79,19 +83,24 @@ function mapPublicProduct(row: any): Product {
  * Fetch all public companies from Supabase ordered newest-first.
  */
 export async function getPublicCompanies(): Promise<Company[]> {
-  const supabase = createClient();
-  const { data, error } = await supabase
-    .from("companies")
-    .select("*")
-    .or("is_active.eq.true,is_active.is.null")
-    .order("created_at", { ascending: false });
+  try {
+    const supabase = createClient();
+    const { data, error } = await supabase
+      .from("companies")
+      .select("*")
+      .or("is_active.eq.true,is_active.is.null")
+      .order("created_at", { ascending: false });
 
-  if (error) {
-    console.error("getPublicCompanies error:", error);
+    if (error) {
+      console.error("getPublicCompanies error:", error);
+      return [];
+    }
+
+    return (data || []).map(mapPublicCompany);
+  } catch (error) {
+    console.error("getPublicCompanies exception:", error);
     return [];
   }
-
-  return (data || []).map(mapPublicCompany);
 }
 
 /**
@@ -100,37 +109,42 @@ export async function getPublicCompanies(): Promise<Company[]> {
 export async function getPublicCompanyById(
   idOrSlug: string
 ): Promise<Company | null> {
-  const supabase = createClient();
+  try {
+    const supabase = createClient();
 
-  const { data: byId, error: idError } = await supabase
-    .from("companies")
-    .select("*")
-    .eq("id", idOrSlug)
-    .or("is_active.eq.true,is_active.is.null")
-    .maybeSingle();
+    const { data: byId, error: idError } = await supabase
+      .from("companies")
+      .select("*")
+      .eq("id", idOrSlug)
+      .or("is_active.eq.true,is_active.is.null")
+      .maybeSingle();
 
-  if (idError) {
-    console.error("getPublicCompanyById (id) error:", idError);
+    if (idError) {
+      console.error("getPublicCompanyById (id) error:", idError);
+      return null;
+    }
+
+    if (byId) {
+      return mapPublicCompany(byId);
+    }
+
+    const { data: bySlug, error: slugError } = await supabase
+      .from("companies")
+      .select("*")
+      .eq("slug", idOrSlug)
+      .or("is_active.eq.true,is_active.is.null")
+      .maybeSingle();
+
+    if (slugError) {
+      console.error("getPublicCompanyById (slug) error:", slugError);
+      return null;
+    }
+
+    return bySlug ? mapPublicCompany(bySlug) : null;
+  } catch (error) {
+    console.error("getPublicCompanyById exception:", error);
     return null;
   }
-
-  if (byId) {
-    return mapPublicCompany(byId);
-  }
-
-  const { data: bySlug, error: slugError } = await supabase
-    .from("companies")
-    .select("*")
-    .eq("slug", idOrSlug)
-    .or("is_active.eq.true,is_active.is.null")
-    .maybeSingle();
-
-  if (slugError) {
-    console.error("getPublicCompanyById (slug) error:", slugError);
-    return null;
-  }
-
-  return bySlug ? mapPublicCompany(bySlug) : null;
 }
 
 /**
@@ -139,23 +153,28 @@ export async function getPublicCompanyById(
 export async function getPublicProducts(options?: {
   companyId?: string;
 }): Promise<Product[]> {
-  const supabase = createClient();
-  let query = supabase
-    .from("products")
-    .select("*, companies(name)")
-    .or("is_active.eq.true,is_active.is.null")
-    .order("created_at", { ascending: false });
+  try {
+    const supabase = createClient();
+    let query = supabase
+      .from("products")
+      .select("*, companies(name)")
+      .or("is_active.eq.true,is_active.is.null")
+      .order("created_at", { ascending: false });
 
-  if (options?.companyId) {
-    query = query.eq("company_id", options.companyId);
-  }
+    if (options?.companyId) {
+      query = query.eq("company_id", options.companyId);
+    }
 
-  const { data, error } = await query;
+    const { data, error } = await query;
 
-  if (error) {
-    console.error("getPublicProducts error:", error);
+    if (error) {
+      console.error("getPublicProducts error:", error);
+      return [];
+    }
+
+    return (data || []).map(mapPublicProduct);
+  } catch (error) {
+    console.error("getPublicProducts exception:", error);
     return [];
   }
-
-  return (data || []).map(mapPublicProduct);
 }
