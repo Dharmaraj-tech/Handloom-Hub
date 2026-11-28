@@ -54,6 +54,30 @@ export default function Footer() {
               hand-tufted floor furnishings.
             </p>
 
+            <div className="text-xs text-[#E8DDCC]/90 space-y-1 leading-relaxed">
+              <p className="font-semibold text-[#E5B869]">
+                Operated by Sri Traders
+              </p>
+              <p>
+                No: 84F, Arikkarampalayam, LNS Post, Karur - 639002, Tamil Nadu
+              </p>
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <a
+                  href="mailto:srivaran92@gmail.com"
+                  className="hover:text-[#E5B869] transition-colors"
+                >
+                  srivaran92@gmail.com
+                </a>
+                <span>•</span>
+                <a
+                  href="tel:+919655843693"
+                  className="hover:text-[#E5B869] transition-colors"
+                >
+                  +91 9655843693
+                </a>
+              </p>
+            </div>
+
             <div className="pt-1">
               <span className="inline-block bg-[#1A1412] text-[#E5B869] border border-[#C5A46D]/40 text-xs px-4 py-2 rounded font-medium">
                 Timeless traditional weaves from the heart of Tamil Nadu.
@@ -159,8 +183,8 @@ export default function Footer() {
               </li>
 
               <li>
-                <Link href="/blog" className={linkStyle}>
-                  Blog
+                <Link href="/track-order" className={linkStyle}>
+                  Track Order
                 </Link>
               </li>
             </ul>
@@ -169,27 +193,10 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-[#C7B9AE] font-normal">
-
-          <p className="text-center md:text-left">
-            © {new Date().getFullYear()} HANDLOOM HUB. All rights reserved.
+        <div className="pt-8 flex items-center justify-center text-xs text-[#C7B9AE] font-normal text-center">
+          <p>
+            © {new Date().getFullYear()} HANDLOOM HUB (Sri Traders). All rights reserved.
           </p>
-
-          <p className="mt-3 md:mt-0 flex flex-wrap justify-center items-center gap-2 text-center">
-            <span>
-              Connecting traditional weavers with conscious households
-            </span>
-
-            <span>•</span>
-
-            <Link
-              href="/track-order"
-              className="text-[#E5B869] hover:underline font-medium"
-            >
-              Track Order
-            </Link>
-          </p>
-
         </div>
       </div>
     </footer>

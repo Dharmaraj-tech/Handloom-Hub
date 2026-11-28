@@ -2,10 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { Product, Company } from "@/types";
 import { useCart } from "@/context/CartContext";
-import UpiPaymentModal from "@/components/UpiPaymentModal";
 import CornerQuoteBadge from "@/components/CornerQuoteBadge";
 import {
   ShieldCheck,
@@ -21,6 +20,7 @@ import {
 
 export default function ProductDetailPage() {
   const params = useParams();
+  const router = useRouter();
   const { addToCart } = useCart();
 
   const [product, setProduct] = useState<Product | null>(null);
@@ -30,10 +30,6 @@ export default function ProductDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [addedToast, setAddedToast] = useState(false);
 
-  // Direct UPI buy modal state
-  const [isUpiModalOpen, setIsUpiModalOpen] = useState(false);
-  const [directOrderId, setDirectOrderId] = useState<string>("");
-
   useEffect(() => {
     async function fetchProduct() {
       try {
@@ -41,7 +37,7 @@ export default function ProductDetailPage() {
         const data = await res.json();
         if (data.success && data.product) {
           setProduct(data.product);
-          setSelectedImage(data.product.images[0]);
+          setSelectedImage(data.product.images?.[0] || "/handloom-sketch.jpg");
 
           const compRes = await fetch(`/api/companies/${data.product.companyId}`);
           const compData = await compRes.json();
@@ -89,44 +85,9 @@ export default function ProductDetailPage() {
     setTimeout(() => setAddedToast(false), 2500);
   };
 
-  const handleDirectBuyWithUpi = async () => {
-    try {
-      const orderRes = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          companyId: product.companyId,
-          customer: {
-            name: "Direct Patron",
-            email: "patron@example.com",
-            phone: "+91 94432 10987",
-            shippingAddress: {
-              street: "24 Heritage Weavers Enclave",
-              city: "Chennai",
-              state: "Tamil Nadu",
-              postalCode: "600001",
-            },
-          },
-          items: [
-            {
-              productId: product.id,
-              quantity: quantity,
-              unitPrice: product.price,
-              title: product.title,
-              image: product.images[0],
-            },
-          ],
-        }),
-      });
-
-      const orderData = await orderRes.json();
-      if (orderData.success) {
-        setDirectOrderId(orderData.order.id);
-        setIsUpiModalOpen(true);
-      }
-    } catch (err) {
-      console.error("Error creating direct buy order:", err);
-    }
+  const handleBuyNow = () => {
+    addToCart(product, quantity);
+    router.push("/checkout");
   };
 
   return (
@@ -148,7 +109,7 @@ export default function ProductDetailPage() {
         <div className="lg:col-span-6 space-y-4">
           <div className="aspect-[3/4] rounded-[8px] overflow-hidden bg-[#FFFFFF] border border-[#E5D9C9] shadow-sm relative">
             <img
-              src={selectedImage || product.images[0]}
+              src={selectedImage || product.images?.[0] || "/handloom-sketch.jpg"}
               alt={product.title}
               className="w-full h-full object-cover"
             />
@@ -213,6 +174,11 @@ export default function ProductDetailPage() {
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1412] mt-2 leading-tight">
               {product.title}
             </h1>
+            {product.subCategory && (
+              <p className="text-xs text-[#665A50] font-medium mt-1">
+                {product.subCategory}
+              </p>
+            )}
 
             <p className="font-serif italic text-xs text-[#801824] mt-1 font-medium">
               &ldquo;Every piece tells a story of heritage and craftsmanship.&rdquo;
@@ -264,26 +230,60 @@ export default function ProductDetailPage() {
 
           {/* Fabric & Weaving Specifications */}
           <div className="bg-[#FFFFFF] p-5 rounded-[8px] border border-[#E5D9C9] space-y-3 shadow-sm">
-            <h3 className="font-serif text-xs uppercase tracking-[0.15em] font-bold text-[#1A1412]">
-              Handloom Textile Specifications
-            </h3>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="font-serif text-xs uppercase tracking-[0.15em] font-bold text-[#1A1412]">
+                Handloom Textile Specifications
+              </h3>
+              {product.weaveDetails?.giCertified && (
+                <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#254C3A] bg-[#E7F3EC] px-2 py-0.5 rounded border border-[#C2DFCF]">
+                  <Award className="w-3 h-3" /> GI Certified
+                </span>
+              )}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-2.5 bg-[#FAF6EE] rounded-[6px]">
                 <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">Material</span>
-                <span className="font-bold text-[#1A1412]">{product.weaveDetails.fabric}</span>
+                <span className="font-bold text-[#1A1412]">{product.weaveDetails?.fabric || "100% Handloom Textile"}</span>
               </div>
               <div className="p-2.5 bg-[#FAF6EE] rounded-[6px]">
                 <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">Loom Type</span>
-                <span className="font-bold text-[#1A1412]">{product.weaveDetails.loomType}</span>
+                <span className="font-bold text-[#1A1412]">{product.weaveDetails?.loomType || "Traditional Handloom"}</span>
               </div>
               <div className="p-2.5 bg-[#FAF6EE] rounded-[6px]">
                 <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">Dimensions</span>
-                <span className="font-bold text-[#1A1412]">{product.dimensions}</span>
+                <span className="font-bold text-[#1A1412]">{product.dimensions || "Standard Dimensions"}</span>
               </div>
               <div className="p-2.5 bg-[#FAF6EE] rounded-[6px]">
                 <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">Origin Cluster</span>
-                <span className="font-bold text-[#1A1412]">{product.weaveDetails.originState}</span>
+                <span className="font-bold text-[#1A1412]">{product.weaveDetails?.originState || company?.state || "India"}</span>
               </div>
+              {product.washCare && (
+                <div className="p-2.5 bg-[#FAF6EE] rounded-[6px]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">Wash Care</span>
+                  <span className="font-bold text-[#1A1412]">{product.washCare}</span>
+                </div>
+              )}
+              {(product.weaveDetails?.craftTimeDays > 0 || product.weaveDetails?.artisanName) && (
+                <div className="p-2.5 bg-[#FAF6EE] rounded-[6px]">
+                  <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">Craftsmanship</span>
+                  <span className="font-bold text-[#1A1412]">
+                    {[
+                      product.weaveDetails?.artisanName,
+                      product.weaveDetails?.craftTimeDays > 0
+                        ? `${product.weaveDetails.craftTimeDays} days weave`
+                        : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" • ")}
+                  </span>
+                </div>
+              )}
+              {product.weaveDetails?.zariType && (
+                <div className="p-2.5 bg-[#FAF6EE] rounded-[6px] sm:col-span-2">
+                  <span className="text-[10px] uppercase tracking-wider text-[#665A50] block font-medium">Zari / Border</span>
+                  <span className="font-bold text-[#1A1412]">{product.weaveDetails.zariType}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -319,11 +319,11 @@ export default function ProductDetailPage() {
               </button>
 
               <button
-                onClick={handleDirectBuyWithUpi}
+                onClick={handleBuyNow}
                 className="w-full py-3.5 px-4 bg-[#FAF6EE] hover:bg-[#E8DDCC] text-[#801824] border-2 border-[#801824] rounded-[8px] text-xs uppercase tracking-[0.14em] font-bold transition-all flex items-center justify-center gap-2"
               >
                 <CreditCard className="w-4 h-4" />
-                <span>Buy Direct with UPI</span>
+                <span>Buy Now — Checkout</span>
               </button>
             </div>
 
@@ -348,19 +348,6 @@ export default function ProductDetailPage() {
           </div>
         </div>
       </div>
-
-      {/* Direct UPI Modal */}
-      {isUpiModalOpen && (
-        <UpiPaymentModal
-          isOpen={isUpiModalOpen}
-          onClose={() => setIsUpiModalOpen(false)}
-          orderId={directOrderId}
-          totalAmount={product.price * quantity}
-          companyName={product.companyName}
-          companyUpiId={product.companyUpiId}
-          companyBankName={product.companyBankName}
-        />
-      )}
     </div>
   );
 }

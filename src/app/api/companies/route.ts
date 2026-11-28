@@ -32,7 +32,8 @@ function mapCompany(row: any, payout?: any): Company {
     contactPhone: row.contact_phone || "",
     contactEmail: row.contact_email || "",
     address: row.address || "",
-  };
+    isActive: row.is_active ?? true,
+  } as Company & { isActive: boolean };
 }
 
 export async function GET(request: Request) {
@@ -63,10 +64,16 @@ export async function GET(request: Request) {
       supabase = createClient();
     }
 
-    const { data: rows, error } = await supabase
+    let query = supabase
       .from("companies")
       .select("*")
       .order("created_at", { ascending: false });
+
+    if (!isAdmin) {
+      query = query.or("is_active.eq.true,is_active.is.null");
+    }
+
+    const { data: rows, error } = await query;
 
     if (error) {
       console.error("Companies fetch error:", error);
@@ -81,16 +88,9 @@ export async function GET(request: Request) {
     let payoutMap: Record<string, any> = {};
 
     if (isAdmin && companyRows.length > 0) {
-      const adminAuth = await requireAdmin();
-
-      if (!adminAuth.authorized) {
-        return adminAuth.response;
-      }
-
-      const { data: payouts, error: payoutError } =
-        await adminAuth.supabase
-          .from("vendor_payout_accounts")
-          .select("*");
+      const { data: payouts, error: payoutError } = await supabase
+        .from("vendor_payout_accounts")
+        .select("*");
 
       if (payoutError) {
         console.error("Payout accounts fetch error:", payoutError);
@@ -136,11 +136,22 @@ export async function POST(request: Request) {
 
     const {
       name,
+      slug: requestedSlug,
+      tagline,
+      description,
       state,
       city,
+      registeredYear,
+      artisanCount,
+      verified,
+      logo,
+      bannerImage,
+      specialties,
       bankDetails,
       contactPhone,
       contactEmail,
+      address,
+      isActive,
     } = body;
 
     if (
@@ -161,7 +172,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const slug = name
+    const rawSlugSource =
+      typeof requestedSlug === "string" && requestedSlug.trim()
+        ? requestedSlug
+        : name;
+
+    const slug = rawSlugSource
       .trim()
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
@@ -169,10 +185,55 @@ export async function POST(request: Request) {
 
     if (!slug) {
       return NextResponse.json(
-        { success: false, message: "Invalid company name" },
+        { success: false, message: "Invalid company name or slug" },
         { status: 400 }
       );
     }
+
+    const parsedYear =
+      registeredYear !== undefined &&
+      registeredYear !== null &&
+      String(registeredYear).trim() !== ""
+        ? Number(registeredYear)
+        : null;
+
+    if (
+      parsedYear !== null &&
+      (!Number.isInteger(parsedYear) ||
+        parsedYear < 1800 ||
+        parsedYear > new Date().getFullYear() + 1)
+    ) {
+      return NextResponse.json(
+        { success: false, message: "Enter a valid registered year" },
+        { status: 400 }
+      );
+    }
+
+    const parsedArtisans =
+      artisanCount !== undefined &&
+      artisanCount !== null &&
+      String(artisanCount).trim() !== ""
+        ? Number(artisanCount)
+        : 0;
+
+    if (!Number.isInteger(parsedArtisans) || parsedArtisans < 0) {
+      return NextResponse.json(
+        { success: false, message: "Artisan count must be 0 or greater" },
+        { status: 400 }
+      );
+    }
+
+    const normalizedSpecialties: string[] = Array.isArray(specialties)
+      ? specialties
+          .filter((item: unknown): item is string => typeof item === "string")
+          .map((item) => item.trim())
+          .filter(Boolean)
+      : typeof specialties === "string"
+        ? specialties
+            .split(",")
+            .map((item) => item.trim())
+            .filter(Boolean)
+        : [];
 
     const companyId = `comp-${Date.now().toString(36)}`;
 
@@ -180,24 +241,35 @@ export async function POST(request: Request) {
       id: companyId,
       name: name.trim(),
       slug,
-      tagline: body.tagline || "Authentic Handloom Crafts",
-      description: body.description || "",
-      state: state || "India",
-      city: city || "",
-      registered_year: Number(
-        body.registeredYear || new Date().getFullYear()
-      ),
-      artisan_count: Number(body.artisanCount || 20),
+      tagline: typeof tagline === "string" && tagline.trim() ? tagline.trim() : null,
+      description:
+        typeof description === "string" && description.trim()
+          ? description.trim()
+          : null,
+      state: typeof state === "string" && state.trim() ? state.trim() : null,
+      city: typeof city === "string" && city.trim() ? city.trim() : null,
+      registered_year: parsedYear,
+      artisan_count: parsedArtisans,
       rating: 0,
       review_count: 0,
-      verified: false,
-      logo: body.logo || "",
-      banner_image: body.bannerImage || "",
-      specialties: body.specialties || ["Traditional Weaving"],
-      contact_phone: contactPhone || "",
-      contact_email: contactEmail || "",
-      address: body.address || "",
-      is_active: true,
+      verified: typeof verified === "boolean" ? verified : false,
+      logo: typeof logo === "string" && logo.trim() ? logo.trim() : null,
+      banner_image:
+        typeof bannerImage === "string" && bannerImage.trim()
+          ? bannerImage.trim()
+          : null,
+      specialties: normalizedSpecialties,
+      contact_phone:
+        typeof contactPhone === "string" && contactPhone.trim()
+          ? contactPhone.trim()
+          : null,
+      contact_email:
+        typeof contactEmail === "string" && contactEmail.trim()
+          ? contactEmail.trim()
+          : null,
+      address:
+        typeof address === "string" && address.trim() ? address.trim() : null,
+      is_active: typeof isActive === "boolean" ? isActive : true,
     };
 
     const { data: createdCompany, error: companyError } =

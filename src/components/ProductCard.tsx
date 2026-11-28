@@ -32,7 +32,7 @@ export default function ProductCard({ product }: { product: Product }) {
         <div className="relative aspect-[3/4] overflow-hidden bg-[#F7F2E8]">
           <Link href={`/products/${product.id}`} className="block w-full h-full">
             <img
-              src={product.images[0]}
+              src={product.images[0] || "/handloom-sketch.jpg"}
               alt={product.title}
               className="w-full h-full object-cover editorial-img-zoom"
             />
@@ -83,9 +83,11 @@ export default function ProductCard({ product }: { product: Product }) {
           </Link>
 
           {/* Weave Specification */}
-          <p className="text-xs text-[#3A2D27] font-normal line-clamp-1 pt-0.5">
-            {product.weaveDetails.fabric}
-          </p>
+          {product.weaveDetails?.fabric && (
+            <p className="text-xs text-[#3A2D27] font-normal line-clamp-1 pt-0.5">
+              {product.weaveDetails.fabric}
+            </p>
+          )}
         </div>
       </div>
 

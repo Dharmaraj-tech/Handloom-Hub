@@ -143,8 +143,8 @@ if (!checkoutRequestId) {
             </h1>
 
             <p className="text-sm text-[#665A50]">
-              Your order has been recorded. Payment is pending
-              until the payment gateway is integrated.
+              Your order has been recorded with Sri Traders (Handloom Hub) and
+              is awaiting payment confirmation.
             </p>
 
             <div className="bg-[#F7F2E8] rounded-[8px] p-5 space-y-2">
@@ -220,10 +220,11 @@ if (!checkoutRequestId) {
 
             <div className="bg-amber-50 border border-amber-200 rounded-[8px] p-4 text-left">
               <p className="text-xs text-amber-900 leading-relaxed">
-                <strong>Payment information:</strong> Your order
-                has been created, but payment has not been collected.
-                Please wait until the secure payment gateway becomes
-                available.
+                <strong>Payment information:</strong> Your order reference has
+                been generated in INR (₹) and payment is currently pending.
+                Online payment via Cashfree (UPI, Cards, Net Banking) will be
+                completed once gateway activation is finalized. For assistance,
+                contact Sri Traders at srivaran92@gmail.com or +91 9655843693.
               </p>
             </div>
 
@@ -430,14 +431,14 @@ if (!checkoutRequestId) {
               <CreditCard className="w-4 h-4 text-[#722F37]" />
 
               <h4 className="font-serif text-sm font-bold text-[#332B27]">
-                Payment Gateway
+                Online Payment (Cashfree)
               </h4>
             </div>
 
             <p className="text-xs text-[#665A50] font-light leading-relaxed">
-              Your order will be created with payment pending.
-              Secure online payment will be enabled after the
-              payment gateway integration.
+              Your order is recorded in INR (₹) with all delivery and vendor
+              details. Secure online payment (UPI, Debit/Credit Cards, Net
+              Banking) will be processed via Cashfree upon gateway activation.
             </p>
 
           </div>

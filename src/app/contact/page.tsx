@@ -1,33 +1,44 @@
-
 "use client";
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
+import CustomerServiceNav from "@/components/CustomerServiceNav";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Package,
+  AlertCircle,
+  MessageSquare,
+  ArrowRight,
+  Truck,
+  ShieldCheck,
+} from "lucide-react";
 
 const supportOptions = [
   {
-    icon: "📦",
-    title: "Order-related enquiries",
+    icon: Package,
+    title: "Order-Related Enquiries",
     description:
       "Questions about an existing order, delivery status, or a delayed shipment.",
     link: "/track-order",
     linkText: "Track your order",
   },
   {
-    icon: "🧵",
-    title: "Product-related issues",
+    icon: AlertCircle,
+    title: "Product & Return Issues",
     description:
-      "Received a damaged, defective, or incorrect handloom product?",
+      "Received a damaged, defective, or incorrect handloom product within 7 days of delivery?",
     link: "/cancellation-refund",
-    linkText: "View return policy",
+    linkText: "View 7-day return policy",
   },
   {
-    icon: "💬",
-    title: "General enquiries",
+    icon: MessageSquare,
+    title: "General & Marketplace Queries",
     description:
-      "Questions about Handloom Hub, our products, sellers, or marketplace.",
-    link: null,
-    linkText: null,
+      "Questions about Handloom Hub, our weavers societies, or how our intermediary platform works.",
+    link: "/faq",
+    linkText: "Read FAQs",
   },
 ];
 
@@ -56,10 +67,7 @@ export default function ContactPage() {
   const [referenceId, setReferenceId] = useState("");
   const [error, setError] = useState("");
 
-  function handleChange(
-    field: keyof FormData,
-    value: string
-  ) {
+  function handleChange(field: keyof FormData, value: string) {
     setForm((previous) => ({
       ...previous,
       [field]: value,
@@ -90,9 +98,7 @@ export default function ContactPage() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.error || "Unable to submit your enquiry."
-        );
+        throw new Error(result.error || "Unable to submit your enquiry.");
       }
 
       setSuccess(result.message);
@@ -110,172 +116,207 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F2E8] text-[#2B1F1D]">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-[#2B1F1D] px-5 pb-16 pt-20 text-[#F7F2E8] sm:px-8 sm:pb-20 sm:pt-24">
-        <div className="absolute -right-16 -top-20 h-72 w-72 rounded-full border border-[#C5A46D]/20" />
-        <div className="absolute -right-5 -top-8 h-48 w-48 rounded-full border border-[#C5A46D]/20" />
+    <div className="bg-[#FAF7F2] min-h-screen text-[#1A1412]">
+      <CustomerServiceNav />
 
-        <div className="relative mx-auto max-w-6xl">
-          <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#C5A46D]">
-            We'd love to hear from you
-          </p>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+        {/* Framed Editorial Header */}
+        <header className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1B28]/10 border border-[#7A1B28]/20 text-[#7A1B28] text-[11px] font-bold uppercase tracking-wider">
+              <Mail className="w-3.5 h-3.5" />
+              <span>Customer Support Desk</span>
+            </div>
 
-          <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-            Let's start a conversation.
-          </h1>
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1A1412] leading-tight">
+              Contact Handloom Hub
+            </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-8 text-[#E8DDD0] sm:text-lg">
-            Need help with an order or have a question about our
-            handloom collections? We're here to help you find the
-            right direction.
-          </p>
+            <div className="w-16 h-1 bg-[#C5A46D] rounded-full" />
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#contact-details"
-              className="rounded-full bg-[#C5A46D] px-7 py-3.5 text-sm font-bold text-[#2B1F1D] transition hover:bg-[#E5B869]"
-            >
-              Contact Details ↓
-            </a>
-            <Link
-              href="/track-order"
-              className="rounded-full border border-[#C5A46D]/60 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
-            >
-              Track an Order
-            </Link>
+            <p className="text-sm sm:text-base text-[#4A3B32] leading-relaxed max-w-2xl">
+              Need help with an order, a 7-day return request, or have a
+              question about our handloom collectives? Send us a message and our
+              support team will assist you.
+            </p>
           </div>
-        </div>
-      </section>
 
-      {/* Support options */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9A7440]">
-            How can we help?
-          </p>
-          <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-            What do you need assistance with?
-          </h2>
-          <p className="mt-3 max-w-2xl leading-7 text-[#75675D]">
-            Choose the topic that best describes your enquiry.
-          </p>
-        </div>
+          <div className="lg:col-span-4 bg-[#FAF7F2] rounded-[8px] border border-[#C5A46D]/60 p-5 space-y-3">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#7A1B28] block">
+              Quick Actions
+            </span>
+            <div className="flex flex-col gap-2.5">
+              <a
+                href="#contact-form-section"
+                className="w-full py-2.5 px-4 bg-[#7A1B28] hover:bg-[#60141F] text-white rounded-[6px] text-xs uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#E5B869]" />
+                <span>Send a Message</span>
+              </a>
+              <Link
+                href="/track-order"
+                className="w-full py-2.5 px-4 bg-white hover:bg-[#F7F2E8] text-[#7A1B28] border border-[#7A1B28] rounded-[6px] text-xs uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 transition-colors"
+              >
+                <Truck className="w-3.5 h-3.5" />
+                <span>Track an Order</span>
+              </Link>
+            </div>
+          </div>
+        </header>
 
-        <div className="grid gap-5 md:grid-cols-3">
-          {supportOptions.map((item) => (
-            <article
-              key={item.title}
-              className="flex flex-col rounded-2xl border border-[#E6D9C7] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-            >
-              <span className="text-4xl">{item.icon}</span>
-              <h3 className="mt-6 text-xl font-bold">{item.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-7 text-[#75675D]">
-                {item.description}
-              </p>
+        {/* 3 Support Topic Cards */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {supportOptions.map((item) => {
+            const Icon = item.icon;
+            return (
+              <article
+                key={item.title}
+                className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 flex flex-col justify-between space-y-4 shadow-sm border-t-2 border-t-[#C5A46D]"
+              >
+                <div className="space-y-2.5">
+                  <Icon className="w-5 h-5 text-[#7A1B28]" />
+                  <h2 className="font-serif text-lg font-bold text-[#1A1412]">
+                    {item.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
 
-              {item.link && item.linkText && (
                 <Link
                   href={item.link}
-                  className="mt-6 inline-flex items-center text-sm font-bold text-[#98713E] hover:text-[#2B1F1D]"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#7A1B28] hover:underline pt-2 border-t border-[#E5D9C9]/70"
                 >
-                  {item.linkText} →
+                  <span>{item.linkText}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
-              )}
-            </article>
-          ))}
-        </div>
-      </section>
+              </article>
+            );
+          })}
+        </section>
 
-      {/* Contact details + form */}
-      <section
-        id="contact-details"
-        className="scroll-mt-32 bg-[#EFE6D8] px-5 py-16 sm:px-8 sm:py-20"
-      >
-        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          {/* Contact details */}
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9A7440]">
-              Get in touch
-            </p>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">
-              We're just a message away.
-            </h2>
-            <p className="mt-5 max-w-lg leading-8 text-[#75675D]">
-              Send us your questions or feedback. For order-related
-              enquiries, please include your order ID.
-            </p>
-
-            <div className="mt-8 space-y-5">
-              <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-xl">
-                  ✉️
-                </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold">Email Support</p>
-                  <p className="mt-1 text-sm text-[#75675D] break-words">
-                    [Add your official support email]
-                  </p>
-                </div>
+        {/* Support Details + Contact Form */}
+        <section
+          id="contact-form-section"
+          className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8"
+        >
+          {/* Left Column: Direct Details */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 sm:p-8 space-y-6 shadow-sm">
+              <div className="space-y-2">
+                <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#7A1B28]">
+                  Get in Touch
+                </span>
+                <h2 className="font-serif text-2xl font-bold text-[#1A1412]">
+                  Official Support Channels
+                </h2>
+                <p className="text-xs sm:text-sm text-[#665A50] leading-relaxed">
+                  For order-related enquiries, please include your Order ID so
+                  we can check with the fulfilling weavers society.
+                </p>
               </div>
 
-              <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-xl">
-                  📞
+              <div className="space-y-4 pt-2 border-t border-[#E5D9C9]">
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-[6px] bg-[#FAF7F2] border border-[#E5D9C9] flex items-center justify-center text-[#7A1B28] shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#1A1412]">
+                      Registered Business Name
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#1A1412] font-semibold mt-0.5">
+                      Sri Traders
+                    </p>
+                    <p className="text-[11px] text-[#665A50]">
+                      Operating Handloom Hub Marketplace
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold">Phone Support</p>
-                  <p className="mt-1 text-sm text-[#75675D] break-words">
-                    [Add your official contact number]
-                  </p>
-                </div>
-              </div>
 
-              <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-xl">
-                  📍
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-[6px] bg-[#FAF7F2] border border-[#E5D9C9] flex items-center justify-center text-[#7A1B28] shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#1A1412]">
+                      Email Support
+                    </p>
+                    <a
+                      href="mailto:srivaran92@gmail.com"
+                      className="text-xs sm:text-sm text-[#7A1B28] hover:underline font-medium mt-0.5 block break-words"
+                    >
+                      srivaran92@gmail.com
+                    </a>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-sm font-bold">Business Address</p>
-                  <p className="mt-1 text-sm text-[#75675D] break-words">
-                    [Add your registered business address]
-                  </p>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-[6px] bg-[#FAF7F2] border border-[#E5D9C9] flex items-center justify-center text-[#7A1B28] shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#1A1412]">
+                      Phone Support
+                    </p>
+                    <a
+                      href="tel:+919655843693"
+                      className="text-xs sm:text-sm text-[#7A1B28] hover:underline font-medium mt-0.5 block"
+                    >
+                      +91 9655843693
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="w-10 h-10 rounded-[6px] bg-[#FAF7F2] border border-[#E5D9C9] flex items-center justify-center text-[#7A1B28] shrink-0">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[#1A1412]">
+                      Business Address
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#665A50] mt-0.5 break-words">
+                      No: 84F, ARIKKARAMPALAYAM, LNS POST, KARUR - 639002, TAMIL NADU
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div className="mt-9 rounded-xl border border-[#DCCBB3] bg-white/60 p-5">
-              <p className="text-sm font-bold">
-                Before submitting
-              </p>
-              <p className="mt-2 text-sm leading-7 text-[#75675D]">
-                Please provide accurate contact details and a clear
-                description. Avoid sharing passwords, OTPs, or payment
-                card information.
+            <div className="bg-[#FAF7F2] rounded-[8px] border border-[#C5A46D]/60 p-5 space-y-2">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#254C3A]">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Before Submitting</span>
+              </div>
+              <p className="text-xs text-[#4A3B32] leading-relaxed">
+                Please provide accurate contact details and a clear description
+                of your query. Never share passwords, OTPs, UPI PINs, or payment
+                card details.
               </p>
             </div>
           </div>
 
-          {/* Contact form */}
-          <div className="rounded-2xl bg-white p-6 shadow-sm sm:p-9">
-            <div className="mb-7">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9A7440]">
-                Contact form
-              </p>
-              <h3 className="mt-3 text-2xl font-bold sm:text-3xl">
-                Send us a message
-              </h3>
-              <p className="mt-2 text-sm text-[#75675D]">
+          {/* Right Column: Contact Form */}
+          <div className="lg:col-span-7 bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 sm:p-8 shadow-sm">
+            <div className="mb-6 pb-4 border-b border-[#E5D9C9]">
+              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#7A1B28]">
+                Enquiry Form
+              </span>
+              <h2 className="font-serif text-2xl font-bold text-[#1A1412] mt-1">
+                Send Us a Message
+              </h2>
+              <p className="text-xs text-[#665A50] mt-1">
                 Fields marked * are required.
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid gap-5 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block text-sm font-semibold"
+                    className="mb-1.5 block text-xs font-semibold text-[#1A1412]"
                   >
                     Full name *
                   </label>
@@ -286,18 +327,16 @@ export default function ContactPage() {
                     maxLength={100}
                     autoComplete="name"
                     value={form.name}
-                    onChange={(e) =>
-                      handleChange("name", e.target.value)
-                    }
+                    onChange={(e) => handleChange("name", e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full rounded-lg border border-[#DED2C1] bg-[#FFFEFC] px-4 py-3 text-base sm:text-sm outline-none transition focus:border-[#A17A45] focus:ring-2 focus:ring-[#C5A46D]/20"
+                    className="w-full rounded-[6px] border border-[#E5D9C9] bg-[#FAF7F2] px-3.5 py-2.5 text-base sm:text-sm outline-none transition focus:border-[#7A1B28] focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block text-sm font-semibold"
+                    className="mb-1.5 block text-xs font-semibold text-[#1A1412]"
                   >
                     Email address *
                   </label>
@@ -308,20 +347,18 @@ export default function ContactPage() {
                     maxLength={254}
                     autoComplete="email"
                     value={form.email}
-                    onChange={(e) =>
-                      handleChange("email", e.target.value)
-                    }
+                    onChange={(e) => handleChange("email", e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-lg border border-[#DED2C1] bg-[#FFFEFC] px-4 py-3 text-base sm:text-sm outline-none transition focus:border-[#A17A45] focus:ring-2 focus:ring-[#C5A46D]/20"
+                    className="w-full rounded-[6px] border border-[#E5D9C9] bg-[#FAF7F2] px-3.5 py-2.5 text-base sm:text-sm outline-none transition focus:border-[#7A1B28] focus:bg-white"
                   />
                 </div>
               </div>
 
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-order"
-                    className="mb-2 block text-sm font-semibold"
+                    className="mb-1.5 block text-xs font-semibold text-[#1A1412]"
                   >
                     Order ID (optional)
                   </label>
@@ -330,18 +367,16 @@ export default function ContactPage() {
                     type="text"
                     maxLength={50}
                     value={form.orderId}
-                    onChange={(e) =>
-                      handleChange("orderId", e.target.value)
-                    }
+                    onChange={(e) => handleChange("orderId", e.target.value)}
                     placeholder="e.g. ORD-2026-0001"
-                    className="w-full rounded-lg border border-[#DED2C1] bg-[#FFFEFC] px-4 py-3 text-base sm:text-sm outline-none transition focus:border-[#A17A45] focus:ring-2 focus:ring-[#C5A46D]/20"
+                    className="w-full rounded-[6px] border border-[#E5D9C9] bg-[#FAF7F2] px-3.5 py-2.5 text-base sm:text-sm outline-none transition focus:border-[#7A1B28] focus:bg-white"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-type"
-                    className="mb-2 block text-sm font-semibold"
+                    className="mb-1.5 block text-xs font-semibold text-[#1A1412]"
                   >
                     Enquiry type *
                   </label>
@@ -352,13 +387,13 @@ export default function ContactPage() {
                     onChange={(e) =>
                       handleChange("enquiryType", e.target.value)
                     }
-                    className="w-full rounded-lg border border-[#DED2C1] bg-[#FFFEFC] px-4 py-3 text-base sm:text-sm outline-none transition focus:border-[#A17A45] focus:ring-2 focus:ring-[#C5A46D]/20"
+                    className="w-full rounded-[6px] border border-[#E5D9C9] bg-[#FAF7F2] px-3.5 py-2.5 text-base sm:text-sm outline-none transition focus:border-[#7A1B28] focus:bg-white"
                   >
                     <option>General Enquiry</option>
                     <option>Order Related</option>
                     <option>Product Related</option>
-                    <option>Shipping & Delivery</option>
-                    <option>Cancellation & Refund</option>
+                    <option>Shipping &amp; Delivery</option>
+                    <option>Cancellation &amp; Refund</option>
                     <option>Other</option>
                   </select>
                 </div>
@@ -367,7 +402,7 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="mb-2 block text-sm font-semibold"
+                  className="mb-1.5 block text-xs font-semibold text-[#1A1412]"
                 >
                   Subject *
                 </label>
@@ -377,18 +412,16 @@ export default function ContactPage() {
                   required
                   maxLength={150}
                   value={form.subject}
-                  onChange={(e) =>
-                    handleChange("subject", e.target.value)
-                  }
+                  onChange={(e) => handleChange("subject", e.target.value)}
                   placeholder="What is your enquiry about?"
-                  className="w-full rounded-lg border border-[#DED2C1] bg-[#FFFEFC] px-4 py-3 text-base sm:text-sm outline-none transition focus:border-[#A17A45] focus:ring-2 focus:ring-[#C5A46D]/20"
+                  className="w-full rounded-[6px] border border-[#E5D9C9] bg-[#FAF7F2] px-3.5 py-2.5 text-base sm:text-sm outline-none transition focus:border-[#7A1B28] focus:bg-white"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block text-sm font-semibold"
+                  className="mb-1.5 block text-xs font-semibold text-[#1A1412]"
                 >
                   Your message *
                 </label>
@@ -397,15 +430,13 @@ export default function ContactPage() {
                   required
                   minLength={5}
                   maxLength={5000}
-                  rows={6}
+                  rows={5}
                   value={form.message}
-                  onChange={(e) =>
-                    handleChange("message", e.target.value)
-                  }
+                  onChange={(e) => handleChange("message", e.target.value)}
                   placeholder="Describe your question or issue..."
-                  className="w-full resize-y rounded-lg border border-[#DED2C1] bg-[#FFFEFC] px-4 py-3 text-base sm:text-sm leading-7 outline-none transition focus:border-[#A17A45] focus:ring-2 focus:ring-[#C5A46D]/20"
+                  className="w-full resize-y rounded-[6px] border border-[#E5D9C9] bg-[#FAF7F2] px-3.5 py-2.5 text-base sm:text-sm leading-relaxed outline-none transition focus:border-[#7A1B28] focus:bg-white"
                 />
-                <p className="mt-1 text-right text-xs text-[#8A7B6D]">
+                <p className="mt-1 text-right text-[11px] text-[#665A50]">
                   {form.message.length}/5000 characters
                 </p>
               </div>
@@ -413,7 +444,7 @@ export default function ContactPage() {
               {error && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                  className="rounded-[6px] border border-red-200 bg-red-50 p-3.5 text-xs sm:text-sm text-red-700"
                 >
                   {error}
                 </div>
@@ -422,35 +453,32 @@ export default function ContactPage() {
               {success && (
                 <div
                   role="status"
-                  className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-800"
+                  className="rounded-[6px] border border-green-200 bg-green-50 p-3.5 text-xs sm:text-sm text-green-800"
                 >
                   <p className="font-bold">{success}</p>
                   {referenceId && (
-                    <p className="mt-2 break-all">
+                    <p className="mt-1.5 break-all font-mono text-xs">
                       Reference ID: {referenceId}
                     </p>
                   )}
-                  {/* <p className="mt-2">
-                    Please keep this reference ID for your records.
-                  </p> */}
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex w-full items-center justify-center rounded-full bg-[#2B1F1D] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#49332E] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[8px] bg-[#7A1B28] hover:bg-[#60141F] px-7 py-3.5 text-xs uppercase tracking-[0.14em] font-bold text-white transition disabled:cursor-not-allowed disabled:opacity-60 shadow-sm"
               >
-                {loading ? "Submitting..." : "Submit Enquiry →"}
+                <span>{loading ? "Submitting..." : "Submit Enquiry"}</span>
+                {!loading && <ArrowRight className="w-4 h-4 text-[#E5B869]" />}
               </button>
 
-              <p className="text-xs leading-6 text-[#8A7B6D]">
-                By submitting this form, you acknowledge that your
-                information will be used to handle your enquiry in
-                accordance with our{" "}
+              <p className="text-xs leading-relaxed text-[#665A50]">
+                By submitting this form, you acknowledge that your information
+                will be used to handle your enquiry in accordance with our{" "}
                 <Link
                   href="/privacy-policy"
-                  className="font-semibold text-[#98713E] underline"
+                  className="font-semibold text-[#7A1B28] underline"
                 >
                   Privacy Policy
                 </Link>
@@ -458,48 +486,8 @@ export default function ContactPage() {
               </p>
             </form>
           </div>
-        </div>
-      </section>
-
-      {/* Helpful links */}
-      <section className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="rounded-2xl border border-[#E6D9C7] bg-white p-7 sm:p-10">
-          <h2 className="text-2xl font-bold">
-            Looking for something else?
-          </h2>
-          <p className="mt-3 text-sm leading-7 text-[#75675D]">
-            You may find the information you need in one of these
-            sections.
-          </p>
-
-          <div className="mt-7 flex flex-wrap gap-3">
-            {[
-              ["Terms & Conditions", "/terms-and-conditions"],
-              ["Privacy Policy", "/privacy-policy"],
-              ["Shipping & Payment", "/shipping-and-payment"],
-              ["Cancellation & Refund", "/cancellation-refund"],
-            ].map(([label, href]) => (
-              <Link
-                key={href}
-                href={href}
-                className="rounded-full border border-[#DCCBB3] px-5 py-3 text-sm font-semibold text-[#55443B] transition hover:border-[#C5A46D] hover:bg-[#F7F2E8]"
-              >
-                {label} →
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Closing */}
-      <section className="bg-[#2B1F1D] px-5 py-12 text-center text-[#F7F2E8] sm:px-8">
-        <p className="text-lg font-semibold text-white">
-          Handloom Hub
-        </p>
-        <p className="mt-2 text-sm text-[#CBBFB3]">
-          Connecting customers with the beauty of handloom.
-        </p>
-      </section>
-    </main>
+        </section>
+      </div>
+    </div>
   );
 }

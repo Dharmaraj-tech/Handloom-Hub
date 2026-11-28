@@ -186,6 +186,100 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       }
     }
 
+    // Normalize company column values for PostgreSQL types and constraints.
+    if (companyUpdates.name !== undefined) {
+      if (typeof companyUpdates.name !== "string" || !companyUpdates.name.trim()) {
+        return NextResponse.json(
+          { success: false, message: "Company name is required" },
+          { status: 400 }
+        );
+      }
+      companyUpdates.name = companyUpdates.name.trim();
+    }
+
+    if (companyUpdates.slug !== undefined) {
+      const normalizedSlug = String(companyUpdates.slug || companyUpdates.name || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+      if (!normalizedSlug) {
+        return NextResponse.json(
+          { success: false, message: "Invalid company slug" },
+          { status: 400 }
+        );
+      }
+      companyUpdates.slug = normalizedSlug;
+    }
+
+    if (companyUpdates.registered_year !== undefined) {
+      const rawYear = companyUpdates.registered_year;
+      if (rawYear === null || String(rawYear).trim() === "" || Number(rawYear) === 0) {
+        companyUpdates.registered_year = null;
+      } else {
+        const parsedYear = Number(rawYear);
+        if (
+          !Number.isInteger(parsedYear) ||
+          parsedYear < 1800 ||
+          parsedYear > new Date().getFullYear() + 1
+        ) {
+          return NextResponse.json(
+            { success: false, message: "Enter a valid registered year" },
+            { status: 400 }
+          );
+        }
+        companyUpdates.registered_year = parsedYear;
+      }
+    }
+
+    if (companyUpdates.artisan_count !== undefined) {
+      const rawArtisans = companyUpdates.artisan_count;
+      if (rawArtisans === null || String(rawArtisans).trim() === "") {
+        companyUpdates.artisan_count = 0;
+      } else {
+        const parsedArtisans = Number(rawArtisans);
+        if (!Number.isInteger(parsedArtisans) || parsedArtisans < 0) {
+          return NextResponse.json(
+            { success: false, message: "Artisan count must be 0 or greater" },
+            { status: 400 }
+          );
+        }
+        companyUpdates.artisan_count = parsedArtisans;
+      }
+    }
+
+    if (companyUpdates.specialties !== undefined) {
+      companyUpdates.specialties = Array.isArray(companyUpdates.specialties)
+        ? companyUpdates.specialties
+            .filter((item: unknown): item is string => typeof item === "string")
+            .map((item) => item.trim())
+            .filter(Boolean)
+        : typeof companyUpdates.specialties === "string"
+          ? companyUpdates.specialties
+              .split(",")
+              .map((item: string) => item.trim())
+              .filter(Boolean)
+          : [];
+    }
+
+    for (const nullableCol of [
+      "tagline",
+      "description",
+      "state",
+      "city",
+      "logo",
+      "banner_image",
+      "contact_phone",
+      "contact_email",
+      "address",
+    ]) {
+      if (companyUpdates[nullableCol] !== undefined) {
+        const val = companyUpdates[nullableCol];
+        companyUpdates[nullableCol] =
+          typeof val === "string" && val.trim() ? val.trim() : null;
+      }
+    }
+
     const payoutUpdates: Record<string, any> = {};
     const bankDetails = body.bankDetails;
 
@@ -203,8 +297,14 @@ export async function PATCH(request: Request, { params }: RouteContext) {
 
       for (const [key, column] of Object.entries(payoutFieldMap)) {
         if (Object.prototype.hasOwnProperty.call(bankDetails, key)) {
-          payoutUpdates[column] = bankDetails[key];
+          const val = bankDetails[key];
+          payoutUpdates[column] =
+            typeof val === "string" ? val.trim() : val ?? "";
         }
+      }
+
+      if (payoutUpdates.ifsc) {
+        payoutUpdates.ifsc = String(payoutUpdates.ifsc).toUpperCase();
       }
 
       if (Object.keys(payoutUpdates).length > 0) {
@@ -223,30 +323,68 @@ export async function PATCH(request: Request, { params }: RouteContext) {
           );
         }
 
+        const hasNonEmptyPayout = Boolean(
+          payoutUpdates.upi_id ||
+            payoutUpdates.bank_name ||
+            payoutUpdates.account_number ||
+            payoutUpdates.ifsc
+        );
+
         if (!existingPayout) {
-          return NextResponse.json(
-            {
-              success: false,
-              message: "Payout account not found. Add payout details first.",
-            },
-            { status: 404 }
-          );
-        }
+          if (hasNonEmptyPayout) {
+            if (
+              !payoutUpdates.upi_id ||
+              !payoutUpdates.bank_name ||
+              !payoutUpdates.account_number ||
+              !payoutUpdates.ifsc
+            ) {
+              return NextResponse.json(
+                {
+                  success: false,
+                  message: "UPI ID, Bank Name, Account Number, and IFSC are required to create payout details",
+                },
+                { status: 400 }
+              );
+            }
 
-        const { error: payoutUpdateError } = await auth.supabase
-          .from("vendor_payout_accounts")
-          .update({
-            ...payoutUpdates,
-            updated_at: new Date().toISOString(),
-          })
-          .eq("company_id", params.id);
+            const { error: payoutInsertError } = await auth.supabase
+              .from("vendor_payout_accounts")
+              .insert({
+                id: `payout-${params.id}`,
+                company_id: params.id,
+                account_holder_name:
+                  payoutUpdates.account_holder_name || companyUpdates.name || params.id,
+                bank_name: payoutUpdates.bank_name,
+                account_number: payoutUpdates.account_number,
+                ifsc: payoutUpdates.ifsc,
+                upi_id: payoutUpdates.upi_id,
+                merchant_code: payoutUpdates.merchant_code || null,
+              });
 
-        if (payoutUpdateError) {
-          console.error("Payout update error:", payoutUpdateError);
-          return NextResponse.json(
-            { success: false, message: "Unable to update payout details" },
-            { status: 500 }
-          );
+            if (payoutInsertError) {
+              console.error("Payout insert error:", payoutInsertError);
+              return NextResponse.json(
+                { success: false, message: "Unable to save payout details" },
+                { status: 500 }
+              );
+            }
+          }
+        } else {
+          const { error: payoutUpdateError } = await auth.supabase
+            .from("vendor_payout_accounts")
+            .update({
+              ...payoutUpdates,
+              updated_at: new Date().toISOString(),
+            })
+            .eq("company_id", params.id);
+
+          if (payoutUpdateError) {
+            console.error("Payout update error:", payoutUpdateError);
+            return NextResponse.json(
+              { success: false, message: "Unable to update payout details" },
+              { status: 500 }
+            );
+          }
         }
       }
     }

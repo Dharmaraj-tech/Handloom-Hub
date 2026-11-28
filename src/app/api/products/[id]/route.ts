@@ -23,10 +23,19 @@ function mapProduct(row: any, payout?: any) {
     stock: row.stock,
     images: row.images || [],
     description: row.description || "",
-    weaveDetails: row.weave_details || {},
+    weaveDetails: {
+      fabric: row.weave_details?.fabric || "",
+      loomType: row.weave_details?.loomType || "",
+      craftTimeDays: Number(row.weave_details?.craftTimeDays || 0),
+      originState: row.weave_details?.originState || "",
+      giCertified: Boolean(row.weave_details?.giCertified),
+      artisanName: row.weave_details?.artisanName || "",
+      zariType: row.weave_details?.zariType || "",
+    },
     dimensions: row.dimensions || "",
     washCare: row.wash_care || "",
     featured: row.featured ?? false,
+    isActive: row.is_active ?? true,
     createdAt: row.created_at,
   };
 }
@@ -63,11 +72,16 @@ export async function GET(
       supabase = createClient();
     }
 
-    const { data: product, error } = await supabase
+    let productQuery = supabase
       .from("products")
       .select("*, companies(name)")
-      .eq("id", params.id)
-      .maybeSingle();
+      .eq("id", params.id);
+
+    if (!isAdmin) {
+      productQuery = productQuery.or("is_active.eq.true,is_active.is.null");
+    }
+
+    const { data: product, error } = await productQuery.maybeSingle();
 
     if (error) {
       console.error("Product fetch error:", error);
@@ -147,6 +161,7 @@ export async function PATCH(
       dimensions: "dimensions",
       washCare: "wash_care",
       featured: "featured",
+      isActive: "is_active",
     };
 
     const updates: Record<string, any> = {};
@@ -176,10 +191,10 @@ export async function PATCH(
 
     if (
       updates.price !== undefined &&
-      (!Number.isFinite(Number(updates.price)) || Number(updates.price) <= 0)
+      (!Number.isFinite(Number(updates.price)) || Number(updates.price) < 0)
     ) {
       return NextResponse.json(
-        { success: false, message: "Price must be greater than zero" },
+        { success: false, message: "Price must be zero or greater" },
         { status: 400 }
       );
     }
@@ -243,6 +258,23 @@ export async function PATCH(
       );
     }
 
+    if (updates.is_active !== undefined && typeof updates.is_active !== "boolean") {
+      return NextResponse.json(
+        { success: false, message: "isActive must be a boolean" },
+        { status: 400 }
+      );
+    }
+
+    if (
+      updates.featured !== undefined &&
+      typeof updates.featured !== "boolean"
+    ) {
+      return NextResponse.json(
+        { success: false, message: "featured must be a boolean" },
+        { status: 400 }
+      );
+    }
+
     if (updates.company_id !== undefined) {
       const { data: company, error: companyError } = await auth.supabase
         .from("companies")
@@ -258,6 +290,29 @@ export async function PATCH(
         );
       }
     }
+
+    if (updates.title !== undefined) updates.title = String(updates.title).trim();
+    if (updates.category !== undefined) updates.category = String(updates.category).trim();
+    for (const nullableCol of ["sub_category", "description", "dimensions", "wash_care"]) {
+      if (updates[nullableCol] !== undefined) {
+        const val = updates[nullableCol];
+        updates[nullableCol] = typeof val === "string" && val.trim() ? val.trim() : null;
+      }
+    }
+    if (updates.price !== undefined) {
+      updates.price = Math.round(Number(updates.price) * 100) / 100;
+    }
+    if (updates.original_price !== undefined) {
+      updates.original_price = Math.round(Number(updates.original_price) * 100) / 100;
+    }
+    if (updates.discount_percentage !== undefined) {
+      updates.discount_percentage =
+        Math.round(Number(updates.discount_percentage) * 100) / 100;
+    }
+    if (updates.stock !== undefined) {
+      updates.stock = Number(updates.stock);
+    }
+    updates.updated_at = new Date().toISOString();
 
     const { data: updatedProduct, error } = await auth.supabase
       .from("products")

@@ -1,512 +1,263 @@
-
 import React from "react";
 import Link from "next/link";
+import CustomerServiceNav from "@/components/CustomerServiceNav";
 import {
-  FileText,
-  ShoppingBag,
-  CreditCard,
-  Truck,
-  ShieldCheck,
-  Store,
   Scale,
+  Store,
+  Truck,
+  RotateCcw,
+  ShieldCheck,
+  ArrowRight,
   Mail,
-  ChevronRight,
+  CheckCircle2,
 } from "lucide-react";
 
-const sections = [
-  { id: "introduction", title: "Introduction", icon: FileText },
-  { id: "marketplace", title: "Our Marketplace", icon: Store },
-  { id: "eligibility", title: "Eligibility", icon: ShieldCheck },
-  { id: "products", title: "Products and Information", icon: ShoppingBag },
-  { id: "orders", title: "Orders and Acceptance", icon: FileText },
-  { id: "pricing", title: "Pricing and Payments", icon: CreditCard },
-  { id: "shipping", title: "Shipping and Delivery", icon: Truck },
-  { id: "cancellations", title: "Cancellations and Refunds", icon: Scale },
-  { id: "responsibilities", title: "Customer Responsibilities", icon: ShieldCheck },
-  { id: "liability", title: "Limitation of Liability", icon: Scale },
-  { id: "privacy", title: "Privacy and Personal Information", icon: ShieldCheck },
-  { id: "changes", title: "Changes to These Terms", icon: FileText },
-  { id: "contact", title: "Contact Us", icon: Mail },
+const charterPillars = [
+  {
+    code: "01",
+    icon: Store,
+    title: "Intermediary Marketplace",
+    text: "Handloom Hub acts solely as an intermediary platform connecting customers with independent weaver societies and partner sellers. We do not hold direct inventory; each seller manages stock, quality, packing, and dispatch.",
+  },
+  {
+    code: "02",
+    icon: Truck,
+    title: "Fast & Economy Delivery",
+    text: "Both Fast Delivery and Economy Delivery options are available depending on courier serviceability, seller dispatch arrangements, and checkout availability.",
+  },
+  {
+    code: "03",
+    icon: RotateCcw,
+    title: "7-Day Return Policy",
+    text: "Damaged, defective, or incorrect products may be reported within 7 days of delivery under our Cancellation & Refund Policy.",
+  },
+];
+
+const legalClauses = [
+  {
+    num: "01",
+    title: "Introduction & Scope",
+    body: "Welcome to Handloom Hub, operated by Sri Traders (No: 84F, Arikkarampalayam, LNS Post, Karur - 639002, Tamil Nadu), an online marketplace connecting customers with independent handloom producers, weaver societies, and partner sellers. By accessing or using this website, you agree to these Terms & Conditions. If you do not agree, please do not use the website or place an order.",
+  },
+  {
+    num: "02",
+    title: "Our Marketplace (Intermediary Role)",
+    body: "Handloom Hub operates strictly as an online intermediary between partner sellers and customers. We facilitate product discovery, order coordination, and customer support, while each partner seller remains responsible for manufacturing, authenticity, pricing, stock availability, packing, and fulfilment.",
+  },
+  {
+    num: "03",
+    title: "Eligibility & Guest Checkout",
+    body: "You must be legally capable of entering into a binding contract under applicable law (or have parental/guardian permission). Guest checkout is supported without requiring a customer account.",
+  },
+  {
+    num: "04",
+    title: "Products & Handloom Characteristics",
+    body: "We make reasonable efforts to display accurate descriptions, dimensions, materials, and prices (in INR). Subtle variations in texture or shade may occur due to lighting, screens, natural fibers, and authentic handloom weaving. Prices and availability may change without affecting already accepted orders.",
+  },
+  {
+    num: "05",
+    title: "Orders & Acceptance",
+    body: "Provide accurate contact and delivery details when ordering. Submitting an order provides a tracking reference but does not confirm online payment. We reserve the right to review, decline, or cancel orders due to stock issues, pricing errors, or suspected fraud, with any received payment handled under our refund policy.",
+  },
+  {
+    num: "06",
+    title: "Pricing & Payment Verification",
+    body: "Payable amounts and any applicable charges appear at checkout before confirmation. Online payments are processed via third-party providers and confirmed only after server-side verification—browser redirects or screenshots alone do not confirm payment. Never share OTPs, PINs, or passwords.",
+  },
+  {
+    num: "07",
+    title: "Shipping & Delivery Options",
+    body: "Both Fast Delivery and Economy Delivery options are available subject to courier serviceability and seller dispatch. Items from multiple sellers in one cart may ship separately. Delivery estimates are indicative and may be affected by weather, courier operations, or holidays.",
+  },
+  {
+    num: "08",
+    title: "Cancellations, Returns & Refunds",
+    body: "Cancellations, 7-day returns, and refunds are governed by our Cancellation & Refund Policy and applicable consumer protection laws. Eligibility depends on order dispatch status and verification of the reported issue.",
+  },
+  {
+    num: "09",
+    title: "Privacy & Policy Updates",
+    body: "Personal data is handled under our Privacy Policy. We may update these Terms & Conditions periodically and publish revisions here without overriding rights already acquired under law.",
+  },
+  {
+    num: "10",
+    title: "Limitation of Liability",
+    body: "While we strive for reliable marketplace access, uninterrupted operation cannot be guaranteed. To the extent permitted by law, Handloom Hub is not responsible for indirect or consequential losses beyond reasonable control. Statutory consumer rights remain unaffected.",
+  },
+];
+
+const customerDuties = [
+  "Provide truthful, accurate contact and delivery information when placing orders.",
+  "Use Handloom Hub strictly for lawful purposes without disrupting platform systems.",
+  "Do not place fraudulent orders or engage in payment abuse.",
+  "Respect the intellectual property rights of Handloom Hub and partner weavers.",
+  "Keep your order reference numbers and payment credentials confidential.",
 ];
 
 export default function TermsAndConditionsPage() {
-  const tocNav = (
-    <nav className="space-y-1">
-      {sections.map((section) => {
-        const Icon = section.icon;
-
-        return (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#66564D] hover:bg-[#FAF3E5] hover:text-[#8A642E] transition-colors"
-          >
-            <Icon className="w-4 h-4 shrink-0 text-[#B18A4A]" />
-            <span>{section.title}</span>
-            <ChevronRight className="w-3.5 h-3.5 ml-auto opacity-50" />
-          </a>
-        );
-      })}
-    </nav>
-  );
-
   return (
-    <main className="min-h-screen bg-[#FAF7F0] text-[#2B1F1D]">
+    <div className="bg-[#FAF7F2] min-h-screen text-[#1A1412]">
+      <CustomerServiceNav />
 
-      {/* Hero */}
-      <section className="bg-[#2B1F1D] text-white border-b-4 border-[#C5A46D]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-24 sm:pb-16">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-[#E5B869] text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold mb-5">
-              <span className="w-8 h-px bg-[#C5A46D]" />
-              Customer Information
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+        {/* Framed Editorial Header */}
+        <header className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1B28]/10 border border-[#7A1B28]/20 text-[#7A1B28] text-[11px] font-bold uppercase tracking-wider">
+              <Scale className="w-3.5 h-3.5" />
+              <span>Marketplace Legal Charter</span>
             </div>
 
-            <h1 className="font-serif text-white text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-                Terms & Conditions
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1A1412] leading-tight">
+              Terms &amp; Conditions
             </h1>
 
-            <p className="mt-5 text-[#E8DDCC] text-base sm:text-lg leading-relaxed max-w-2xl">
-              Please read these terms carefully before using Handloom Hub.
-              They explain the conditions that apply when you browse our
-              marketplace and purchase products from our partner sellers.
-            </p>
+            <div className="w-16 h-1 bg-[#C5A46D] rounded-full" />
 
-            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-[#C7B9AE]">
-              <span className="inline-flex items-center gap-2">
-                <FileText className="w-4 h-4 text-[#E5B869]" />
-                Website Terms
-              </span>
-              <span>•</span>
-              <span>Handloom Hub</span>
+            <p className="text-sm sm:text-base text-[#4A3B32] leading-relaxed max-w-2xl">
+              Please read these terms carefully before using Handloom Hub.
+              Handloom Hub acts solely as an intermediary platform connecting
+              customers with independent weaver societies and partner sellers.
+            </p>
+          </div>
+
+          <div className="lg:col-span-4 bg-[#FAF7F2] rounded-[8px] border border-[#C5A46D]/60 p-5 space-y-3">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#7A1B28] block">
+              Quick Charter Summary
+            </span>
+            <p className="font-serif italic text-sm text-[#1A1412]">
+              &ldquo;Connecting master weavers directly with conscious households.&rdquo;
+            </p>
+            <div className="pt-2 border-t border-[#E5D9C9] space-y-1.5 text-xs text-[#4A3B32]">
+              <p>• Operated by Sri Traders (Karur, TN)</p>
+              <p>• Intermediary marketplace platform</p>
+              <p>• Fast &amp; Economy delivery tiers</p>
+              <p>• Guest checkout • INR pricing</p>
             </div>
           </div>
-        </div>
-      </section>
+        </header>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-
-          {/* Contents Navigation */}
-          <aside className="lg:col-span-4">
-            <details className="group lg:hidden bg-white border border-[#E8DDCC] rounded-2xl p-4 sm:p-5 shadow-sm">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-serif text-lg font-bold text-[#2B1F1D]">
-                <span>On This Page</span>
-                <ChevronRight className="w-4 h-4 text-[#B18A4A] transition-transform group-open:rotate-90" />
-              </summary>
-              <div className="mt-3 border-t border-[#E8DDCC] pt-3">
-                {tocNav}
-              </div>
-            </details>
-
-            <div className="hidden lg:block lg:sticky lg:top-28 bg-white border border-[#E8DDCC] rounded-2xl p-6 shadow-sm">
-              <h2 className="font-serif text-xl font-bold text-[#2B1F1D] mb-5">
-                On This Page
-              </h2>
-              {tocNav}
-            </div>
-          </aside>
-
-          {/* Terms Content */}
-          <article className="lg:col-span-8 space-y-10">
-
-            <div className="bg-[#F2EBDD] border-l-4 border-[#C5A46D] rounded-r-xl p-5 sm:p-6">
-              <p className="text-sm sm:text-base leading-relaxed text-[#5D493C]">
-                By accessing or using Handloom Hub, you agree to these
-                Terms & Conditions. If you do not agree with these terms,
-                please do not use the website or place an order.
-              </p>
-            </div>
-
-            <section id="introduction" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                1. Introduction
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Welcome to Handloom Hub, an online marketplace that
-                  connects customers with independent handloom producers,
-                  weaver societies and partner sellers.
-                </p>
-                <p>
-                  These Terms & Conditions govern your access to and use
-                  of our website, including browsing products, placing
-                  orders, making payments and using our customer services.
-                </p>
-                <p>
-                  References to &quot;Handloom Hub&quot;, &quot;we&quot;,
-                  &quot;our&quot; or &quot;us&quot; refer to the
-                  marketplace platform. References to &quot;you&quot; or
-                  &quot;customer&quot; refer to anyone accessing or using
-                  the website.
-                </p>
-              </div>
-            </section>
-
-            <section id="marketplace" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                2. Our Marketplace
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Handloom Hub provides an online platform through which
-                  customers can discover and purchase products offered by
-                  participating weaver societies and independent sellers.
-                </p>
-                <p>
-                  Products may be supplied, packed and dispatched by
-                  individual partner sellers. An order containing products
-                  from multiple sellers may be fulfilled through separate
-                  shipments.
-                </p>
-                <p>
-                  Product availability, preparation, packaging and
-                  fulfilment may depend on the relevant seller and the
-                  availability of stock.
-                </p>
-                <p>
-                  Handloom Hub facilitates the marketplace experience.
-                  The specific responsibilities of the platform and
-                  individual sellers will be communicated through the
-                  relevant product, order and policy information.
-                </p>
-              </div>
-            </section>
-
-            <section id="eligibility" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                3. Eligibility
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  You must be legally capable of entering into a binding
-                  contract under applicable law to place an order through
-                  Handloom Hub.
-                </p>
-                <p>
-                  If you are under the age required to enter into a
-                  contract, you must use the website with the involvement
-                  and permission of a parent or legal guardian.
-                </p>
-                <p>
-                  Customers may browse products and place orders using
-                  guest checkout. Creating a customer account is not
-                  currently required to purchase products.
-                </p>
-              </div>
-            </section>
-
-            <section id="products" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                4. Products and Information
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  We make reasonable efforts to display accurate product
-                  descriptions, photographs, prices, sizes, materials,
-                  colours and other relevant details.
-                </p>
-                <p>
-                  Actual product appearance may vary slightly due to
-                  photography, lighting, screen settings, traditional
-                  weaving processes and natural material characteristics.
-                </p>
-                <p>
-                  Product descriptions and images are provided to help
-                  customers make informed purchasing decisions. Please
-                  review the available product information before placing
-                  an order.
-                </p>
-                <p>
-                  Product availability and prices may change without
-                  prior notice. Such changes will not override applicable
-                  customer rights relating to an already accepted order.
-                </p>
-              </div>
-            </section>
-
-            <section id="orders" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                5. Orders and Acceptance
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  When placing an order, you must provide accurate and
-                  complete contact and delivery information, including
-                  your name, mobile number and delivery address.
-                </p>
-                <p>
-                  After submitting an order, you may receive an order
-                  reference for tracking and customer support purposes.
-                </p>
-                <p>
-                  Submission of an order does not by itself confirm
-                  successful payment. An order requiring online payment
-                  remains subject to payment confirmation.
-                </p>
-                <p>
-                  We reserve the right to review, decline or cancel an
-                  order where there is a genuine issue involving stock
-                  availability, pricing errors, suspected fraudulent
-                  activity or other valid operational or legal reasons.
-                  Any payment received for an order that is cancelled
-                  will be handled in accordance with applicable law and
-                  our Cancellation & Refund Policy.
-                </p>
-              </div>
-            </section>
-
-            <section id="pricing" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                6. Pricing and Payments
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Product prices displayed on Handloom Hub are shown in
-                  Indian Rupees (INR), unless otherwise stated.
-                </p>
-                <p>
-                  The amount payable will be displayed during checkout
-                  before you submit your order. Applicable charges, if
-                  any, will be shown before payment.
-                </p>
-                <p>
-                  Payments may be processed through third-party payment
-                  service providers. When using such services, customers
-                  may also be subject to the provider&apos;s applicable
-                  terms and conditions.
-                </p>
-                <p>
-                  Payment confirmation is based on verification through
-                  the payment provider and our payment systems. A
-                  browser redirect or screenshot alone does not establish
-                  that a payment has been successfully completed.
-                </p>
-                <p>
-                  Customers should not share their OTP, PIN, passwords
-                  or other confidential payment credentials with anyone,
-                  including individuals claiming to represent Handloom Hub.
-                </p>
-              </div>
-            </section>
-
-            <section id="shipping" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                7. Shipping and Delivery
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Orders will be prepared and dispatched according to
-                  product availability and the fulfilment arrangements
-                  of the relevant partner seller.
-                </p>
-                <p>
-                  Products from different sellers may be dispatched
-                  separately and may arrive at different times, even
-                  when purchased in a single order.
-                </p>
-                <p>
-                  Delivery estimates are indicative and may be affected
-                  by courier operations, weather, transport disruptions,
-                  public holidays or other circumstances beyond
-                  reasonable control.
-                </p>
-                <p>
-                  Customers are responsible for providing an accurate
-                  delivery address and a reachable contact number.
-                  Tracking information will be provided where available.
-                </p>
-                <p>
-                  For more information, please read our{" "}
-                  <Link
-                    href="/shipping-and-payment"
-                    className="text-[#967039] font-semibold underline underline-offset-4"
-                  >
-                    Shipping & Payment Policy
-                  </Link>.
-                </p>
-              </div>
-            </section>
-
-            <section id="cancellations" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                8. Cancellations and Refunds
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Requests for order cancellation, returns and refunds
-                  will be handled according to our Cancellation &
-                  Refund Policy and applicable consumer protection laws.
-                </p>
-                <p>
-                  Eligibility may depend on the order status, whether
-                  the product has been prepared or dispatched, the
-                  nature of the product and the reason for the request.
-                </p>
-                <p>
-                  Where a refund is approved, the process and expected
-                  timeline will be communicated to the customer.
-                </p>
-                <p>
-                  Please review our{" "}
-                  <Link
-                    href="/cancellation-refund"
-                    className="text-[#967039] font-semibold underline underline-offset-4"
-                  >
-                    Cancellation & Refund Policy
-                  </Link>{" "}
-                  before placing an order.
-                </p>
-              </div>
-            </section>
-
-            <section id="responsibilities" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                9. Customer Responsibilities
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  By using Handloom Hub, you agree to:
-                </p>
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>Provide truthful and accurate information when placing an order.</li>
-                  <li>Use the website only for lawful purposes.</li>
-                  <li>Not attempt to disrupt, damage or gain unauthorized access to the website or its systems.</li>
-                  <li>Not use the website to submit fraudulent orders or engage in payment abuse.</li>
-                  <li>Respect the intellectual property rights of Handloom Hub and its partner sellers.</li>
-                  <li>Keep your order reference and payment information secure.</li>
-                </ul>
-              </div>
-            </section>
-
-            <section id="liability" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                10. Limitation of Liability
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  We aim to provide a reliable and accessible marketplace.
-                  However, uninterrupted website availability and
-                  error-free operation cannot be guaranteed.
-                </p>
-                <p>
-                  To the extent permitted by applicable law, Handloom Hub
-                  shall not be responsible for indirect or consequential
-                  losses arising from circumstances beyond its reasonable
-                  control.
-                </p>
-                <p>
-                  Nothing in these terms excludes or limits any
-                  consumer rights, statutory warranties or liabilities
-                  that cannot legally be excluded or limited under
-                  applicable law.
-                </p>
-              </div>
-            </section>
-
-            <section id="privacy" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                11. Privacy and Personal Information
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  We collect and process customer information as
-                  necessary to operate the marketplace, process orders,
-                  arrange deliveries, provide customer support and
-                  meet applicable legal obligations.
-                </p>
-                <p>
-                  Customer information will be handled in accordance
-                  with our{" "}
-                  <Link
-                    href="/privacy-policy"
-                    className="text-[#967039] font-semibold underline underline-offset-4"
-                  >
-                    Privacy Policy
-                  </Link>.
-                </p>
-              </div>
-            </section>
-
-            <section id="changes" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                12. Changes to These Terms
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  We may update these Terms & Conditions from time to
-                  time to reflect changes in our marketplace, services,
-                  operations or applicable legal requirements.
-                </p>
-                <p>
-                  Updated terms will be published on this page with
-                  their revised effective date. Customers should
-                  periodically review this page for updates.
-                </p>
-                <p>
-                  Changes will not remove rights that customers have
-                  already acquired under applicable law.
-                </p>
-              </div>
-            </section>
-
-            <section id="contact" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                13. Contact Us
-              </h2>
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  If you have questions, concerns or requests relating
-                  to these Terms & Conditions or an order placed through
-                  Handloom Hub, please contact our customer support team.
-                </p>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 bg-[#2B1F1D] text-[#E5B869] px-5 py-3 rounded-lg font-semibold text-sm hover:bg-[#45332D] transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                  Visit Contact Us
-                </Link>
-              </div>
-            </section>
-
-            {/* Legal Notice */}
-            <div className="bg-white border border-[#E8DDCC] rounded-xl p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-6 h-6 text-[#B18A4A] shrink-0 mt-1" />
-                <div>
-                  <h3 className="font-semibold text-[#2B1F1D] mb-2">
-                    Important Information
-                  </h3>
-                  <p className="text-sm text-[#66564D] leading-relaxed">
-                    These terms should be read together with our
-                    Privacy Policy, Shipping & Payment Policy and
-                    Cancellation & Refund Policy. Nothing in these
-                    documents is intended to override rights available
-                    to customers under applicable law.
-                  </p>
+        {/* 3 Core Pillars */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {charterPillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.code}
+                className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-3 shadow-sm border-t-2 border-t-[#7A1B28]"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#C5A46D]">
+                    Pillar {pillar.code}
+                  </span>
+                  <Icon className="w-4 h-4 text-[#7A1B28]" />
                 </div>
+                <h2 className="font-serif text-lg font-bold text-[#1A1412]">
+                  {pillar.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+                  {pillar.text}
+                </p>
               </div>
+            );
+          })}
+        </section>
+
+        {/* Numbered 2-Column Clauses Grid */}
+        <section className="space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#E5D9C9]">
+            <div>
+              <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#7A1B28]">
+                Detailed Provisions
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1412] mt-1">
+                Platform Rules &amp; Obligations
+              </h2>
             </div>
+            <Link
+              href="/shipping-and-payment"
+              className="text-xs font-bold uppercase tracking-wider text-[#7A1B28] hover:underline inline-flex items-center gap-1"
+            >
+              <span>Shipping &amp; Payment Policy</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
 
-          </article>
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {legalClauses.map((clause) => (
+              <article
+                key={clause.num}
+                className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-5 sm:p-6 space-y-2.5 shadow-sm"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-[6px] bg-[#FAF7F2] border border-[#C5A46D]/60 font-serif text-xs font-bold text-[#7A1B28] shrink-0">
+                    {clause.num}
+                  </span>
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-[#1A1412]">
+                    {clause.title}
+                  </h3>
+                </div>
+                <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+                  {clause.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Customer Responsibilities Box */}
+        <section className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-5 space-y-2">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#254C3A] inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4" />
+              <span>Customer Responsibilities</span>
+            </span>
+            <h2 className="font-serif text-2xl font-bold text-[#1A1412]">
+              Fair Use &amp; Account Safety
+            </h2>
+            <p className="text-xs sm:text-sm text-[#665A50] leading-relaxed">
+              These terms work alongside our Privacy, Shipping &amp; Payment, and
+              Cancellation &amp; Refund policies.
+            </p>
+          </div>
+
+          <div className="lg:col-span-7 bg-[#FAF7F2] rounded-[8px] border border-[#E5D9C9] p-5 space-y-2.5">
+            {customerDuties.map((duty) => (
+              <div
+                key={duty}
+                className="flex items-start gap-2.5 text-xs sm:text-sm text-[#332B27]"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#254C3A] shrink-0 mt-0.5" />
+                <span>{duty}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Bottom Support Banner */}
+        <section className="bg-[#241A16] text-[#FAF5EB] rounded-[10px] p-6 sm:p-10 border-2 border-[#C5A46D]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xl">
+          <div className="space-y-2 max-w-xl">
+            <span className="text-xs uppercase tracking-[0.22em] text-[#E5B869] font-bold block">
+              Questions About Our Terms?
+            </span>
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
+              Need clarification on an order or seller policy?
+            </h3>
+            <p className="text-xs sm:text-sm text-[#E8DDCC] leading-relaxed">
+              Our support team is happy to clarify any marketplace condition or
+              coordinate with the partner weavers society.
+            </p>
+          </div>
+
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto shrink-0 px-7 py-3.5 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.14em] font-bold transition-all inline-flex items-center justify-center gap-2"
+          >
+            <Mail className="w-4 h-4 text-[#E5B869]" />
+            <span>Contact Support</span>
+          </Link>
+        </section>
       </div>
-
-      {/* Bottom Heritage Banner */}
-      {/* <section className="bg-[#2B1F1D] border-t-2 border-[#C5A46D]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-          <p className="font-serif italic text-[#E5B869] text-lg">
-            &ldquo;Handloom – A legacy woven with love.&rdquo;
-          </p>
-          <p className="text-xs text-[#C7B9AE] mt-2 tracking-wide">
-            HANDLOOM HUB
-          </p>
-        </div>
-      </section> */}
-
-    </main>
+    </div>
   );
 }

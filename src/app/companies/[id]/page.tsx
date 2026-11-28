@@ -1,6 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { getCompanyById, getProducts } from "@/lib/db";
+import {
+  getPublicCompanyById,
+  getPublicProducts,
+} from "@/lib/supabase/storefront";
 import ProductCard from "@/components/ProductCard";
 import {
   MapPin,
@@ -10,14 +13,16 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
-export default function CompanyDetailPage({
+export const dynamic = "force-dynamic";
+
+export default async function CompanyDetailPage({
   params,
 }: {
   params: { id: string };
 }) {
-  const rawCompany = getCompanyById(params.id);
+  const company = await getPublicCompanyById(params.id);
 
-  if (!rawCompany) {
+  if (!company) {
     return (
       <div className="max-w-xl mx-auto py-24 text-center px-4 bg-[#F7F2E8]">
         <h2 className="font-serif text-2xl font-bold text-[#332B27]">Company Not Found</h2>
@@ -32,25 +37,7 @@ export default function CompanyDetailPage({
     );
   }
 
-  // Sanitize company to hide bank and UPI details for customer
-  const company = {
-    ...rawCompany,
-    bankDetails: {
-      accountHolderName: "",
-      bankName: "",
-      accountNumber: "",
-      ifsc: "",
-      upiId: "",
-      merchantCode: "",
-    },
-  };
-
-  const rawProducts = getProducts({ companyId: company.id });
-  const products = rawProducts.map((p) => ({
-    ...p,
-    companyUpiId: "",
-    companyBankName: "",
-  }));
+  const products = await getPublicProducts({ companyId: company.id });
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-12 bg-[#F7F2E8]">
@@ -74,21 +61,25 @@ export default function CompanyDetailPage({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
           <div className="relative z-10 p-5 sm:p-8 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 mb-2">
-                <span className="px-2 py-0.5 bg-white/20 backdrop-blur-md text-white text-[10px] font-semibold rounded">
-                  Est. {company.registeredYear}
-                </span>
-                {(company.id === "comp-kaveri-weavers" || company.name.toLowerCase().includes("kaveri")) && (
-                  <span className="px-2 py-0.5 bg-[#722F37] text-white text-[10px] font-semibold rounded">
-                    Central Platform Hub
-                  </span>
-                )}
+            <div className="flex items-start sm:items-end gap-4">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden bg-white p-1 border-2 border-[#E8DDCC] shrink-0 shadow-md">
+                <img
+                  src={company.logo}
+                  alt={company.name}
+                  className="w-full h-full object-contain rounded-full"
+                />
               </div>
-              <h1 className="font-serif text-2xl sm:text-4xl font-normal">{company.name}</h1>
-              <p className="text-xs text-[#E8DDCC] flex items-center gap-2 mt-1 font-light">
-                <MapPin className="w-3.5 h-3.5 shrink-0" /> {company.city}, {company.state} • {company.artisanCount} Master Weavers
-              </p>
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="px-2 py-0.5 bg-white/20 backdrop-blur-md text-white text-[10px] font-semibold rounded">
+                    Est. {company.registeredYear}
+                  </span>
+                </div>
+                <h1 className="font-serif text-2xl sm:text-4xl font-normal">{company.name}</h1>
+                <p className="text-xs text-[#E8DDCC] flex items-center gap-2 mt-1 font-light">
+                  <MapPin className="w-3.5 h-3.5 shrink-0" /> {company.city}, {company.state} • {company.artisanCount} Master Weavers
+                </p>
+              </div>
             </div>
           </div>
         </div>

@@ -76,7 +76,7 @@ function ProductsContent() {
           const matchTitle = p.title.toLowerCase().includes(q);
           const matchDesc = p.description.toLowerCase().includes(q);
           const matchCompany = p.companyName.toLowerCase().includes(q);
-          const matchFabric = p.weaveDetails.fabric.toLowerCase().includes(q);
+          const matchFabric = (p.weaveDetails?.fabric || "").toLowerCase().includes(q);
           if (!matchTitle && !matchDesc && !matchCompany && !matchFabric) {
             return false;
           }

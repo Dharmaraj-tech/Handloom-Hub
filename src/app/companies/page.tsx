@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { getCompanies } from "@/lib/db";
+import { getPublicCompanies } from "@/lib/supabase/storefront";
 import CornerQuoteBadge from "@/components/CornerQuoteBadge";
 import {
   Building2,
@@ -12,25 +12,16 @@ import {
   Award,
 } from "lucide-react";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Suppliers & Weavers Societies | HANDLOOM HUB",
   description:
     "Explore our verified suppliers and master weavers societies across Karur, Salem, Solapur, and Panipat.",
 };
 
-export default function CompaniesPage() {
-  const rawCompanies = getCompanies();
-  const companies = rawCompanies.map((c) => ({
-    ...c,
-    bankDetails: {
-      accountHolderName: "",
-      bankName: "",
-      accountNumber: "",
-      ifsc: "",
-      upiId: "",
-      merchantCode: "",
-    },
-  }));
+export default async function CompaniesPage() {
+  const companies = await getPublicCompanies();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12 bg-[#FAF7F2]">
@@ -91,14 +82,23 @@ export default function CompaniesPage() {
               {/* Body */}
               <div className="p-5 sm:p-6 space-y-4">
                 <div className="flex flex-wrap sm:flex-nowrap items-start justify-between gap-2 sm:gap-3">
-                  <div>
-                    <h3 className="font-serif text-xl font-bold text-[#1A1412] group-hover:text-[#7A1B28] transition-colors">
-                      {company.name}
-                    </h3>
-                    <p className="text-xs text-[#665A50] font-medium flex items-center gap-1 mt-0.5">
-                      <MapPin className="w-3 h-3 text-[#7A1B28] shrink-0" />
-                      {company.city}, {company.state}
-                    </p>
+                  <div className="flex items-start gap-3 min-w-0">
+                    <div className="w-11 h-11 rounded-full overflow-hidden bg-white p-0.5 border border-[#D9CDBF] shrink-0 shadow-sm">
+                      <img
+                        src={company.logo}
+                        alt={company.name}
+                        className="w-full h-full object-contain rounded-full"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-xl font-bold text-[#1A1412] group-hover:text-[#7A1B28] transition-colors">
+                        {company.name}
+                      </h3>
+                      <p className="text-xs text-[#665A50] font-medium flex items-center gap-1 mt-0.5">
+                        <MapPin className="w-3 h-3 text-[#7A1B28] shrink-0" />
+                        {company.city}, {company.state}
+                      </p>
+                    </div>
                   </div>
                   <span className="px-2.5 py-0.5 bg-[#FFFFFF] text-[#254C3A] border border-[#E5D9C9] text-[10px] font-bold rounded-[4px] flex items-center gap-1 shrink-0">
                     <ShieldCheck className="w-3 h-3" /> 100% Authentic

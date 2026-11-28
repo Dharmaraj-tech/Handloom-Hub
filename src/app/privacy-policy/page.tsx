@@ -1,712 +1,337 @@
-
 import React from "react";
 import Link from "next/link";
+import CustomerServiceNav from "@/components/CustomerServiceNav";
 import {
   ShieldCheck,
-  Database,
+  UserCheck,
   ShoppingBag,
-  CreditCard,
-  Truck,
+  Cookie,
   Lock,
   Eye,
-  UserCheck,
-  Cookie,
+  Truck,
+  CreditCard,
   Clock,
   Mail,
-  FileText,
-  ChevronRight,
+  CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 
-const sections = [
-  { id: "introduction", title: "Introduction", icon: FileText },
-  { id: "information", title: "Information We Collect", icon: Database },
-  { id: "collection", title: "How We Collect Information", icon: Eye },
-  { id: "usage", title: "How We Use Your Information", icon: ShoppingBag },
-  { id: "sharing", title: "Sharing of Information", icon: UserCheck },
-  { id: "payments", title: "Payment Information", icon: CreditCard },
-  { id: "shipping", title: "Shipping and Delivery", icon: Truck },
-  { id: "cookies", title: "Cookies and Technical Data", icon: Cookie },
-  { id: "security", title: "Data Security", icon: Lock },
-  { id: "retention", title: "Data Retention", icon: Clock },
-  { id: "rights", title: "Your Privacy Rights", icon: ShieldCheck },
-  { id: "children", title: "Children's Privacy", icon: UserCheck },
-  { id: "changes", title: "Changes and Contact", icon: Mail },
+const dataCards = [
+  {
+    code: "Category A",
+    icon: UserCheck,
+    title: "Customer Information",
+    items: [
+      "Customer name and valid mobile number.",
+      "Email address (if provided).",
+      "Delivery address, city, state, and postal PIN code.",
+      "Order history and customer support correspondence.",
+    ],
+  },
+  {
+    code: "Category B",
+    icon: ShoppingBag,
+    title: "Order & Transaction Data",
+    items: [
+      "Order reference IDs and purchased products.",
+      "Item quantities and payable order totals.",
+      "Payment status and transaction references.",
+      "Shipment tracking, cancellation, and refund records.",
+    ],
+  },
+  {
+    code: "Category C",
+    icon: Cookie,
+    title: "Technical & Session Info",
+    items: [
+      "Browser and device information.",
+      "IP address and technical access logs where collected.",
+      "Cookies and session storage for cart & security.",
+      "Diagnostic metrics to maintain platform stability.",
+    ],
+  },
+];
+
+const sharingPartners = [
+  {
+    title: "Partner Weavers & Sellers",
+    desc: "Order and delivery details are shared with the seller responsible for preparing and dispatching your items.",
+  },
+  {
+    title: "Payment Service Providers",
+    desc: "Transaction details are shared with authorized payment providers (including Cashfree where enabled) to verify payments.",
+  },
+  {
+    title: "Courier & Delivery Partners",
+    desc: "Recipient name, phone number, and delivery address are shared with couriers to complete shipment and delivery.",
+  },
+  {
+    title: "Hosting & Infrastructure Providers",
+    desc: "Information may be processed by providers supporting website hosting, databases, and technical security.",
+  },
+  {
+    title: "Legal & Regulatory Authorities",
+    desc: "Disclosed only when required by applicable law, valid legal process, or lawful government request.",
+  },
+];
+
+const processingPurposes = [
+  "Create, verify, and fulfil customer orders.",
+  "Verify payment status and transaction references.",
+  "Coordinate seller preparation, shipping, and delivery.",
+  "Provide live consignment tracking and customer support.",
+  "Communicate important order or policy updates.",
+  "Prevent fraud, misuse, and unauthorized activity.",
+  "Maintain accounting, legal, and business records.",
+  "Diagnose technical issues and improve site performance.",
+];
+
+const privacyRights = [
+  "Request details on how your personal information is processed.",
+  "Request correction or updating of inaccurate personal information.",
+  "Request deletion of personal information where legally permitted.",
+  "Withdraw consent where processing is based on consent.",
+  "Raise concerns or submit privacy-related complaints.",
 ];
 
 export default function PrivacyPolicyPage() {
-  const tocNav = (
-    <nav className="space-y-1">
-      {sections.map((section) => {
-        const Icon = section.icon;
-
-        return (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#66564D] hover:bg-[#FAF3E5] hover:text-[#8A642E] transition-colors"
-          >
-            <Icon className="w-4 h-4 shrink-0 text-[#B18A4A]" />
-            <span>{section.title}</span>
-            <ChevronRight className="w-3.5 h-3.5 ml-auto opacity-50" />
-          </a>
-        );
-      })}
-    </nav>
-  );
-
   return (
-    <main className="min-h-screen bg-[#FAF7F0] text-[#2B1F1D]">
+    <div className="bg-[#FAF7F2] min-h-screen text-[#1A1412]">
+      <CustomerServiceNav />
 
-      {/* Hero Section */}
-      <section className="bg-[#2B1F1D] text-white border-b-4 border-[#C5A46D]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-24 sm:pb-16">
-          <div className="max-w-3xl">
-
-            <div className="inline-flex items-center gap-2 text-[#E5B869] text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold mb-5">
-              <span className="w-8 h-px bg-[#C5A46D]" />
-              Customer Information
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+        {/* Framed Editorial Header */}
+        <header className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#254C3A]/10 border border-[#254C3A]/20 text-[#254C3A] text-[11px] font-bold uppercase tracking-wider">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Data Protection &amp; Stewardship</span>
             </div>
 
-            <h1 className="font-serif text-white text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1A1412] leading-tight">
               Privacy Policy
             </h1>
 
-            <p className="mt-5 text-[#E8DDCC] text-base sm:text-lg leading-relaxed max-w-2xl">
-              Your privacy matters to us. Learn how Handloom Hub collects,
-              uses, stores and protects your personal information when you
-              browse our marketplace and purchase products.
+            <div className="w-16 h-1 bg-[#C5A46D] rounded-full" />
+
+            <p className="text-sm sm:text-base text-[#4A3B32] leading-relaxed max-w-2xl">
+              Your privacy matters to us. Learn how Handloom Hub (operated by
+              Sri Traders) collects, uses, shares, and safeguards your personal
+              information when you browse, place guest orders, and track
+              consignments.
             </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-[#C7B9AE]">
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#E5B869]" />
-                Privacy & Data Protection
-              </span>
-              <span>•</span>
-              <span>Handloom Hub</span>
-            </div>
-
           </div>
-        </div>
-      </section>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-
-          {/* Table of Contents */}
-          <aside className="lg:col-span-4">
-            <details className="group lg:hidden bg-white border border-[#E8DDCC] rounded-2xl p-4 sm:p-5 shadow-sm">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-serif text-lg font-bold text-[#2B1F1D]">
-                <span>On This Page</span>
-                <ChevronRight className="w-4 h-4 text-[#B18A4A] transition-transform group-open:rotate-90" />
-              </summary>
-              <div className="mt-3 border-t border-[#E8DDCC] pt-3">
-                {tocNav}
-              </div>
-            </details>
-
-            <div className="hidden lg:block lg:sticky lg:top-28 bg-white border border-[#E8DDCC] rounded-2xl p-6 shadow-sm">
-              <h2 className="font-serif text-xl font-bold text-[#2B1F1D] mb-5">
-                On This Page
-              </h2>
-              {tocNav}
-            </div>
-          </aside>
-
-          {/* Policy Content */}
-          <article className="lg:col-span-8 space-y-10">
-
-            {/* Introduction Notice */}
-            <div className="bg-[#F2EBDD] border-l-4 border-[#C5A46D] rounded-r-xl p-5 sm:p-6">
-              <p className="text-sm sm:text-base leading-relaxed text-[#5D493C]">
-                This Privacy Policy explains how Handloom Hub handles
-                personal information in connection with its website,
-                marketplace services, customer orders and support.
-                By using our services, you acknowledge this policy.
-                Where consent is required by applicable law, we will
-                obtain it through an appropriate process.
+          <div className="lg:col-span-4 bg-[#FAF7F2] rounded-[8px] border border-[#C5A46D]/60 p-5 space-y-2.5">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#254C3A] block">
+              Our Privacy Promise
+            </span>
+            <div className="space-y-2 text-xs text-[#332B27]">
+              <p className="flex items-start gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#254C3A] shrink-0 mt-0.5" />
+                <span>Guest checkout — no account required.</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#254C3A] shrink-0 mt-0.5" />
+                <span>We never sell customer data to marketers.</span>
+              </p>
+              <p className="flex items-start gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#254C3A] shrink-0 mt-0.5" />
+                <span>Collected only for orders, delivery &amp; support.</span>
               </p>
             </div>
-
-            {/* 1. Introduction */}
-            <section id="introduction" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                1. Introduction
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Welcome to Handloom Hub, an online marketplace connecting
-                  customers with independent handloom producers, weaver
-                  societies and partner sellers.
-                </p>
-
-                <p>
-                  We respect your privacy and are committed to handling
-                  your personal information responsibly, transparently
-                  and securely.
-                </p>
-
-                <p>
-                  This policy applies to information collected when you
-                  visit our website, browse products, place orders,
-                  make payments, track deliveries or contact our
-                  customer support team.
-                </p>
-
-                <p>
-                  This policy should be read together with our Terms
-                  & Conditions and other applicable website policies.
-                </p>
-              </div>
-            </section>
-
-            {/* 2. Information Collected */}
-            <section id="information" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                2. Information We Collect
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-4">
-
-                <p>
-                  We collect only the information reasonably necessary
-                  to provide and improve our marketplace services.
-                  Depending on how you use our website, this may include:
-                </p>
-
-                <div className="bg-white border border-[#E8DDCC] rounded-xl p-5">
-                  <h3 className="font-semibold text-[#2B1F1D] mb-3">
-                    A. Customer Information
-                  </h3>
-
-                  <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base">
-                    <li>Customer name.</li>
-                    <li>Mobile phone number.</li>
-                    <li>Email address, if provided.</li>
-                    <li>Delivery address, city, state and postal code.</li>
-                    <li>Order details and purchase history.</li>
-                    <li>Information shared when contacting customer support.</li>
-                  </ul>
-                </div>
-
-                <div className="bg-white border border-[#E8DDCC] rounded-xl p-5">
-                  <h3 className="font-semibold text-[#2B1F1D] mb-3">
-                    B. Order and Transaction Information
-                  </h3>
-
-                  <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base">
-                    <li>Order reference and purchased products.</li>
-                    <li>Product quantities and order amounts.</li>
-                    <li>Payment status and transaction references.</li>
-                    <li>Shipment, courier and delivery tracking information.</li>
-                    <li>Cancellation, refund and customer service records.</li>
-                  </ul>
-                </div>
-
-                <div className="bg-white border border-[#E8DDCC] rounded-xl p-5">
-                  <h3 className="font-semibold text-[#2B1F1D] mb-3">
-                    C. Technical Information
-                  </h3>
-
-                  <ul className="list-disc pl-6 space-y-2 text-sm sm:text-base">
-                    <li>Browser and device information.</li>
-                    <li>IP address and technical access logs, where collected.</li>
-                    <li>Website usage and diagnostic information, where enabled.</li>
-                  </ul>
-                </div>
-
-                <p>
-                  We do not require customers to create an account
-                  to place an order. Guest checkout is available.
-                </p>
-
-              </div>
-            </section>
-
-            {/* 3. Collection Methods */}
-            <section id="collection" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                3. How We Collect Information
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  We may collect information through the following methods:
-                </p>
-
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>
-                    <strong>Checkout forms:</strong> Information you
-                    provide when placing an order.
-                  </li>
-
-                  <li>
-                    <strong>Order tracking:</strong> Information supplied
-                    when verifying an order for tracking purposes.
-                  </li>
-
-                  <li>
-                    <strong>Customer support:</strong> Information you
-                    provide through contact forms, email or other
-                    communication channels.
-                  </li>
-
-                  <li>
-                    <strong>Website technology:</strong> Technical
-                    information generated when accessing and using
-                    our website, where applicable.
-                  </li>
-
-                  <li>
-                    <strong>Service providers:</strong> Information
-                    received through payment, hosting and delivery
-                    services when necessary to process your order.
-                  </li>
-                </ul>
-              </div>
-            </section>
-
-            {/* 4. Usage */}
-            <section id="usage" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                4. How We Use Your Information
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Your personal information may be used for the
-                  following purposes:
-                </p>
-
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>To create and process customer orders.</li>
-                  <li>To verify order details and payment status.</li>
-                  <li>To arrange product preparation, shipping and delivery.</li>
-                  <li>To provide order tracking and customer support.</li>
-                  <li>To communicate important order updates.</li>
-                  <li>To prevent fraud, misuse and unauthorized activities.</li>
-                  <li>To maintain business records and meet legal obligations.</li>
-                  <li>To diagnose technical issues and improve website performance.</li>
-                </ul>
-
-                <p>
-                  We will not use personal information for unrelated
-                  purposes without an appropriate lawful basis.
-                </p>
-              </div>
-            </section>
-
-            {/* 5. Sharing */}
-            <section id="sharing" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                5. Sharing of Information
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Handloom Hub operates as a multi-vendor marketplace.
-                  Certain customer information may need to be shared
-                  with trusted service providers and relevant partner
-                  sellers to fulfil your order.
-                </p>
-
-                <div className="bg-white border border-[#E8DDCC] rounded-xl p-5 space-y-4">
-
-                  <div>
-                    <h3 className="font-semibold text-[#2B1F1D]">
-                      Partner Weavers and Sellers
-                    </h3>
-                    <p className="text-sm mt-1">
-                      Relevant order and delivery information may be
-                      shared with the seller responsible for preparing
-                      and fulfilling the purchased products.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold text-[#2B1F1D]">
-                      Payment Service Providers
-                    </h3>
-                    <p className="text-sm mt-1">
-                      Necessary transaction information may be shared
-                      with payment providers to process and verify
-                      customer payments.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold text-[#2B1F1D]">
-                      Courier and Delivery Partners
-                    </h3>
-                    <p className="text-sm mt-1">
-                      Customer name, phone number and delivery address
-                      may be shared with delivery partners to arrange
-                      shipment and delivery.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold text-[#2B1F1D]">
-                      Technology and Hosting Providers
-                    </h3>
-                    <p className="text-sm mt-1">
-                      Information may be processed by service providers
-                      that support website hosting, database operations,
-                      infrastructure and technical security.
-                    </p>
-                  </div>
-
-                  <div>
-                    <h3 className="font-semibold text-[#2B1F1D]">
-                      Legal and Regulatory Authorities
-                    </h3>
-                    <p className="text-sm mt-1">
-                      Information may be disclosed when required by
-                      applicable law, valid legal process or a lawful
-                      government request.
-                    </p>
-                  </div>
-
-                </div>
-
-                <p>
-                  We do not sell customers&apos; personal information
-                  to third parties for their independent marketing
-                  purposes.
-                </p>
-              </div>
-            </section>
-
-            {/* 6. Payments */}
-            <section id="payments" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                6. Payment Information
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Online payments on Handloom Hub may be processed
-                  through third-party payment service providers,
-                  including Cashfree, subject to the payment
-                  arrangements enabled for our marketplace.
-                </p>
-
-                <p>
-                  Payment providers may collect and process payment
-                  information in accordance with their own privacy
-                  policies and security procedures.
-                </p>
-
-                <p>
-                  Handloom Hub may receive transaction references,
-                  payment status, order amounts and related information
-                  necessary to verify and manage customer orders.
-                </p>
-
-                <p>
-                  Customers should not share OTPs, UPI PINs, card
-                  PINs, passwords or other confidential payment
-                  credentials with anyone.
-                </p>
-              </div>
-            </section>
-
-            {/* 7. Shipping */}
-            <section id="shipping" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                7. Shipping and Delivery
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  To fulfil your order, relevant customer information
-                  may be shared with the appropriate partner seller
-                  and delivery service provider.
-                </p>
-
-                <p>
-                  This information may include your name, contact
-                  number, delivery address, order reference and
-                  shipment details.
-                </p>
-
-                <p>
-                  Where an order contains products from multiple
-                  sellers, the necessary information may be shared
-                  with each seller responsible for fulfilling
-                  their portion of the order.
-                </p>
-
-                <p>
-                  Please read our{" "}
-                  <Link
-                    href="/shipping-and-payment"
-                    className="text-[#967039] font-semibold underline underline-offset-4"
-                  >
-                    Shipping & Payment Policy
-                  </Link>{" "}
-                  for additional details.
-                </p>
-              </div>
-            </section>
-
-            {/* 8. Cookies */}
-            <section id="cookies" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                8. Cookies and Technical Data
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Our website and its supporting technologies may use
-                  cookies, session storage or similar technologies
-                  where required for website functionality and security.
-                </p>
-
-                <p>
-                  These technologies may help maintain website
-                  functionality, support shopping sessions, protect
-                  user interactions and diagnose technical problems.
-                </p>
-
-                <p>
-                  Your browser may allow you to manage or restrict
-                  cookies. However, disabling certain technologies
-                  may affect some website features.
-                </p>
-
-                <p>
-                  Any analytics or additional tracking technologies
-                  will be subject to the applicable notice and
-                  consent requirements.
-                </p>
-              </div>
-            </section>
-
-            {/* 9. Security */}
-            <section id="security" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                9. Data Security
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  We take reasonable technical and organizational
-                  measures to protect customer information against
-                  unauthorized access, disclosure, alteration,
-                  misuse or destruction.
-                </p>
-
-                <p>
-                  Security measures may include access restrictions,
-                  authentication controls, secure communication
-                  technologies and appropriate infrastructure
-                  safeguards.
-                </p>
-
-                <p>
-                  Access to customer information is limited to
-                  authorized persons and service providers who
-                  require it for legitimate operational purposes.
-                </p>
-
-                <p>
-                  No internet-based system can guarantee absolute
-                  security. We continuously seek to maintain
-                  appropriate safeguards for the information
-                  handled through our services.
-                </p>
-              </div>
-            </section>
-
-            {/* 10. Retention */}
-            <section id="retention" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                10. Data Retention
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  We retain personal information only for as long
-                  as reasonably necessary to fulfil the purposes
-                  for which it was collected, subject to applicable
-                  legal and regulatory requirements.
-                </p>
-
-                <p>
-                  Order details, transaction records, delivery
-                  information and customer communications may
-                  need to be retained for business operations,
-                  dispute resolution, accounting and legal
-                  compliance.
-                </p>
-
-                <p>
-                  When information is no longer required, we will
-                  take appropriate steps to delete or securely
-                  dispose of it, subject to applicable retention
-                  obligations.
-                </p>
-              </div>
-            </section>
-
-            {/* 11. Rights */}
-            <section id="rights" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                11. Your Privacy Rights
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Subject to applicable law, you may have rights
-                  relating to your personal information, including:
-                </p>
-
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>Requesting information about how your personal data is processed.</li>
-                  <li>Requesting correction or updating of inaccurate personal information.</li>
-                  <li>Requesting deletion of personal information where legally permitted.</li>
-                  <li>Withdrawing consent where processing is based on consent.</li>
-                  <li>Raising concerns or submitting privacy-related complaints.</li>
-                </ul>
-
-                <p>
-                  Certain information may need to be retained where
-                  required by law or for legitimate legal and
-                  operational purposes.
-                </p>
-
-                <p>
-                  To submit a privacy-related request, please contact
-                  us through our{" "}
-                  <Link
-                    href="/contact"
-                    className="text-[#967039] font-semibold underline underline-offset-4"
-                  >
-                    Contact Us
-                  </Link>{" "}
-                  page. We may request reasonable information to
-                  verify your identity before processing a request.
-                </p>
-              </div>
-            </section>
-
-            {/* 12. Children */}
-            <section id="children" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                12. Children&apos;s Privacy
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Handloom Hub is intended for customers who are
-                  legally capable of making purchases under
-                  applicable law.
-                </p>
-
-                <p>
-                  We do not knowingly seek to collect personal
-                  information from children in circumstances
-                  where parental consent or other safeguards
-                  are legally required.
-                </p>
-
-                <p>
-                  If you believe that a child&apos;s personal
-                  information has been provided to us improperly,
-                  please contact us so that we can review
-                  the matter and take appropriate action.
-                </p>
-              </div>
-            </section>
-
-            {/* 13. Changes and Contact */}
-            <section id="changes" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                13. Changes and Contact
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-4">
-
-                <div>
-                  <h3 className="font-semibold text-[#2B1F1D] mb-2">
-                    Changes to This Policy
-                  </h3>
-
-                  <p>
-                    We may update this Privacy Policy to reflect
-                    changes in our services, technology, business
-                    practices or applicable legal requirements.
-                    Updated versions will be published on this page.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-[#2B1F1D] mb-2">
-                    Contact and Privacy Complaints
-                  </h3>
-
-                  <p>
-                    If you have questions about this Privacy Policy,
-                    wish to exercise your privacy rights or want
-                    to raise a concern about the handling of your
-                    information, please contact us.
-                  </p>
-                </div>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 bg-[#2B1F1D] text-[#E5B869] px-5 py-3 rounded-lg font-semibold text-sm hover:bg-[#45332D] transition-colors"
+          </div>
+        </header>
+
+        {/* 3 Data Category Cards */}
+        <section className="space-y-5">
+          <div>
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#7A1B28]">
+              Information We Collect
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1412] mt-1">
+              Data Collected Across Checkout, Tracking &amp; Support
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {dataCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <article
+                  key={card.title}
+                  className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-3 shadow-sm border-t-2 border-t-[#254C3A]"
                 >
-                  <Mail className="w-4 h-4" />
-                  Contact Handloom Hub
-                </Link>
-
-              </div>
-            </section>
-
-            {/* Important Notice */}
-            <div className="bg-white border border-[#E8DDCC] rounded-xl p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-6 h-6 text-[#B18A4A] shrink-0 mt-1" />
-
-                <div>
-                  <h3 className="font-semibold text-[#2B1F1D] mb-2">
-                    Your Privacy Matters
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#E7F3EC] text-[#185338] px-2 py-0.5 rounded border border-[#C2DFCF]">
+                      {card.code}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#254C3A]" />
+                  </div>
+                  <h3 className="font-serif text-lg font-bold text-[#1A1412]">
+                    {card.title}
                   </h3>
+                  <ul className="list-disc pl-4 space-y-1.5 text-xs sm:text-sm text-[#4A3B32]">
+                    {card.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
+        </section>
 
-                  <p className="text-sm text-[#66564D] leading-relaxed">
-                    We are committed to handling customer information
-                    responsibly and using it for legitimate marketplace
-                    purposes. Please contact us if you have any
-                    questions or concerns about your personal data.
+        {/* 2-Column Purposes & Multi-Vendor Sharing */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-4 shadow-sm">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-[#7A1B28]">
+              <Eye className="w-4 h-4" />
+              <span>How We Use Information</span>
+            </div>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1A1412]">
+              Legitimate Marketplace Purposes
+            </h2>
+            <ul className="space-y-2.5 text-xs sm:text-sm text-[#4A3B32]">
+              {processingPurposes.map((purpose) => (
+                <li key={purpose} className="flex items-start gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#7A1B28] mt-1.5 shrink-0" />
+                  <span>{purpose}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7 bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-4 shadow-sm">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-[#254C3A]">
+              <Truck className="w-4 h-4" />
+              <span>Sharing of Information</span>
+            </div>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1A1412]">
+              Multi-Vendor Fulfilment &amp; Service Partners
+            </h2>
+            <div className="divide-y divide-[#E5D9C9]">
+              {sharingPartners.map((partner) => (
+                <div key={partner.title} className="py-3 first:pt-0 last:pb-0">
+                  <h3 className="font-bold text-xs sm:text-sm text-[#1A1412]">
+                    {partner.title}
+                  </h3>
+                  <p className="text-xs text-[#665A50] mt-0.5 leading-relaxed">
+                    {partner.desc}
                   </p>
                 </div>
-              </div>
+              ))}
             </div>
+          </div>
+        </section>
 
-          </article>
-        </div>
+        {/* Payments, Security, Retention & Rights */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-2.5 shadow-sm">
+            <CreditCard className="w-5 h-5 text-[#7A1B28]" />
+            <h3 className="font-serif text-lg font-bold text-[#1A1412]">
+              Payment Information
+            </h3>
+            <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+              Payments may be processed via authorized providers (including
+              Cashfree). We receive status and transaction references only—never
+              share OTPs, UPI PINs, card PINs, or passwords with anyone.
+            </p>
+          </div>
+
+          <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-2.5 shadow-sm">
+            <Lock className="w-5 h-5 text-[#254C3A]" />
+            <h3 className="font-serif text-lg font-bold text-[#1A1412]">
+              Security &amp; Cookies
+            </h3>
+            <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+              We use access restrictions, authentication controls, and secure
+              transport safeguards. Session storage and cookies support cart and
+              security functionality; disabling them may affect site features.
+            </p>
+          </div>
+
+          <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-2.5 shadow-sm">
+            <Clock className="w-5 h-5 text-[#C5A46D]" />
+            <h3 className="font-serif text-lg font-bold text-[#1A1412]">
+              Retention &amp; Children
+            </h3>
+            <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+              Records are kept only as long as needed for fulfilment, disputes,
+              accounting, and legal compliance. Handloom Hub is intended for
+              adults legally able to purchase; contact us if a child&apos;s data
+              was submitted improperly.
+            </p>
+          </div>
+        </section>
+
+        {/* Privacy Rights */}
+        <section className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-5 space-y-2">
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#7A1B28]">
+              Your Privacy Rights
+            </span>
+            <h2 className="font-serif text-2xl font-bold text-[#1A1412]">
+              Access, Correction &amp; Deletion
+            </h2>
+            <p className="text-xs sm:text-sm text-[#665A50] leading-relaxed">
+              Subject to applicable law and mandatory legal retention, we verify
+              identity before fulfilling privacy requests. Policy updates are
+              published directly on this page.
+            </p>
+            <Link
+              href="/terms-and-conditions"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#7A1B28] hover:underline pt-1"
+            >
+              <span>Read Terms &amp; Conditions</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
+          <div className="lg:col-span-7 bg-[#FAF7F2] rounded-[8px] border border-[#E5D9C9] p-5 space-y-2.5">
+            {privacyRights.map((right) => (
+              <div
+                key={right}
+                className="flex items-start gap-2.5 text-xs sm:text-sm text-[#332B27]"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#254C3A] shrink-0 mt-0.5" />
+                <span>{right}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Bottom Support Banner */}
+        <section className="bg-[#241A16] text-[#FAF5EB] rounded-[10px] p-6 sm:p-10 border-2 border-[#C5A46D]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xl">
+          <div className="space-y-2 max-w-xl">
+            <span className="text-xs uppercase tracking-[0.22em] text-[#E5B869] font-bold block">
+              Privacy Enquiries
+            </span>
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
+              Have a question or data request?
+            </h3>
+            <p className="text-xs sm:text-sm text-[#E8DDCC] leading-relaxed">
+              Contact Sri Traders (Handloom Hub) at{" "}
+              <a
+                href="mailto:srivaran92@gmail.com"
+                className="text-[#E5B869] underline"
+              >
+                srivaran92@gmail.com
+              </a>{" "}
+              or +91 9655843693 to request access, corrections, or clarification
+              on how your information is handled.
+            </p>
+          </div>
+
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto shrink-0 px-7 py-3.5 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.14em] font-bold transition-all inline-flex items-center justify-center gap-2"
+          >
+            <Mail className="w-4 h-4 text-[#E5B869]" />
+            <span>Contact Privacy Team</span>
+          </Link>
+        </section>
       </div>
-
-      {/* Bottom Heritage Banner */}
-      {/* <section className="bg-[#2B1F1D] border-t-2 border-[#C5A46D]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-
-          <p className="font-serif italic text-[#E5B869] text-lg">
-            &ldquo;Handloom – A legacy woven with love.&rdquo;
-          </p>
-
-          <p className="text-xs text-[#C7B9AE] mt-2 tracking-wide">
-            HANDLOOM HUB
-          </p>
-
-        </div>
-      </section> */}
-
-    </main>
+    </div>
   );
 }

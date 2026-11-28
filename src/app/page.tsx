@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { getCompanies, getProducts } from "@/lib/db";
+import { getPublicCompanies, getPublicProducts } from "@/lib/supabase/storefront";
 import ProductCard from "@/components/ProductCard";
 import CornerQuoteBadge from "@/components/CornerQuoteBadge";
 import {
@@ -17,27 +17,13 @@ import {
   AlignCenter,
 } from "lucide-react";
 
-export default function HomePage() {
-  const rawCompanies = getCompanies();
-  const rawProducts = getProducts();
+export const dynamic = "force-dynamic";
 
-  const companies = rawCompanies.map((c) => ({
-    ...c,
-    bankDetails: {
-      accountHolderName: "",
-      bankName: "",
-      accountNumber: "",
-      ifsc: "",
-      upiId: "",
-      merchantCode: "",
-    },
-  }));
-
-  const products = rawProducts.map((p) => ({
-    ...p,
-    companyUpiId: "",
-    companyBankName: "",
-  }));
+export default async function HomePage() {
+  const [companies, products] = await Promise.all([
+    getPublicCompanies(),
+    getPublicProducts(),
+  ]);
 
   const bedsheets = products.filter((p) => p.category === "Bedsheet");
   const towels = products.filter((p) => p.category === "Towels");

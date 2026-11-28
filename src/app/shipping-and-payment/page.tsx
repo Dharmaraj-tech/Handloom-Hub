@@ -1,696 +1,355 @@
-
 import React from "react";
 import Link from "next/link";
+import CustomerServiceNav from "@/components/CustomerServiceNav";
 import {
   Truck,
-  CreditCard,
-  Package,
-  MapPin,
-  Clock,
-  ShieldCheck,
+  Zap,
   Store,
+  CreditCard,
+  ShieldCheck,
+  Package,
   ShoppingBag,
-  RefreshCcw,
   AlertCircle,
+  MapPin,
   Mail,
-  FileText,
-  ChevronRight,
+  CheckCircle2,
+  ArrowRight,
 } from "lucide-react";
 
-const sections = [
-  { id: "overview", title: "Overview", icon: FileText },
-  { id: "shipping", title: "Shipping Policy", icon: Truck },
-  { id: "processing", title: "Order Processing", icon: Package },
-  { id: "delivery", title: "Delivery Information", icon: MapPin },
-  { id: "multiple", title: "Multiple Vendor Orders", icon: Store },
-  { id: "charges", title: "Shipping Charges", icon: CreditCard },
-  { id: "payment", title: "Payment Methods", icon: CreditCard },
-  { id: "confirmation", title: "Payment Confirmation", icon: ShieldCheck },
-  { id: "failed", title: "Failed and Pending Payments", icon: AlertCircle },
-  { id: "tracking", title: "Order Tracking", icon: ShoppingBag },
-  { id: "issues", title: "Delivery Issues", icon: AlertCircle },
-  { id: "contact", title: "Contact Us", icon: Mail },
+const deliveryTiers = [
+  {
+    badge: "Priority • 2–4 Business Days",
+    icon: Zap,
+    title: "Fast Delivery",
+    desc: "Prioritized courier dispatch within 1–2 business days of confirmation, with estimated delivery in 2–4 business days depending on PIN code serviceability.",
+  },
+  {
+    badge: "Standard • 5–8 Business Days",
+    icon: Truck,
+    title: "Economy Delivery",
+    desc: "Reliable standard pan-India delivery through postal and partner logistics networks, with estimated delivery in 5–8 business days after dispatch.",
+  },
+  {
+    badge: "Current Policy",
+    icon: CheckCircle2,
+    title: "Free Shipping",
+    desc: "Handloom Hub currently offers free shipping on eligible orders with no separate delivery surcharge added. Any future charge changes appear before checkout.",
+  },
+];
+
+const processingSteps = [
+  {
+    step: "01",
+    icon: ShoppingBag,
+    title: "Order Placement",
+    desc: "Submit your order through guest checkout with accurate delivery details.",
+  },
+  {
+    step: "02",
+    icon: CreditCard,
+    title: "Payment Confirmation",
+    desc: "Payment status is verified server-side through the authorized payment provider.",
+  },
+  {
+    step: "03",
+    icon: Package,
+    title: "Seller Preparation",
+    desc: "The partner weavers society or seller inspects and packs your textiles.",
+  },
+  {
+    step: "04",
+    icon: Truck,
+    title: "Dispatch & Tracking",
+    desc: "Handed to the courier under Fast or Economy delivery with live tracking.",
+  },
+];
+
+const paymentMethods = [
+  "UPI (GPay, PhonePe, Paytm, BHIM)",
+  "Debit Cards",
+  "Credit Cards",
+  "Net Banking",
+  "Other Gateway-Supported Modes",
+];
+
+const addressChecklist = [
+  "Customer full name",
+  "Valid, reachable mobile number",
+  "Complete street address & landmark",
+  "City and state",
+  "Correct postal PIN code",
+];
+
+const issueExamples = [
+  "Unexpected delivery delays beyond indicative dates.",
+  "Tracking information not updating after dispatch.",
+  "Package marked delivered but not received.",
+  "Missing item from a multi-vendor order (shipped separately).",
+  "Damaged, defective, or incorrect product received.",
 ];
 
 export default function ShippingAndPaymentPage() {
-  const tocNav = (
-    <nav className="space-y-1">
-      {sections.map((section) => {
-        const Icon = section.icon;
-
-        return (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-[#66564D] hover:bg-[#FAF3E5] hover:text-[#8A642E] transition-colors"
-          >
-            <Icon className="w-4 h-4 shrink-0 text-[#B18A4A]" />
-            <span>{section.title}</span>
-            <ChevronRight className="w-3.5 h-3.5 ml-auto opacity-50" />
-          </a>
-        );
-      })}
-    </nav>
-  );
-
   return (
-    <main className="min-h-screen bg-[#FAF7F0] text-[#2B1F1D]">
+    <div className="bg-[#FAF7F2] min-h-screen text-[#1A1412]">
+      <CustomerServiceNav />
 
-      {/* Hero Section */}
-      <section className="bg-[#2B1F1D] text-white border-b-4 border-[#C5A46D]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-24 sm:pb-16">
-
-          <div className="max-w-3xl">
-
-            <div className="inline-flex items-center gap-2 text-[#E5B869] text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold mb-5">
-              <span className="w-8 h-px bg-[#C5A46D]" />
-              Customer Information
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-10">
+        {/* Framed Editorial Header */}
+        <header className="bg-[#FFFFFF] rounded-[10px] border border-[#E5D9C9] p-6 sm:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#7A1B28]/10 border border-[#7A1B28]/20 text-[#7A1B28] text-[11px] font-bold uppercase tracking-wider">
+              <Truck className="w-3.5 h-3.5" />
+              <span>Logistics &amp; Checkout Guide</span>
             </div>
 
-            <h1 className="font-serif text-white text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-              Shipping & Payment
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1A1412] leading-tight">
+              Shipping &amp; Payment
             </h1>
 
-            <p className="mt-5 text-[#E8DDCC] text-base sm:text-lg leading-relaxed max-w-2xl">
-              Everything you need to know about order processing,
-              shipping, delivery and secure payments when shopping
-              through Handloom Hub.
+            <div className="w-16 h-1 bg-[#C5A46D] rounded-full" />
+
+            <p className="text-sm sm:text-base text-[#4A3B32] leading-relaxed max-w-2xl">
+              Learn how Fast and Economy delivery tiers, multi-vendor separate
+              shipments, order processing, and server-verified online payments
+              work on Handloom Hub.
             </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3 text-sm text-[#C7B9AE]">
-              <span className="inline-flex items-center gap-2">
-                <Truck className="w-4 h-4 text-[#E5B869]" />
-                Shipping Information
-              </span>
-              <span>•</span>
-              <span className="inline-flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-[#E5B869]" />
-                Payment Information
-              </span>
-            </div>
-
           </div>
-        </div>
-      </section>
 
-      {/* Main Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="lg:col-span-4 bg-[#FAF7F2] rounded-[8px] border border-[#C5A46D]/60 p-5 space-y-3">
+            <span className="text-[10px] uppercase tracking-[0.2em] font-bold text-[#7A1B28] block">
+              Already Ordered?
+            </span>
+            <p className="text-xs text-[#4A3B32] leading-relaxed">
+              View real-time weaver inspection, courier AWB, and delivery
+              milestones with your Order ID and phone number.
+            </p>
+            <Link
+              href="/track-order"
+              className="w-full py-2.5 px-4 bg-[#7A1B28] hover:bg-[#60141F] text-white rounded-[6px] text-xs uppercase tracking-wider font-bold inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <Truck className="w-3.5 h-3.5 text-[#E5B869]" />
+              <span>Track Your Order</span>
+            </Link>
+          </div>
+        </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-
-          {/* Table of Contents */}
-          <aside className="lg:col-span-4">
-            <details className="group lg:hidden bg-white border border-[#E8DDCC] rounded-2xl p-4 sm:p-5 shadow-sm">
-              <summary className="flex cursor-pointer list-none items-center justify-between font-serif text-lg font-bold text-[#2B1F1D]">
-                <span>On This Page</span>
-                <ChevronRight className="w-4 h-4 text-[#B18A4A] transition-transform group-open:rotate-90" />
-              </summary>
-              <div className="mt-3 border-t border-[#E8DDCC] pt-3">
-                {tocNav}
+        {/* 3 Delivery Tiers */}
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {deliveryTiers.map((tier) => {
+            const Icon = tier.icon;
+            return (
+              <div
+                key={tier.title}
+                className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-3 shadow-sm border-t-2 border-t-[#C5A46D]"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#FAF7F2] text-[#7A1B28] border border-[#E5D9C9]">
+                    {tier.badge}
+                  </span>
+                  <Icon className="w-4 h-4 text-[#7A1B28]" />
+                </div>
+                <h2 className="font-serif text-xl font-bold text-[#1A1412]">
+                  {tier.title}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+                  {tier.desc}
+                </p>
               </div>
-            </details>
+            );
+          })}
+        </section>
 
-            <div className="hidden lg:block lg:sticky lg:top-28 bg-white border border-[#E8DDCC] rounded-2xl p-6 shadow-sm">
-              <h2 className="font-serif text-xl font-bold text-[#2B1F1D] mb-5">
-                On This Page
-              </h2>
-              {tocNav}
+        {/* Multi-Vendor Notice */}
+        <section className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 shadow-sm">
+          <div className="w-11 h-11 rounded-[8px] bg-[#FAF7F2] border border-[#E5D9C9] flex items-center justify-center text-[#7A1B28] shrink-0">
+            <Store className="w-5 h-5" />
+          </div>
+          <div className="space-y-1">
+            <h2 className="font-serif text-lg font-bold text-[#1A1412]">
+              Orders from Multiple Sellers Ship Separately
+            </h2>
+            <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+              Because Handloom Hub connects multiple independent weaver
+              societies, items from different sellers in one cart may be packed
+              and shipped separately with individual tracking progress.
+            </p>
+          </div>
+        </section>
+
+        {/* 4-Step Processing Pipeline */}
+        <section className="space-y-5">
+          <div>
+            <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#7A1B28]">
+              Order Processing
+            </span>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1A1412] mt-1">
+              Four Stages from Checkout to Delivery
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {processingSteps.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-5 space-y-2.5 shadow-sm"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-serif text-base font-bold text-[#C5A46D]">
+                      {item.step}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#7A1B28]" />
+                  </div>
+                  <h3 className="font-serif text-base font-bold text-[#1A1412]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-[#665A50] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Payment & Verification Split */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-6 bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-4 shadow-sm">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-[#7A1B28]">
+              <CreditCard className="w-4 h-4" />
+              <span>Payment Methods</span>
             </div>
-          </aside>
+            <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1A1412]">
+              Supported Payment Channels
+            </h2>
+            <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+              Authorized online payment methods displayed at checkout may
+              include the following. Complete payments only through the official
+              checkout interface.
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {paymentMethods.map((method) => (
+                <div
+                  key={method}
+                  className="bg-[#FAF7F2] border border-[#E5D9C9] rounded-[6px] px-3.5 py-2.5 text-xs font-semibold text-[#1A1412] flex items-center gap-2"
+                >
+                  <CreditCard className="w-3.5 h-3.5 text-[#7A1B28] shrink-0" />
+                  <span>{method}</span>
+                </div>
+              ))}
+            </div>
+          </div>
 
-          {/* Policy Content */}
-          <article className="lg:col-span-8 space-y-10">
-
-            {/* Introduction Notice */}
-            <div className="bg-[#F2EBDD] border-l-4 border-[#C5A46D] rounded-r-xl p-5 sm:p-6">
-              <p className="text-sm sm:text-base leading-relaxed text-[#5D493C]">
-                Handloom Hub currently offers free shipping on eligible
-                orders. Since our marketplace works with multiple
-                independent weaver societies and sellers, products
-                purchased together may be dispatched separately.
-                Please review the information below before placing
-                your order.
+          <div className="lg:col-span-6 space-y-5">
+            <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-2.5 shadow-sm">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-[#254C3A]">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Payment Confirmation</span>
+              </div>
+              <h3 className="font-serif text-lg font-bold text-[#1A1412]">
+                Server-Side Verification
+              </h3>
+              <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+                An order is treated as paid only after server-side confirmation
+                via the authorized payment provider. A browser redirect or
+                screenshot alone does not establish successful payment.
               </p>
             </div>
 
-            {/* 1. Overview */}
-            <section id="overview" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                1. Overview
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Handloom Hub is a multi-vendor online marketplace
-                  connecting customers with traditional handloom
-                  producers, weaver societies and participating sellers.
-                </p>
-
-                <p>
-                  Customers can browse products, add items from
-                  different sellers to a single cart and place an
-                  order through our guest checkout facility.
-                </p>
-
-                <p>
-                  Order processing, product preparation and dispatch
-                  may be handled by the respective partner sellers.
-                  Consequently, a single customer order may result
-                  in multiple shipments.
-                </p>
+            <div className="bg-[#FAF7F2] rounded-[8px] border border-[#C5A46D] p-6 space-y-2.5">
+              <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-[#7A1B28]">
+                <AlertCircle className="w-4 h-4" />
+                <span>Failed &amp; Pending Payments</span>
               </div>
-            </section>
-
-            {/* 2. Shipping Policy */}
-            <section id="shipping" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                2. Shipping Policy
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Handloom Hub aims to provide a convenient and
-                  reliable delivery experience for customers
-                  purchasing traditional handloom products.
-                </p>
-
-                <p>
-                  Shipping arrangements are coordinated with the
-                  relevant partner sellers and delivery service
-                  providers.
-                </p>
-
-                <p>
-                  Orders will be processed based on product
-                  availability, successful payment confirmation
-                  and the fulfilment arrangements of the
-                  responsible seller.
-                </p>
-
-                <p>
-                  Shipping availability and applicable delivery
-                  information will be displayed during checkout
-                  wherever available.
-                </p>
-              </div>
-            </section>
-
-            {/* 3. Order Processing */}
-            <section id="processing" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                3. Order Processing
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-4">
-
-                <p>
-                  After an order is placed and the required payment
-                  is successfully confirmed, the relevant order
-                  details are made available for fulfilment.
-                </p>
-
-                <div className="bg-white border border-[#E8DDCC] rounded-xl p-5">
-                  <h3 className="font-semibold text-[#2B1F1D] mb-4">
-                    Order fulfilment process
-                  </h3>
-
-                  <div className="space-y-4">
-
-                    <div className="flex gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#F2EBDD] flex items-center justify-center shrink-0">
-                        <ShoppingBag className="w-4 h-4 text-[#967039]" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-[#2B1F1D]">
-                          Order Placement
-                        </h4>
-                        <p className="text-sm mt-1">
-                          Customer submits the order through
-                          the website.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#F2EBDD] flex items-center justify-center shrink-0">
-                        <CreditCard className="w-4 h-4 text-[#967039]" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-[#2B1F1D]">
-                          Payment Confirmation
-                        </h4>
-                        <p className="text-sm mt-1">
-                          Payment status is verified through
-                          the payment provider.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#F2EBDD] flex items-center justify-center shrink-0">
-                        <Package className="w-4 h-4 text-[#967039]" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-[#2B1F1D]">
-                          Seller Preparation
-                        </h4>
-                        <p className="text-sm mt-1">
-                          The relevant partner seller prepares
-                          the purchased products.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-3">
-                      <div className="w-9 h-9 rounded-full bg-[#F2EBDD] flex items-center justify-center shrink-0">
-                        <Truck className="w-4 h-4 text-[#967039]" />
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-[#2B1F1D]">
-                          Dispatch and Delivery
-                        </h4>
-                        <p className="text-sm mt-1">
-                          The shipment is handed over to the
-                          delivery service provider.
-                        </p>
-                      </div>
-                    </div>
-
-                  </div>
-                </div>
-
-                <p>
-                  Processing and dispatch timelines may vary
-                  depending on product availability, seller
-                  operations and other circumstances.
-                </p>
-              </div>
-            </section>
-
-            {/* 4. Delivery Information */}
-            <section id="delivery" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                4. Delivery Information
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Customers must provide complete and accurate
-                  delivery information while placing an order.
-                </p>
-
-                <p>
-                  This includes:
-                </p>
-
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>Customer name.</li>
-                  <li>Valid mobile number.</li>
-                  <li>Complete delivery address.</li>
-                  <li>City and state.</li>
-                  <li>Correct postal PIN code.</li>
-                </ul>
-
-                <p>
-                  Delivery estimates, where available, are indicative
-                  and may be affected by courier operations,
-                  weather conditions, transport disruptions,
-                  public holidays or other circumstances.
-                </p>
-
-                <p>
-                  Customers should ensure that someone is available
-                  to receive the shipment at the provided address
-                  when delivery is attempted.
-                </p>
-              </div>
-            </section>
-
-            {/* 5. Multiple Vendor Orders */}
-            <section id="multiple" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                5. Orders from Multiple Sellers
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Handloom Hub allows customers to purchase products
-                  from multiple partner sellers in a single checkout.
-                </p>
-
-                <p>
-                  Each seller is responsible for preparing and
-                  fulfilling the products assigned to them.
-                </p>
-
-                <div className="bg-white border border-[#E8DDCC] rounded-xl p-5">
-                  <div className="flex items-start gap-3">
-                    <Store className="w-6 h-6 text-[#B18A4A] shrink-0 mt-1" />
-                    <div>
-                      <h3 className="font-semibold text-[#2B1F1D] mb-2">
-                        Separate Shipments
-                      </h3>
-                      <p className="text-sm leading-relaxed">
-                        If your cart contains products from two or
-                        more sellers, those products may be shipped
-                        in separate packages. Each shipment may
-                        have its own tracking details and delivery
-                        progress.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <p>
-                  Therefore, receiving one package does not
-                  necessarily mean that every item in the
-                  overall order has been delivered.
-                </p>
-              </div>
-            </section>
-
-            {/* 6. Shipping Charges */}
-            <section id="charges" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                6. Shipping Charges
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-
-                <div className="bg-[#F2EBDD] border border-[#E5D6B9] rounded-xl p-5">
-                  <p className="text-xs uppercase tracking-widest text-[#967039] font-bold">
-                    Current Shipping Policy
-                  </p>
-
-                  <h3 className="font-serif text-3xl font-bold text-[#2B1F1D] mt-2">
-                    Free Shipping
-                  </h3>
-
-                  <p className="text-sm text-[#66564D] mt-2">
-                    Handloom Hub currently offers free shipping.
-                    No separate shipping charge is added under
-                    the current shipping arrangement.
-                  </p>
-                </div>
-
-                <p>
-                  The order summary displayed during checkout
-                  will show the total amount payable before
-                  the customer confirms the order.
-                </p>
-
-                <p>
-                  If our shipping arrangements change in the
-                  future, any applicable shipping charges
-                  will be communicated before an order is placed.
-                </p>
-              </div>
-            </section>
-
-            {/* 7. Payment Methods */}
-            <section id="payment" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                7. Payment Methods
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Handloom Hub is preparing to support online
-                  payments through an authorized payment
-                  service provider.
-                </p>
-
-                <p>
-                  Once payment gateway integration is enabled,
-                  the payment methods available to customers
-                  will be displayed on the checkout or payment
-                  screen.
-                </p>
-
-                <p>
-                  Depending on the payment provider and
-                  enabled configuration, available methods
-                  may include:
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
-                  {[
-                    "UPI",
-                    "Debit Cards",
-                    "Credit Cards",
-                    "Net Banking",
-                    "Other supported payment methods",
-                  ].map((method) => (
-                    <div
-                      key={method}
-                      className="bg-white border border-[#E8DDCC] rounded-lg p-4 flex items-center gap-3"
-                    >
-                      <CreditCard className="w-5 h-5 text-[#B18A4A] shrink-0" />
-                      <span className="text-sm font-medium text-[#5D493C]">
-                        {method}
-                      </span>
-                    </div>
-                  ))}
-
-                </div>
-
-                <p>
-                  Actual payment options depend on the payment
-                  provider's availability and the configuration
-                  enabled for Handloom Hub.
-                </p>
-
-                <p>
-                  Customers should complete payments only
-                  through the official payment interface
-                  provided during checkout.
-                </p>
-              </div>
-            </section>
-
-            {/* 8. Payment Confirmation */}
-            <section id="confirmation" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                8. Payment Confirmation
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  After a customer completes payment, the
-                  transaction must be successfully verified
-                  by our payment processing system.
-                </p>
-
-                <p>
-                  An order will be treated as paid only after
-                  the payment status is confirmed through
-                  the authorized payment provider and
-                  our server-side verification process.
-                </p>
-
-                <p>
-                  Customers may receive an order confirmation
-                  or payment status update after successful
-                  verification.
-                </p>
-
-                <p>
-                  A browser redirect, screenshot or payment
-                  initiation message alone does not constitute
-                  confirmation of successful payment.
-                </p>
-              </div>
-            </section>
-
-            {/* 9. Failed Payments */}
-            <section id="failed" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                9. Failed and Pending Payments
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  A payment may sometimes remain pending or
-                  fail because of bank processing delays,
-                  connectivity problems, payment provider
-                  issues or other technical circumstances.
-                </p>
-
-                <p>
-                  If your payment status is pending, please
-                  check the order status before attempting
-                  another payment.
-                </p>
-
-                <p>
-                  If an amount has been debited but the
-                  order still shows an unsuccessful or
-                  pending payment status, please contact
-                  our support team with your order reference
-                  and available transaction details.
-                </p>
-
-                <p>
-                  We will review the transaction with the
-                  payment provider and take appropriate
-                  action according to the verified payment
-                  status.
-                </p>
-
-                <p>
-                  Any confirmed refund will be handled
-                  according to our Cancellation & Refund Policy
-                  and applicable payment provider procedures.
-                </p>
-              </div>
-            </section>
-
-            {/* 10. Tracking */}
-            <section id="tracking" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                10. Order Tracking
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  Customers can use the order tracking facility
-                  available on Handloom Hub to check the
-                  progress of their purchases.
-                </p>
-
-                <p>
-                  Tracking may require the order reference
-                  and the mobile number associated with
-                  the order for verification.
-                </p>
-
-                <p>
-                  Where shipment information is available,
-                  customers may see details such as:
-                </p>
-
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>Order processing status.</li>
-                  <li>Seller preparation status.</li>
-                  <li>Shipment dispatch information.</li>
-                  <li>Courier and tracking reference, where available.</li>
-                  <li>Delivery progress and completion status.</li>
-                </ul>
-
+              <h3 className="font-serif text-lg font-bold text-[#1A1412]">
+                Debited While Status Shows Pending?
+              </h3>
+              <p className="text-xs sm:text-sm text-[#4A3B32] leading-relaxed">
+                Check your order status before retrying. If debited while
+                pending/failed, contact support with your order reference.
+                Confirmed refunds follow our{" "}
                 <Link
-                  href="/track-order"
-                  className="inline-flex items-center gap-2 bg-[#2B1F1D] text-[#E5B869] px-5 py-3 rounded-lg font-semibold text-sm hover:bg-[#45332D] transition-colors"
+                  href="/cancellation-refund"
+                  className="font-bold text-[#7A1B28] underline"
                 >
-                  <ShoppingBag className="w-4 h-4" />
-                  Track Your Order
+                  Cancellation &amp; Refund Policy
                 </Link>
-              </div>
-            </section>
-
-            {/* 11. Delivery Issues */}
-            <section id="issues" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                11. Delivery Issues
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-3">
-                <p>
-                  If you experience a delivery-related issue,
-                  please contact our support team with your
-                  order reference and relevant details.
-                </p>
-
-                <p>Examples include:</p>
-
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>Unexpected delivery delays.</li>
-                  <li>Tracking information not updating.</li>
-                  <li>Package marked delivered but not received.</li>
-                  <li>Missing products from a multi-vendor order.</li>
-                  <li>Damaged or incorrect products received.</li>
-                </ul>
-
-                <p>
-                  We will review the available order and
-                  shipment information and coordinate with
-                  the relevant seller or delivery partner
-                  where necessary.
-                </p>
-
-                <p>
-                  Requests involving returns, cancellations
-                  or refunds will be handled according to
-                  our applicable policies.
-                </p>
-              </div>
-            </section>
-
-            {/* 12. Contact */}
-            <section id="contact" className="scroll-mt-32">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold mb-4">
-                12. Contact Us
-              </h2>
-
-              <div className="text-[#66564D] leading-8 space-y-4">
-                <p>
-                  If you have questions about shipping,
-                  payment confirmation, order processing
-                  or delivery, please contact Handloom Hub
-                  through our customer support page.
-                </p>
-
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 bg-[#2B1F1D] text-[#E5B869] px-5 py-3 rounded-lg font-semibold text-sm hover:bg-[#45332D] transition-colors"
-                >
-                  <Mail className="w-4 h-4" />
-                  Contact Handloom Hub
-                </Link>
-              </div>
-            </section>
-
-            {/* Important Notice */}
-            <div className="bg-white border border-[#E8DDCC] rounded-xl p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <ShieldCheck className="w-6 h-6 text-[#B18A4A] shrink-0 mt-1" />
-
-                <div>
-                  <h3 className="font-semibold text-[#2B1F1D] mb-2">
-                    Important Information
-                  </h3>
-
-                  <p className="text-sm text-[#66564D] leading-relaxed">
-                    This policy should be read together with
-                    our Terms & Conditions, Privacy Policy
-                    and Cancellation & Refund Policy.
-                    Nothing in this policy is intended to
-                    limit rights available to customers
-                    under applicable law.
-                  </p>
-                </div>
-              </div>
+                .
+              </p>
             </div>
+          </div>
+        </section>
 
-          </article>
-        </div>
+        {/* Address Requirements & Delivery Issues */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-3 shadow-sm">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-[#7A1B28]">
+              <MapPin className="w-4 h-4" />
+              <span>Delivery Checklist</span>
+            </div>
+            <h3 className="font-serif text-lg font-bold text-[#1A1412]">
+              Required Checkout Details
+            </h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#4A3B32]">
+              {addressChecklist.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="text-xs text-[#665A50] leading-relaxed">
+              Delivery estimates are indicative and depend on courier transit,
+              weather, and holidays. Ensure someone is available to receive the
+              parcel.
+            </p>
+          </div>
+
+          <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] p-6 space-y-3 shadow-sm">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-bold text-[#7A1B28]">
+              <AlertCircle className="w-4 h-4" />
+              <span>Delivery Support</span>
+            </div>
+            <h3 className="font-serif text-lg font-bold text-[#1A1412]">
+              Reporting a Delivery Issue
+            </h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#4A3B32]">
+              {issueExamples.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#7A1B28] hover:underline pt-1"
+            >
+              <span>Report a delivery issue</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </section>
+
+        {/* Bottom Support Banner */}
+        <section className="bg-[#241A16] text-[#FAF5EB] rounded-[10px] p-6 sm:p-10 border-2 border-[#C5A46D]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xl">
+          <div className="space-y-2 max-w-xl">
+            <span className="text-xs uppercase tracking-[0.22em] text-[#E5B869] font-bold block">
+              Logistics &amp; Payment Assistance
+            </span>
+            <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
+              Need help with shipping or a transaction?
+            </h3>
+            <p className="text-xs sm:text-sm text-[#E8DDCC] leading-relaxed">
+              Share your order ID with our team and we will coordinate directly
+              with the partner weavers society and courier.
+            </p>
+          </div>
+
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto shrink-0 px-7 py-3.5 bg-[#7A1B28] hover:bg-[#60141F] text-white border border-[#E5B869] rounded-[8px] text-xs uppercase tracking-[0.14em] font-bold transition-all inline-flex items-center justify-center gap-2"
+          >
+            <Mail className="w-4 h-4 text-[#E5B869]" />
+            <span>Contact Support</span>
+          </Link>
+        </section>
       </div>
-
-      {/* Bottom Heritage Banner */}
-      {/* <section className="bg-[#2B1F1D] border-t-2 border-[#C5A46D]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-
-          <p className="font-serif italic text-[#E5B869] text-lg">
-            &ldquo;Handloom – A legacy woven with love.&rdquo;
-          </p>
-
-          <p className="text-xs text-[#C7B9AE] mt-2 tracking-wide">
-            HANDLOOM HUB
-          </p>
-
-        </div>
-      </section> */}
-
-    </main>
+    </div>
   );
 }

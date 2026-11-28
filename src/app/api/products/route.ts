@@ -24,10 +24,19 @@ function mapProduct(row: any, payout?: any) {
     stock: row.stock,
     images: row.images || [],
     description: row.description || "",
-    weaveDetails: row.weave_details || {},
+    weaveDetails: {
+      fabric: row.weave_details?.fabric || "",
+      loomType: row.weave_details?.loomType || "",
+      craftTimeDays: Number(row.weave_details?.craftTimeDays || 0),
+      originState: row.weave_details?.originState || "",
+      giCertified: Boolean(row.weave_details?.giCertified),
+      artisanName: row.weave_details?.artisanName || "",
+      zariType: row.weave_details?.zariType || "",
+    },
     dimensions: row.dimensions || "",
     washCare: row.wash_care || "",
     featured: row.featured ?? false,
+    isActive: row.is_active ?? true,
     createdAt: row.created_at,
   };
 }
@@ -69,6 +78,10 @@ export async function GET(request: Request) {
       .from("products")
       .select("*, companies(name)")
       .order("created_at", { ascending: false });
+
+    if (!isAdmin) {
+      dbQuery = dbQuery.or("is_active.eq.true,is_active.is.null");
+    }
 
     if (companyId) {
       dbQuery = dbQuery.eq("company_id", companyId);
@@ -179,44 +192,82 @@ export async function POST(request: Request) {
       subCategory,
       price,
       originalPrice,
+      discountPercentage: rawDiscountPercentage,
       stock,
       images,
       description,
       weaveDetails,
       dimensions,
       washCare,
+      featured,
+      isActive,
     } = body;
 
     const numericPrice = Number(price);
     const numericOriginalPrice =
-      originalPrice === undefined || originalPrice === null
+      originalPrice === undefined ||
+      originalPrice === null ||
+      String(originalPrice).trim() === ""
         ? numericPrice
         : Number(originalPrice);
 
     const numericStock =
-      stock === undefined || stock === null
-        ? 1
+      stock === undefined || stock === null || String(stock).trim() === ""
+        ? 0
         : Number(stock);
+
+    const normalizedImages: string[] = Array.isArray(images)
+      ? images
+          .filter((image: unknown): image is string => typeof image === "string")
+          .map((image) => image.trim())
+          .filter(Boolean)
+      : [];
 
     if (
       typeof companyId !== "string" ||
       !companyId.trim() ||
       typeof title !== "string" ||
       !title.trim() ||
+      typeof category !== "string" ||
+      !category.trim() ||
       !Number.isFinite(numericPrice) ||
-      numericPrice <= 0 ||
+      numericPrice < 0 ||
       !Number.isFinite(numericOriginalPrice) ||
       numericOriginalPrice < 0 ||
       !Number.isInteger(numericStock) ||
       numericStock < 0 ||
-      !Array.isArray(images) ||
-      images.length === 0 ||
-      !images.every((image: unknown) => typeof image === "string")
+      (images !== undefined && !Array.isArray(images))
     ) {
       return NextResponse.json(
         { success: false, message: "Missing or invalid required product fields" },
         { status: 400 }
       );
+    }
+
+    let discountPercentage = 0;
+    if (
+      rawDiscountPercentage !== undefined &&
+      rawDiscountPercentage !== null &&
+      String(rawDiscountPercentage).trim() !== ""
+    ) {
+      const parsedDiscount = Number(rawDiscountPercentage);
+      if (
+        !Number.isFinite(parsedDiscount) ||
+        parsedDiscount < 0 ||
+        parsedDiscount > 100
+      ) {
+        return NextResponse.json(
+          { success: false, message: "Discount percentage must be between 0 and 100" },
+          { status: 400 }
+        );
+      }
+      discountPercentage = Math.round(parsedDiscount * 100) / 100;
+    } else if (numericOriginalPrice > numericPrice && numericOriginalPrice > 0) {
+      discountPercentage =
+        Math.round(
+          ((numericOriginalPrice - numericPrice) / numericOriginalPrice) *
+            10000
+        ) / 100;
     }
 
     // Verify that the selected company exists and is active.
@@ -243,40 +294,72 @@ export async function POST(request: Request) {
       );
     }
 
-    const discountPercentage =
-      numericOriginalPrice > numericPrice
-        ? Math.round(
-            ((numericOriginalPrice - numericPrice) /
-              numericOriginalPrice) *
-              100
-          )
+    const craftDays =
+      weaveDetails?.craftTimeDays !== undefined &&
+      weaveDetails?.craftTimeDays !== null &&
+      String(weaveDetails.craftTimeDays).trim() !== ""
+        ? Number(weaveDetails.craftTimeDays)
         : 0;
+
+    if (!Number.isFinite(craftDays) || craftDays < 0) {
+      return NextResponse.json(
+        { success: false, message: "Craft time days must be 0 or greater" },
+        { status: 400 }
+      );
+    }
+
+    const cleanWeaveDetails: Record<string, any> = {
+      fabric:
+        typeof weaveDetails?.fabric === "string"
+          ? weaveDetails.fabric.trim()
+          : "",
+      loomType:
+        typeof weaveDetails?.loomType === "string"
+          ? weaveDetails.loomType.trim()
+          : "",
+      craftTimeDays: craftDays,
+      originState:
+        typeof weaveDetails?.originState === "string"
+          ? weaveDetails.originState.trim()
+          : "",
+      giCertified: Boolean(weaveDetails?.giCertified),
+      artisanName:
+        typeof weaveDetails?.artisanName === "string"
+          ? weaveDetails.artisanName.trim()
+          : "",
+      zariType:
+        typeof weaveDetails?.zariType === "string"
+          ? weaveDetails.zariType.trim()
+          : "",
+    };
 
     const productRow = {
       id: `prod-${randomUUID()}`,
-      company_id: companyId,
+      company_id: companyId.trim(),
       title: title.trim(),
-      category: category || "saree",
-      sub_category: subCategory || "Traditional Handloom",
-      price: numericPrice,
-      original_price: numericOriginalPrice,
+      category: category.trim(),
+      sub_category:
+        typeof subCategory === "string" && subCategory.trim()
+          ? subCategory.trim()
+          : null,
+      price: Math.round(numericPrice * 100) / 100,
+      original_price: Math.round(numericOriginalPrice * 100) / 100,
       discount_percentage: discountPercentage,
       stock: numericStock,
-      images,
-      description: description || "",
-      weave_details: {
-        fabric: weaveDetails?.fabric || "100% Pure Handloom",
-        loomType: weaveDetails?.loomType || "Traditional Loom",
-        craftTimeDays: Number(weaveDetails?.craftTimeDays || 10),
-        originState: weaveDetails?.originState || "India",
-        giCertified: Boolean(weaveDetails?.giCertified),
-        artisanName: weaveDetails?.artisanName || "Master Artisan",
-        zariType: weaveDetails?.zariType || "",
-      },
-      dimensions: dimensions || "Standard Dimensions",
-      wash_care: washCare || "Dry Clean Recommended",
-      featured: Boolean(body.featured),
-      is_active: true,
+      images: normalizedImages,
+      description:
+        typeof description === "string" && description.trim()
+          ? description.trim()
+          : null,
+      weave_details: cleanWeaveDetails,
+      dimensions:
+        typeof dimensions === "string" && dimensions.trim()
+          ? dimensions.trim()
+          : null,
+      wash_care:
+        typeof washCare === "string" && washCare.trim() ? washCare.trim() : null,
+      featured: typeof featured === "boolean" ? featured : false,
+      is_active: typeof isActive === "boolean" ? isActive : true,
     };
 
     const { data: created, error } = await auth.supabase

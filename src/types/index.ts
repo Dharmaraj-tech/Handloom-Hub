@@ -58,6 +58,7 @@ export interface Product {
   dimensions: string;
   washCare: string;
   featured: boolean;
+  isActive?: boolean;
   createdAt: string;
 }
 
