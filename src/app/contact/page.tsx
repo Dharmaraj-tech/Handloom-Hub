@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import CustomerServiceNav from "@/components/CustomerServiceNav";
 import {
   Mail,
@@ -66,6 +66,15 @@ export default function ContactPage() {
   const [success, setSuccess] = useState("");
   const [referenceId, setReferenceId] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!success) return;
+    const timer = setTimeout(() => {
+      setSuccess("");
+      setReferenceId("");
+    }, 6000);
+    return () => clearTimeout(timer);
+  }, [success]);
 
   function handleChange(field: keyof FormData, value: string) {
     setForm((previous) => ({

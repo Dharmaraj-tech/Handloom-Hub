@@ -1,8 +1,68 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAdmin } from "@/lib/supabase/require-admin";
 
+export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+
+export async function GET() {
+  try {
+    const auth = await requireAdmin();
+    if (!auth.authorized) {
+      return auth.response;
+    }
+
+    let data: any[] | null = null;
+    let error: any = null;
+
+    try {
+      const adminSupabase = createAdminClient();
+      const res = await adminSupabase
+        .from("contact_messages")
+        .select("*")
+        .order("created_at", { ascending: false });
+      data = res.data;
+      error = res.error;
+    } catch {
+      error = { message: "Admin client unavailable" };
+    }
+
+    if (error) {
+      const fallbackRes = await auth.supabase
+        .from("contact_messages")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (!fallbackRes.error) {
+        data = fallbackRes.data;
+        error = null;
+      }
+    }
+
+    if (error) {
+      console.error("Admin contact messages fetch error:", error);
+      return NextResponse.json(
+        {
+          success: false,
+          message: error.message || "Failed to load customer enquiries.",
+        },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      count: (data || []).length,
+      messages: data || [],
+    });
+  } catch (error) {
+    console.error("GET /api/contact error:", error);
+    return NextResponse.json(
+      { success: false, message: "Server error loading customer enquiries." },
+      { status: 500 }
+    );
+  }
+}
 
 const MAX_BODY_SIZE = 8 * 1024;
 
@@ -149,6 +209,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         success: true,
+        referenceId: data?.id || "",
         message: "Your enquiry has been submitted successfully. Thank you for contacting Handloom Hub!",
       },
       { status: 201 }

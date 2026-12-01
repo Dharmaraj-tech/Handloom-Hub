@@ -3,6 +3,9 @@
   import { createClient } from "@/lib/client";
   import React, { useState, useEffect, useRef } from "react";
   import Link from "next/link";
+  import CustomerEnquiriesPanel, {
+    type ContactEnquiry,
+  } from "@/components/admin/CustomerEnquiriesPanel";
   import { Company, Product, Order, OrderStatus } from "@/types";
   import {
     Lock,
@@ -25,6 +28,7 @@
     Eye,
     EyeOff,
     Mail,
+    MessageSquare,
   } from "lucide-react";
 
   type AdminCompany = Company & {
@@ -65,13 +69,16 @@
     const [resetEmailSent, setResetEmailSent] = useState("");
     const [isSendingResetEmail, setIsSendingResetEmail] = useState(false);
 
-    // Tabs: "products" | "companies" | "orders" | "password"
-    const [activeTab, setActiveTab] = useState<"products" | "companies" | "orders" | "password">("products");
+    // Tabs: "products" | "companies" | "orders" | "enquiries" | "password"
+    const [activeTab, setActiveTab] = useState<
+      "products" | "companies" | "orders" | "enquiries" | "password"
+    >("products");
 
     // Data
     const [companies, setCompanies] = useState<AdminCompany[]>([]);
     const [products, setProducts] = useState<Product[]>([]);
     const [orders, setOrders] = useState<AdminOrderListItem[]>([]);
+    const [enquiries, setEnquiries] = useState<ContactEnquiry[]>([]);
     const [loadingData, setLoadingData] = useState(false);
     const [dataLoadError, setDataLoadError] = useState("");
     const [uploadingField, setUploadingField] = useState<
@@ -86,6 +93,12 @@
 
     // Notifications
     const [statusMsg, setStatusMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+    useEffect(() => {
+      if (statusMsg?.type !== "success") return;
+      const timer = setTimeout(() => setStatusMsg(null), 4000);
+      return () => clearTimeout(timer);
+    }, [statusMsg]);
 
     // --- FORM STATES ---
     // Product Form
@@ -200,6 +213,24 @@
             setOrders(Array.isArray(result.data.orders) ? result.data.orders : []);
           }
         }
+
+        // Load customer enquiries for the dedicated tab and sidebar badge.
+        const enquiriesRes = await fetch("/api/contact", { cache: "no-store" });
+        let enquiriesData: any = null;
+        try {
+          enquiriesData = await enquiriesRes.json();
+        } catch {
+          enquiriesData = null;
+        }
+        if (enquiriesRes.ok && enquiriesData?.success && Array.isArray(enquiriesData.messages)) {
+          setEnquiries(enquiriesData.messages);
+        } else {
+          setDataLoadError((prev) =>
+            prev
+              ? `${prev} | enquiries: ${enquiriesData?.message || enquiriesRes.status}`
+              : `enquiries: ${enquiriesData?.message || `request failed (${enquiriesRes.status})`}`
+          );
+        }
       } catch (error) {
         console.error("Failed to load admin data:", error);
         setDataLoadError(
@@ -214,6 +245,19 @@
 
     // Restore the admin session from Supabase's secure auth cookies.
     useEffect(() => {
+      if (typeof window !== "undefined") {
+        const tabParam = new URLSearchParams(window.location.search).get("tab");
+        if (
+          tabParam === "products" ||
+          tabParam === "companies" ||
+          tabParam === "orders" ||
+          tabParam === "enquiries" ||
+          tabParam === "password"
+        ) {
+          setActiveTab(tabParam);
+        }
+      }
+
       let active = true;
 
       const checkAdminSession = async () => {
@@ -343,6 +387,7 @@
         setCompanies([]);
         setProducts([]);
         setOrders([]);
+        setEnquiries([]);
       }
     };
 
@@ -1082,6 +1127,16 @@
       }
     };
 
+    const newEnquiriesCount = enquiries.filter(
+      (msg) => (msg.status || "NEW").toUpperCase() === "NEW"
+    ).length;
+
+    const switchAdminTab = (
+      tab: "products" | "companies" | "orders" | "enquiries" | "password"
+    ) => {
+      setActiveTab(tab);
+    };
+
     // --- LOGIN SCREEN ---
     if (isCheckingSession) {
       return (
@@ -1322,7 +1377,7 @@
               </span>
               <nav className="flex md:flex-col gap-2 md:gap-1.5 overflow-x-auto pb-1 md:pb-0">
                 <button
-                  onClick={() => setActiveTab("products")}
+                  onClick={() => switchAdminTab("products")}
                   className={`shrink-0 whitespace-nowrap md:w-full flex items-center justify-between gap-2 px-3 md:px-3.5 py-2 md:py-2.5 rounded-[6px] text-xs uppercase tracking-wider font-semibold transition-all ${
                     activeTab === "products"
                       ? "bg-[#722F37] text-white shadow-sm ring-1 ring-[#C5A46D]/40"
@@ -1345,7 +1400,7 @@
                 </button>
 
                 <button
-                  onClick={() => setActiveTab("companies")}
+                  onClick={() => switchAdminTab("companies")}
                   className={`shrink-0 whitespace-nowrap md:w-full flex items-center justify-between gap-2 px-3 md:px-3.5 py-2 md:py-2.5 rounded-[6px] text-xs uppercase tracking-wider font-semibold transition-all ${
                     activeTab === "companies"
                       ? "bg-[#722F37] text-white shadow-sm ring-1 ring-[#C5A46D]/40"
@@ -1368,7 +1423,7 @@
                 </button>
 
                 <button
-                  onClick={() => setActiveTab("orders")}
+                  onClick={() => switchAdminTab("orders")}
                   className={`shrink-0 whitespace-nowrap md:w-full flex items-center justify-between gap-2 px-3 md:px-3.5 py-2 md:py-2.5 rounded-[6px] text-xs uppercase tracking-wider font-semibold transition-all ${
                     activeTab === "orders"
                       ? "bg-[#722F37] text-white shadow-sm ring-1 ring-[#C5A46D]/40"
@@ -1391,7 +1446,32 @@
                 </button>
 
                 <button
-                  onClick={() => setActiveTab("password")}
+                  onClick={() => switchAdminTab("enquiries")}
+                  className={`shrink-0 whitespace-nowrap md:w-full flex items-center justify-between gap-2 px-3 md:px-3.5 py-2 md:py-2.5 rounded-[6px] text-xs uppercase tracking-wider font-semibold transition-all ${
+                    activeTab === "enquiries"
+                      ? "bg-[#722F37] text-white shadow-sm ring-1 ring-[#C5A46D]/40"
+                      : "text-[#E8DDCC] hover:bg-[#433A35] hover:text-white"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <MessageSquare className="w-4 h-4 text-[#C5A46D] shrink-0" />
+                    <span>Enquiries</span>
+                  </span>
+                  <span
+                    className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                      activeTab === "enquiries"
+                        ? "bg-black/25 text-white"
+                        : newEnquiriesCount > 0
+                          ? "bg-[#722F37] text-white"
+                          : "bg-[#433A35] text-[#E8DDCC]"
+                    }`}
+                  >
+                    {loadingData ? "…" : enquiries.length}
+                  </span>
+                </button>
+
+                <button
+                  onClick={() => switchAdminTab("password")}
                   className={`shrink-0 whitespace-nowrap md:w-full flex items-center justify-between gap-2 px-3 md:px-3.5 py-2 md:py-2.5 rounded-[6px] text-xs uppercase tracking-wider font-semibold transition-all ${
                     activeTab === "password"
                       ? "bg-[#722F37] text-white shadow-sm ring-1 ring-[#C5A46D]/40"
@@ -1447,6 +1527,7 @@
                 {activeTab === "products" && "Upload & Manage Products"}
                 {activeTab === "companies" && "Participating Companies & Bank Accounts"}
                 {activeTab === "orders" && "Consignment Orders & Checkpoints"}
+                {activeTab === "enquiries" && "Customer Enquiries & Replies"}
                 {activeTab === "password" && "Security Configuration"}
               </h2>
             </div>
@@ -2815,7 +2896,17 @@
             </div>
           )}
 
-          {/* TAB 4: CHANGE ADMIN PASSWORD */}
+          {/* TAB 4: CUSTOMER ENQUIRIES & REPLIES */}
+          {activeTab === "enquiries" && (
+            <CustomerEnquiriesPanel
+              enquiries={enquiries}
+              setEnquiries={setEnquiries}
+              loadingData={loadingData}
+              onStatusMsg={setStatusMsg}
+            />
+          )}
+
+          {/* TAB 5: CHANGE ADMIN PASSWORD */}
           {activeTab === "password" && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start max-w-4xl">
               <div className="bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-5">
