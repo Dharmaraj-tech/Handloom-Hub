@@ -29,6 +29,8 @@
     EyeOff,
     Mail,
     MessageSquare,
+    Search,
+    Ban,
   } from "lucide-react";
 
   type AdminCompany = Company & {
@@ -152,7 +154,7 @@
       merchantCode: "",
     });
 
-    // Order Fulfillment Update
+    // Order Fulfillment Update & Admin Order Management
     const [selectedOrder, setSelectedOrder] = useState<AdminOrderDetails | null>(null);
     const [selectedShipmentId, setSelectedShipmentId] = useState("");
     const [isLoadingOrderDetails, setIsLoadingOrderDetails] = useState(false);
@@ -163,6 +165,26 @@
     const [checkpointTitle, setCheckpointTitle] = useState("");
     const [checkpointDesc, setCheckpointDesc] = useState("");
     const [checkpointLocation, setCheckpointLocation] = useState("");
+
+    const [orderStatusFilter, setOrderStatusFilter] = useState<
+      "ALL" | "ACTIVE" | "PAYMENT_PENDING" | "DELIVERED" | "CANCELLED"
+    >("ALL");
+    const [orderSearchQuery, setOrderSearchQuery] = useState("");
+    const [editingOrder, setEditingOrder] = useState<AdminOrderListItem | null>(null);
+    const [editOrderForm, setEditOrderForm] = useState({
+      name: "",
+      email: "",
+      phone: "",
+      address: "",
+      city: "",
+      state: "",
+      pincode: "",
+      paymentStatus: "PENDING",
+      paymentRef: "",
+    });
+    const [isSavingOrderEdit, setIsSavingOrderEdit] = useState(false);
+    const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(null);
+    const [deletingOrderId, setDeletingOrderId] = useState<string | null>(null);
 
     // Change Password Form
     const [oldPass, setOldPass] = useState("");
@@ -978,6 +1000,150 @@
       }
     };
 
+    const openEditOrderModal = (order: AdminOrderListItem) => {
+      setStatusMsg(null);
+      setEditingOrder(order);
+      setEditOrderForm({
+        name: order.customer?.name || "",
+        email: order.customer?.email || "",
+        phone: order.customer?.phone || "",
+        address: order.customer?.address || "",
+        city: order.customer?.city || "",
+        state: order.customer?.state || "",
+        pincode: order.customer?.pincode || "",
+        paymentStatus: (order.payment?.status || "PENDING").toUpperCase(),
+        paymentRef: order.payment?.transactionRef || "",
+      });
+    };
+
+    const handleSaveOrderEdit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!editingOrder) return;
+
+      setIsSavingOrderEdit(true);
+      setStatusMsg(null);
+
+      try {
+        const res = await fetch(
+          `/api/orders/${encodeURIComponent(editingOrder.id)}`,
+          {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "EDIT_ORDER",
+              customer: {
+                name: editOrderForm.name,
+                email: editOrderForm.email,
+                phone: editOrderForm.phone,
+                address: editOrderForm.address,
+                city: editOrderForm.city,
+                state: editOrderForm.state,
+                pincode: editOrderForm.pincode,
+              },
+              paymentStatus: editOrderForm.paymentStatus,
+              paymentRef: editOrderForm.paymentRef,
+            }),
+          }
+        );
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || "Failed to update order.");
+        }
+
+        setEditingOrder(null);
+        setStatusMsg({
+          type: "success",
+          text: `Order #${editingOrder.id} updated successfully.`,
+        });
+        await fetchData();
+      } catch (err) {
+        setStatusMsg({
+          type: "error",
+          text: err instanceof Error ? err.message : "Failed to update order.",
+        });
+      } finally {
+        setIsSavingOrderEdit(false);
+      }
+    };
+
+    const handleCancelOrder = async (order: AdminOrderListItem) => {
+      if (
+        !window.confirm(
+          `Cancel and mark order #${order.id} as inactive? Its shipments will be cancelled and customer tracking will show Cancelled.`
+        )
+      ) {
+        return;
+      }
+
+      setCancellingOrderId(order.id);
+      setStatusMsg(null);
+      try {
+        const res = await fetch(`/api/orders/${encodeURIComponent(order.id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "CANCEL" }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || "Unable to cancel order.");
+        }
+
+        if (selectedOrder?.id === order.id) {
+          setSelectedOrder(null);
+        }
+        setStatusMsg({
+          type: "success",
+          text: `Order #${order.id} marked as cancelled / inactive.`,
+        });
+        await fetchData();
+      } catch (err) {
+        setStatusMsg({
+          type: "error",
+          text: err instanceof Error ? err.message : "Failed to cancel order.",
+        });
+      } finally {
+        setCancellingOrderId(null);
+      }
+    };
+
+    const handleDeleteOrder = async (order: AdminOrderListItem) => {
+      if (
+        !window.confirm(
+          `Permanently delete order #${order.id} (${order.customer?.name || "Guest"}) and all its line items, shipments, and timeline records? This cannot be undone.`
+        )
+      ) {
+        return;
+      }
+
+      setDeletingOrderId(order.id);
+      setStatusMsg(null);
+      try {
+        const res = await fetch(`/api/orders/${encodeURIComponent(order.id)}`, {
+          method: "DELETE",
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || "Unable to delete order.");
+        }
+
+        if (selectedOrder?.id === order.id) setSelectedOrder(null);
+        if (editingOrder?.id === order.id) setEditingOrder(null);
+        setStatusMsg({
+          type: "success",
+          text: `Order #${order.id} deleted permanently.`,
+        });
+        await fetchData();
+      } catch (err) {
+        setStatusMsg({
+          type: "error",
+          text: err instanceof Error ? err.message : "Failed to delete order.",
+        });
+      } finally {
+        setDeletingOrderId(null);
+      }
+    };
+
     const selectedShipment = selectedOrder?.shipments.find(
       (shipment) => shipment.id === selectedShipmentId
     );
@@ -1317,8 +1483,8 @@
     // --- AUTHENTICATED DASHBOARD (Sidebar #332B27, Workspace #F7F2E8, Cards #FFFFFF) ---
     return (
       <div className="min-h-screen bg-[#F7F2E8] flex flex-col md:flex-row">
-        {/* Sidebar: Sticky beneath header so navigation stays visible while scrolling */}
-        <aside className="sticky top-[112px] sm:top-[124px] z-30 w-full md:w-64 md:self-start md:h-[calc(100vh-124px)] md:overflow-y-auto md:flex md:flex-col md:justify-between bg-[#332B27] text-[#F7F2E8] p-4 sm:p-5 md:p-6 space-y-4 md:space-y-6 shrink-0 border-b md:border-b-0 md:border-r border-[#433A35] shadow-md">
+        {/* Sidebar: Sticky beneath the compact header so navigation stays visible while scrolling */}
+        <aside className="sticky top-14 sm:top-16 z-30 w-full md:w-64 md:self-start md:h-[calc(100vh-4rem)] md:overflow-y-auto md:flex md:flex-col md:justify-between bg-[#332B27] text-[#F7F2E8] p-4 sm:p-5 md:p-6 space-y-4 md:space-y-6 shrink-0 border-b md:border-b-0 md:border-r border-[#433A35] shadow-md">
           <div className="space-y-4 md:space-y-6">
             {/* Brand Header */}
             <div className="flex items-center justify-between gap-3">
@@ -1551,7 +1717,14 @@
               </div>
               <div className="px-2 sm:px-3">
                 <span className="text-base sm:text-lg font-bold text-[#254C3A] block leading-tight">
-                  {loadingData ? "…" : orders.filter((o) => o.status !== "DELIVERED").length}
+                  {loadingData
+                    ? "…"
+                    : orders.filter(
+                        (o) =>
+                          !["DELIVERED", "CANCELLED"].includes(
+                            (o.status || "").toUpperCase()
+                          )
+                      ).length}
                 </span>
                 <span className="text-[9px] sm:text-[10px] uppercase tracking-wider text-[#665A50] font-semibold block mt-0.5 whitespace-nowrap">
                   Live Orders
@@ -1608,7 +1781,7 @@
               {/* Upload / Edit Product Card */}
               <div
                 ref={productFormRef}
-                className="scroll-mt-32 sm:scroll-mt-36 bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-6"
+                className="scroll-mt-20 sm:scroll-mt-24 bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-6"
               >
                 <div className="border-b border-[#E5D9C9] pb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
@@ -2121,7 +2294,7 @@
               {/* Add / Edit Company Form */}
               <div
                 ref={companyFormRef}
-                className="scroll-mt-32 sm:scroll-mt-36 bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-6"
+                className="scroll-mt-20 sm:scroll-mt-24 bg-[#FFFFFF] p-6 sm:p-8 rounded-[8px] border border-[#E5D9C9] shadow-sm space-y-6"
               >
                 <div className="border-b border-[#E5D9C9] pb-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
@@ -2629,16 +2802,101 @@
           )}
 
           {/* TAB 3: ORDERS & LIVE TRACKING CHECKPOINTS */}
-          {activeTab === "orders" && (
-            <div className="space-y-8">
+          {activeTab === "orders" && (() => {
+            const q = orderSearchQuery.trim().toLowerCase();
+            const orderCounts = {
+              ALL: orders.length,
+              ACTIVE: orders.filter(
+                (o) =>
+                  !["DELIVERED", "CANCELLED"].includes(
+                    (o.status || "").toUpperCase()
+                  )
+              ).length,
+              PAYMENT_PENDING: orders.filter(
+                (o) => (o.status || "").toUpperCase() === "PAYMENT_PENDING"
+              ).length,
+              DELIVERED: orders.filter(
+                (o) => (o.status || "").toUpperCase() === "DELIVERED"
+              ).length,
+              CANCELLED: orders.filter(
+                (o) => (o.status || "").toUpperCase() === "CANCELLED"
+              ).length,
+            };
+
+            const filteredOrders = orders.filter((ord) => {
+              const st = (ord.status || "").toUpperCase();
+              if (orderStatusFilter === "ACTIVE" && ["DELIVERED", "CANCELLED"].includes(st)) {
+                return false;
+              }
+              if (
+                orderStatusFilter !== "ALL" &&
+                orderStatusFilter !== "ACTIVE" &&
+                st !== orderStatusFilter
+              ) {
+                return false;
+              }
+              if (!q) return true;
+              return [
+                ord.id,
+                ord.customer?.name,
+                ord.customer?.phone,
+                ord.customer?.email,
+                ord.companyName,
+                ord.payment?.transactionRef,
+              ]
+                .filter(Boolean)
+                .some((v) => String(v).toLowerCase().includes(q));
+            });
+
+            return (
+            <div className="space-y-6">
+              {/* Filter & Search Bar */}
+              <div className="bg-[#FFFFFF] p-4 rounded-[8px] border border-[#E5D9C9] shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {(
+                    [
+                      { key: "ALL", label: "All" },
+                      { key: "ACTIVE", label: "Active" },
+                      { key: "PAYMENT_PENDING", label: "Pending Payment" },
+                      { key: "DELIVERED", label: "Delivered" },
+                      { key: "CANCELLED", label: "Cancelled / Inactive" },
+                    ] as const
+                  ).map((chip) => (
+                    <button
+                      key={chip.key}
+                      type="button"
+                      onClick={() => setOrderStatusFilter(chip.key)}
+                      className={`px-3 py-1.5 rounded-[6px] text-[11px] font-semibold uppercase tracking-wider border transition-colors ${
+                        orderStatusFilter === chip.key
+                          ? "bg-[#722F37] text-white border-[#722F37]"
+                          : "bg-[#FAF7F1] text-[#332B27] border-[#E5D9C9] hover:bg-[#F2EAE0]"
+                      }`}
+                    >
+                      {chip.label} ({orderCounts[chip.key]})
+                    </button>
+                  ))}
+                </div>
+
+                <div className="relative w-full lg:w-72">
+                  <input
+                    type="text"
+                    placeholder="Search Order ID, customer, phone..."
+                    value={orderSearchQuery}
+                    onChange={(e) => setOrderSearchQuery(e.target.value)}
+                    className="w-full bg-[#FAF7F2] pl-9 pr-3 py-2 text-base sm:text-xs text-[#1A1412] placeholder-[#665A50] border border-[#E5D9C9] rounded-[6px] focus:outline-none focus:border-[#722F37]"
+                  />
+                  <Search className="w-3.5 h-3.5 text-[#665A50] absolute left-3 top-1/2 -translate-y-1/2" />
+                </div>
+              </div>
+
               <div className="bg-[#FFFFFF] rounded-[8px] border border-[#E5D9C9] overflow-hidden shadow-sm">
                 <div className="p-4 bg-[#FAF7F1] border-b border-[#E5D9C9] flex items-center justify-between">
                   <div>
                     <h3 className="font-serif text-sm font-bold text-[#332B27]">
-                      Consignment Orders & Dispatch Log ({loadingData ? "Loading…" : orders.length})
+                      Consignment Orders & Dispatch Log ({loadingData ? "Loading…" : filteredOrders.length})
                     </h3>
                     <p className="text-xs text-[#665A50] font-light">
-                      Update checkpoints and tracking AWB numbers for customer visibility.
+                      Edit delivery/payment details, update shipment checkpoints, or cancel/delete orders.
                     </p>
                   </div>
                 </div>
@@ -2646,20 +2904,27 @@
                 <div className="divide-y divide-[#E5D9C9]/50">
                   {loadingData && orders.length === 0 ? (
                     <div className="p-6 text-center text-xs text-[#665A50]">Loading orders…</div>
-                  ) : orders.length === 0 ? (
+                  ) : filteredOrders.length === 0 ? (
                     <div className="p-6 text-center text-xs text-[#665A50]">
-                      {dataLoadError ? "Orders could not be loaded. Use Retry loading above." : "No orders found."}
+                      {dataLoadError
+                        ? "Orders could not be loaded. Use Retry loading above."
+                        : "No orders match this filter."}
                     </div>
-                  ) : orders.map((ord) => (
+                  ) : filteredOrders.map((ord) => {
+                    const isOrderCancelled = (ord.status || "").toUpperCase() === "CANCELLED";
+                    const isOrderDelivered = (ord.status || "").toUpperCase() === "DELIVERED";
+                    return (
                     <div key={ord.id} className="p-4 sm:p-5 space-y-3 hover:bg-[#FAF7F1] transition-colors">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
                         <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
                           <span className="font-mono font-bold text-xs text-[#332B27] break-all">{ord.id}</span>
                           <span
                             className={`text-[10px] font-bold px-2 py-0.5 rounded-[4px] ${
                               ord.payment?.status === "PAID"
                                 ? "bg-[#254C3A]/10 text-[#254C3A]"
-                                : "bg-amber-50 text-amber-800 border border-amber-200"
+                                : ord.payment?.status === "FAILED"
+                                  ? "bg-red-50 text-red-700 border border-red-200"
+                                  : "bg-amber-50 text-amber-800 border border-amber-200"
                             }`}
                           >
                             Payment: {ord.payment?.status || "UNKNOWN"}
@@ -2670,16 +2935,53 @@
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs font-semibold px-2.5 py-0.5 rounded-[4px] bg-[#F7F2E8] text-[#722F37] border border-[#E5D9C9]">
+                          <span
+                            className={`text-xs font-semibold px-2.5 py-0.5 rounded-[4px] border ${
+                              isOrderCancelled
+                                ? "bg-gray-100 text-gray-600 border-gray-300"
+                                : "bg-[#F7F2E8] text-[#722F37] border-[#E5D9C9]"
+                            }`}
+                          >
                             {ord.status.replace(/_/g, " ")}
                           </span>
                           <button
+                            type="button"
+                            onClick={() => openEditOrderModal(ord)}
+                            className="px-2.5 py-1 rounded-[6px] border border-[#C5A46D] bg-[#FAF7F1] text-[#332B27] hover:bg-[#F2EAE0] text-xs font-semibold inline-flex items-center gap-1"
+                          >
+                            <Pencil className="w-3 h-3 text-[#722F37]" />
+                            <span>Edit</span>
+                          </button>
+                          <button
+                            type="button"
                             onClick={() => openOrderCheckpoint(ord)}
                             disabled={isLoadingOrderDetails}
-                            className="px-3 py-1 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[6px] text-xs font-semibold flex items-center gap-1 shadow-sm disabled:opacity-50"
+                            className="px-3 py-1 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[6px] text-xs font-semibold inline-flex items-center gap-1 shadow-sm disabled:opacity-50"
                           >
                             <Truck className="w-3.5 h-3.5 text-[#C5A46D]" />
-                            <span>{isLoadingOrderDetails ? "Loading..." : "Update Checkpoint"}</span>
+                            <span>{isLoadingOrderDetails ? "Loading..." : "Checkpoint"}</span>
+                          </button>
+                          {!isOrderCancelled && !isOrderDelivered && (
+                            <button
+                              type="button"
+                              disabled={cancellingOrderId === ord.id}
+                              onClick={() => handleCancelOrder(ord)}
+                              title="Cancel / Mark Inactive"
+                              className="px-2.5 py-1 rounded-[6px] border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 disabled:opacity-50 text-xs font-semibold inline-flex items-center gap-1"
+                            >
+                              <Ban className="w-3 h-3" />
+                              <span>{cancellingOrderId === ord.id ? "..." : "Cancel"}</span>
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            disabled={deletingOrderId === ord.id}
+                            onClick={() => handleDeleteOrder(ord)}
+                            title="Delete Order Permanently"
+                            className="px-2.5 py-1 rounded-[6px] border border-red-200 bg-red-50 text-red-700 hover:bg-red-100 disabled:opacity-50 text-xs font-semibold inline-flex items-center gap-1"
+                          >
+                            <Trash2 className="w-3 h-3" />
+                            <span>{deletingOrderId === ord.id ? "..." : "Delete"}</span>
                           </button>
                         </div>
                       </div>
@@ -2700,22 +3002,170 @@
                         <div>
                           <span className="text-[10px] uppercase tracking-wider text-[#665A50] block">Consignment AWB</span>
                           <p className="font-medium text-[#332B27]">
-  {ord.shipping?.carrier ||
-    ord.shipments?.find((shipment) => shipment.carrier)?.carrier ||
-    "Not assigned"}
-</p>
-
-<p className="font-mono text-[#665A50] text-[11px]">
-  {ord.shipping?.trackingNumber ||
-    ord.shipments?.find((shipment) => shipment.trackingNumber)?.trackingNumber ||
-    "Tracking pending"}
-</p>
+                            {ord.shipping?.carrier ||
+                              ord.shipments?.find((shipment) => shipment.carrier)?.carrier ||
+                              "Not assigned"}
+                          </p>
+                          <p className="font-mono text-[#665A50] text-[11px]">
+                            {ord.shipping?.trackingNumber ||
+                              ord.shipments?.find((shipment) => shipment.trackingNumber)?.trackingNumber ||
+                              "Tracking pending"}
+                          </p>
                         </div>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
+
+              {/* Modal to Edit Customer Details & Payment Status */}
+              {editingOrder && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#332B27]/70 backdrop-blur-sm animate-fadeIn">
+                  <div className="bg-[#FFFFFF] rounded-[8px] max-w-lg w-full max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4 border border-[#E5D9C9] shadow-2xl">
+                    <div className="flex items-center justify-between gap-3 border-b border-[#E5D9C9] pb-3">
+                      <div className="min-w-0">
+                        <h3 className="font-serif text-base font-bold text-[#332B27] break-all">
+                          Edit Order #{editingOrder.id}
+                        </h3>
+                        <p className="text-xs text-[#665A50]">
+                          Update delivery contact details or confirm payment status.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setEditingOrder(null)}
+                        className="text-[#665A50] hover:text-[#332B27] text-sm font-bold"
+                      >
+                        ✕
+                      </button>
+                    </div>
+
+                    <form onSubmit={handleSaveOrderEdit} className="space-y-3.5">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1">
+                          <label className="text-xs font-semibold text-[#332B27] block">Customer Name *</label>
+                          <input
+                            type="text"
+                            required
+                            value={editOrderForm.name}
+                            onChange={(e) => setEditOrderForm({ ...editOrderForm, name: e.target.value })}
+                            className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-xs font-semibold text-[#332B27] block">Phone Number *</label>
+                          <input
+                            type="text"
+                            required
+                            value={editOrderForm.phone}
+                            onChange={(e) => setEditOrderForm({ ...editOrderForm, phone: e.target.value })}
+                            className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-xs font-semibold text-[#332B27] block">Customer Email</label>
+                        <input
+                          type="email"
+                          value={editOrderForm.email}
+                          onChange={(e) => setEditOrderForm({ ...editOrderForm, email: e.target.value })}
+                          className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-xs font-semibold text-[#332B27] block">Delivery Address *</label>
+                        <textarea
+                          rows={2}
+                          required
+                          value={editOrderForm.address}
+                          onChange={(e) => setEditOrderForm({ ...editOrderForm, address: e.target.value })}
+                          className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div className="space-y-1">
+                          <label className="text-xs font-semibold text-[#332B27] block">City *</label>
+                          <input
+                            type="text"
+                            required
+                            value={editOrderForm.city}
+                            onChange={(e) => setEditOrderForm({ ...editOrderForm, city: e.target.value })}
+                            className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-xs font-semibold text-[#332B27] block">State *</label>
+                          <input
+                            type="text"
+                            required
+                            value={editOrderForm.state}
+                            onChange={(e) => setEditOrderForm({ ...editOrderForm, state: e.target.value })}
+                            className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px]"
+                          />
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-xs font-semibold text-[#332B27] block">Pincode *</label>
+                          <input
+                            type="text"
+                            required
+                            pattern="\d{6}"
+                            value={editOrderForm.pincode}
+                            onChange={(e) => setEditOrderForm({ ...editOrderForm, pincode: e.target.value })}
+                            className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px] font-mono"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E5D9C9]">
+                        <div className="space-y-1">
+                          <label className="text-xs font-semibold text-[#332B27] block">Payment Status</label>
+                          <select
+                            value={editOrderForm.paymentStatus}
+                            onChange={(e) => setEditOrderForm({ ...editOrderForm, paymentStatus: e.target.value })}
+                            className="w-full bg-[#FFFFFF] px-3 py-2 text-xs border border-[#E5D9C9] rounded-[6px] font-semibold"
+                          >
+                            <option value="PENDING">PENDING</option>
+                            <option value="PAID">PAID (Unlock Tracking)</option>
+                            <option value="FAILED">FAILED</option>
+                            <option value="REFUNDED">REFUNDED</option>
+                          </select>
+                        </div>
+                        <div className="space-y-1">
+                          <label className="text-xs font-semibold text-[#332B27] block">Transaction / UTR Ref</label>
+                          <input
+                            type="text"
+                            placeholder="Optional payment reference"
+                            value={editOrderForm.paymentRef}
+                            onChange={(e) => setEditOrderForm({ ...editOrderForm, paymentRef: e.target.value })}
+                            className="w-full bg-[#FFFFFF] px-3 py-2 text-base sm:text-xs border border-[#E5D9C9] rounded-[6px] font-mono"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="pt-2 flex justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setEditingOrder(null)}
+                          className="px-4 py-2 bg-[#F7F2E8] text-[#332B27] rounded-[6px] text-xs font-semibold"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          disabled={isSavingOrderEdit}
+                          className="px-5 py-2 bg-[#722F37] hover:bg-[#5e262c] text-white rounded-[6px] text-xs font-semibold shadow-sm disabled:opacity-50"
+                        >
+                          {isSavingOrderEdit ? "Saving..." : "Save Order Changes"}
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              )}
 
               {/* Modal to update tracking */}
               {selectedOrder && (
@@ -2894,7 +3344,8 @@
                 </div>
               )}
             </div>
-          )}
+            );
+          })()}
 
           {/* TAB 4: CUSTOMER ENQUIRIES & REPLIES */}
           {activeTab === "enquiries" && (

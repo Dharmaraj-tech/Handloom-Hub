@@ -4,32 +4,23 @@ import Link from "next/link";
 
 export default function Footer() {
   const linkStyle =
-    "text-sm text-[#E8DDCC] font-normal hover:text-[#E5B869] transition-colors leading-relaxed";
+    "text-xs sm:text-[13px] text-[#E8DDCC] font-normal hover:text-[#E5B869] transition-colors leading-snug";
 
   const headingStyle =
-    "text-[#E5B869] text-sm font-bold tracking-[0.12em] uppercase";
+    "text-[#E5B869] text-xs font-bold tracking-[0.12em] uppercase";
 
   return (
-    <footer className="bg-[#2B1F1D] text-[#F7F2E8] pt-8 pb-12 border-t-2 border-[#C5A46D] relative overflow-hidden">
-
-      {/* Background Watermark */}
-      {/* <div className="absolute right-0 top-0 w-96 h-96 opacity-5 pointer-events-none">
-        <img
-          src="/handloom-sketch.jpg"
-          alt=""
-          className="w-full h-full object-contain"
-        />
-      </div> */}
+    <footer className="bg-[#2B1F1D] text-[#F7F2E8] pt-4 pb-6 border-t-2 border-[#C5A46D] relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Navigation & Brand Section */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-y-10 gap-x-8 lg:gap-x-6 py-12 border-b border-[#433A35]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-y-6 gap-x-6 py-6 border-b border-[#433A35]">
 
           {/* Brand - Left Side */}
-          <div className="sm:col-span-2 lg:col-span-5 space-y-5">
-            <div className="flex items-center gap-3.5">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden bg-white p-1 border-2 border-[#C5A46D] shadow-sm shrink-0">
+          <div className="sm:col-span-2 lg:col-span-5 space-y-2.5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-white p-0.5 border border-[#C5A46D] shadow-sm shrink-0">
                 <img
                   src="/logo.jpg"
                   alt="HANDLOOM HUB Logo"
@@ -38,30 +29,30 @@ export default function Footer() {
               </div>
 
               <div className="flex flex-col min-w-0">
-                <span className="font-serif text-xl sm:text-3xl font-bold tracking-[0.12em] sm:tracking-[0.14em] text-white uppercase leading-tight">
+                <span className="font-serif text-lg sm:text-2xl font-bold tracking-[0.1em] sm:tracking-[0.12em] text-white uppercase leading-tight">
                   HANDLOOM HUB
                 </span>
 
-                <p className="font-serif italic text-sm sm:text-base text-[#E5B869] mt-1">
+                <p className="font-serif italic text-xs sm:text-sm text-[#E5B869] mt-0.5">
                   &ldquo;Handloom – A legacy woven with love.&rdquo;
                 </p>
               </div>
             </div>
 
-            <p className="text-sm text-[#E8DDCC] font-light leading-relaxed max-w-sm">
+            <p className="text-xs text-[#E8DDCC] font-light leading-relaxed max-w-sm">
               Connecting traditional master weavers societies directly with
               conscious households. Authentic bedsheets, waffle towels, and
               hand-tufted floor furnishings.
             </p>
 
-            <div className="text-xs text-[#E8DDCC]/90 space-y-1 leading-relaxed">
+            <div className="text-[11px] text-[#E8DDCC]/90 space-y-0.5 leading-snug">
               <p className="font-semibold text-[#E5B869]">
                 Operated by Sri Traders
               </p>
               <p>
                 No: 84F, Arikkarampalayam, LNS Post, Karur - 639002, Tamil Nadu
               </p>
-              <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <a
                   href="mailto:srivaran92@gmail.com"
                   className="hover:text-[#E5B869] transition-colors"
@@ -78,20 +69,20 @@ export default function Footer() {
               </p>
             </div>
 
-            <div className="pt-1">
-              <span className="inline-block bg-[#1A1412] text-[#E5B869] border border-[#C5A46D]/40 text-xs px-4 py-2 rounded font-medium">
+            <div className="pt-0.5">
+              <span className="inline-block bg-[#1A1412] text-[#E5B869] border border-[#C5A46D]/40 text-[11px] px-3 py-1 rounded font-medium">
                 Timeless traditional weaves from the heart of Tamil Nadu.
               </span>
             </div>
           </div>
 
           {/* Main Categories */}
-          <div className="lg:col-span-2 lg:col-start-7 space-y-4 min-w-0">
+          <div className="lg:col-span-2 lg:col-start-7 space-y-2.5 min-w-0">
             <h5 className={headingStyle}>
               Main Categories
             </h5>
 
-            <ul className="space-y-3">
+            <ul className="space-y-1.5">
               <li>
                 <Link href="/products" className={linkStyle}>
                   Collections
@@ -125,12 +116,12 @@ export default function Footer() {
           </div>
 
           {/* Customer Service */}
-          <div className="lg:col-span-2 lg:col-start-9 space-y-4 min-w-0">
+          <div className="lg:col-span-2 lg:col-start-9 space-y-2.5 min-w-0">
             <h5 className={headingStyle}>
               Customer Service
             </h5>
 
-            <ul className="space-y-3">
+            <ul className="space-y-1.5">
               <li>
                 <Link href="/terms-and-conditions" className={linkStyle}>
                   Terms & Conditions
@@ -164,12 +155,12 @@ export default function Footer() {
           </div>
 
           {/* Quick Links */}
-          <div className="lg:col-span-2 lg:col-start-11 space-y-4 min-w-0">
+          <div className="lg:col-span-2 lg:col-start-11 space-y-2.5 min-w-0">
             <h5 className={headingStyle}>
               Quick Links
             </h5>
 
-            <ul className="space-y-3">
+            <ul className="space-y-1.5">
               <li>
                 <Link href="/cart" className={linkStyle}>
                   Shopping Cart
@@ -193,7 +184,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex items-center justify-center text-xs text-[#C7B9AE] font-normal text-center">
+        <div className="pt-4 flex items-center justify-center text-xs text-[#C7B9AE] font-normal text-center">
           <p>
             © {new Date().getFullYear()} HANDLOOM HUB (Sri Traders). All rights reserved.
           </p>

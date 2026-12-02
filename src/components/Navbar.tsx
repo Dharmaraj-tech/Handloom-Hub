@@ -53,53 +53,53 @@ export default function Navbar() {
     pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5D9C9] shadow-sm">
-
-      {/* Announcement Bar */}
-      <div className="bg-[#7A1B28] text-[#FAF5EB] px-3 sm:px-4 py-2 text-center border-b border-[#C5A46D]/40">
+    <>
+      {/* Announcement Bar (scrolls away cleanly on scroll down) */}
+      <div className="bg-[#7A1B28] text-[#FAF5EB] px-3 sm:px-4 py-1.5 text-center border-b border-[#C5A46D]/40">
         <div className="flex items-center justify-center gap-2 sm:gap-2.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#E5B869] animate-pulse shrink-0" />
 
-          <span className="font-semibold tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[9px] sm:text-[10.5px] leading-relaxed">
+          <span className="font-semibold tracking-[0.08em] sm:tracking-[0.14em] uppercase text-[9px] sm:text-[10px] leading-tight">
             100% Authentic Handloom Products Direct from Weavers Society
           </span>
 
           <span className="hidden lg:inline text-[#E5B869]">•</span>
 
-          <span className="hidden lg:inline font-serif italic text-[#FAF5EB]/90 tracking-wide text-xs">
+          <span className="hidden lg:inline font-serif italic text-[#FAF5EB]/90 tracking-wide text-[11px]">
             Handloom – A legacy woven with love
           </span>
         </div>
       </div>
 
-      {/* Main Header */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <header className="sticky top-0 z-50 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5D9C9] shadow-sm">
+        {/* Main Header */}
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
 
-        <div className="flex items-center justify-between h-20 sm:h-[88px] gap-2 sm:gap-4">
+          <div className="flex items-center justify-between h-14 sm:h-16 gap-2 sm:gap-4">
 
-          {/* Brand */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 sm:gap-3.5 group py-1 min-w-0"
-          >
-            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-white p-1 border-2 border-[#C5A46D] shadow-sm group-hover:border-[#7A1B28] group-hover:scale-105 transition-all duration-300 shrink-0">
-              <img
-                src="/logo.jpg"
-                alt="HANDLOOM HUB Logo"
-                className="w-full h-full object-contain rounded-full"
-              />
-            </div>
+            {/* Brand */}
+            <Link
+              href="/"
+              className="flex items-center gap-2 sm:gap-2.5 group py-1 min-w-0"
+            >
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full overflow-hidden bg-white p-0.5 border border-[#C5A46D] shadow-sm group-hover:border-[#7A1B28] group-hover:scale-105 transition-all duration-300 shrink-0">
+                <img
+                  src="/logo.jpg"
+                  alt="HANDLOOM HUB Logo"
+                  className="w-full h-full object-contain rounded-full"
+                />
+              </div>
 
-            <div className="flex flex-col min-w-0">
-              <span className="font-serif text-[14px] sm:text-xl lg:text-2xl font-bold tracking-[0.06em] sm:tracking-[0.16em] text-[#1A1412] group-hover:text-[#7A1B28] transition-colors uppercase leading-tight truncate">
-                HANDLOOM HUB
-              </span>
+              <div className="flex flex-col min-w-0">
+                <span className="font-serif text-sm sm:text-lg lg:text-xl font-bold tracking-[0.06em] sm:tracking-[0.14em] text-[#1A1412] group-hover:text-[#7A1B28] transition-colors uppercase leading-none truncate">
+                  HANDLOOM HUB
+                </span>
 
-              <span className="text-[8px] sm:text-[10px] tracking-[0.04em] sm:tracking-[0.08em] text-[#7A1B28] font-bold uppercase mt-0.5 sm:mt-1 truncate">
-                Direct from Weavers Society
-              </span>
-            </div>
-          </Link>
+                <span className="hidden sm:block text-[8px] sm:text-[9px] tracking-[0.06em] sm:tracking-[0.08em] text-[#7A1B28] font-bold uppercase mt-0.5 truncate">
+                  Direct from Weavers Society
+                </span>
+              </div>
+            </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-5 xl:space-x-8">
@@ -233,7 +233,7 @@ export default function Navbar() {
 
       {/* Mobile and Tablet Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#E5D9C9] bg-[#FAF7F2] shadow-lg max-h-[calc(100dvh-115px)] overflow-y-auto">
+        <div className="lg:hidden border-t border-[#E5D9C9] bg-[#FAF7F2] shadow-lg max-h-[calc(100dvh-60px)] overflow-y-auto">
 
           <div className="max-w-7xl mx-auto px-5 sm:px-6 py-5 sm:py-6">
 
@@ -311,6 +311,7 @@ export default function Navbar() {
         </div>
       )}
 
-    </header>
+      </header>
+    </>
   );
 }

@@ -1,5 +1,14 @@
 import { NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/supabase/require-admin";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+function getAdminOrderDb(fallbackClient: any) {
+  try {
+    return createAdminClient();
+  } catch {
+    return fallbackClient;
+  }
+}
 
 const allowedStatuses = [
   "PREPARING",
@@ -206,6 +215,282 @@ export async function PATCH(
         { success: false, message: "Invalid JSON request body" },
         { status: 400 }
       );
+    }
+
+    // Handle admin lifecycle actions (CANCEL / EDIT_ORDER) alongside shipment checkpoint updates.
+    if (body?.action === "CANCEL") {
+      const db = getAdminOrderDb(auth.supabase);
+      const nowIso = new Date().toISOString();
+
+      const { data: existingOrder, error: existingErr } = await db
+        .from("orders")
+        .select("id, status")
+        .eq("id", params.id)
+        .maybeSingle();
+
+      if (existingErr) {
+        console.error("Cancel order lookup error:", existingErr);
+        return NextResponse.json(
+          { success: false, message: existingErr.message || "Unable to verify order" },
+          { status: 500 }
+        );
+      }
+
+      if (!existingOrder) {
+        return NextResponse.json(
+          { success: false, message: "Order not found" },
+          { status: 404 }
+        );
+      }
+
+      if ((existingOrder.status || "").toUpperCase() === "CANCELLED") {
+        return NextResponse.json(
+          { success: false, message: "Order is already cancelled." },
+          { status: 409 }
+        );
+      }
+
+      const { error: orderUpdateErr } = await db
+        .from("orders")
+        .update({ status: "CANCELLED", updated_at: nowIso })
+        .eq("id", params.id);
+
+      if (orderUpdateErr) {
+        console.error("Cancel order update error:", orderUpdateErr);
+        return NextResponse.json(
+          { success: false, message: orderUpdateErr.message || "Unable to cancel order" },
+          { status: 500 }
+        );
+      }
+
+      const { error: shipUpdateErr } = await db
+        .from("shipments")
+        .update({ status: "CANCELLED", updated_at: nowIso })
+        .eq("order_id", params.id);
+
+      if (shipUpdateErr) {
+        console.error("Cancel shipments update error:", shipUpdateErr);
+      }
+
+      const reason =
+        typeof body.reason === "string" && body.reason.trim()
+          ? body.reason.trim().slice(0, 500)
+          : "Order cancelled / marked inactive by administrator.";
+
+      await db.from("order_timeline").insert({
+        id: `tl-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+        order_id: params.id,
+        status: "CANCELLED",
+        title: "Order Cancelled",
+        description: reason,
+        location: "Admin Desk",
+        completed: true,
+        occurred_at: nowIso,
+      });
+
+      const updatedOrder = await getOrderDetails(db, params.id);
+      return NextResponse.json({
+        success: true,
+        message: "Order cancelled successfully",
+        order: updatedOrder,
+      });
+    }
+
+    if (body?.action === "EDIT_ORDER") {
+      const db = getAdminOrderDb(auth.supabase);
+      const nowIso = new Date().toISOString();
+
+      const { data: existingOrder, error: existingErr } = await db
+        .from("orders")
+        .select("id, status")
+        .eq("id", params.id)
+        .maybeSingle();
+
+      if (existingErr) {
+        console.error("Edit order lookup error:", existingErr);
+        return NextResponse.json(
+          { success: false, message: existingErr.message || "Unable to verify order" },
+          { status: 500 }
+        );
+      }
+
+      if (!existingOrder) {
+        return NextResponse.json(
+          { success: false, message: "Order not found" },
+          { status: 404 }
+        );
+      }
+
+      const orderUpdates: Record<string, any> = { updated_at: nowIso };
+      const customer = body.customer || {};
+
+      if (typeof customer.name === "string") {
+        if (!customer.name.trim()) {
+          return NextResponse.json(
+            { success: false, message: "Customer name cannot be empty." },
+            { status: 400 }
+          );
+        }
+        orderUpdates.customer_name = customer.name.trim().slice(0, 100);
+      }
+      if (typeof customer.email === "string") {
+        orderUpdates.customer_email = customer.email.trim().slice(0, 254) || null;
+      }
+      if (typeof customer.phone === "string") {
+        const digits = customer.phone.replace(/\D/g, "");
+        if (digits.length < 10 || digits.length > 15) {
+          return NextResponse.json(
+            { success: false, message: "Enter a valid phone number (10–15 digits)." },
+            { status: 400 }
+          );
+        }
+        orderUpdates.customer_phone = customer.phone.trim();
+      }
+      if (typeof customer.address === "string") {
+        if (!customer.address.trim()) {
+          return NextResponse.json(
+            { success: false, message: "Delivery address cannot be empty." },
+            { status: 400 }
+          );
+        }
+        orderUpdates.delivery_address = customer.address.trim().slice(0, 500);
+      }
+      if (typeof customer.city === "string") {
+        if (!customer.city.trim()) {
+          return NextResponse.json(
+            { success: false, message: "City cannot be empty." },
+            { status: 400 }
+          );
+        }
+        orderUpdates.delivery_city = customer.city.trim().slice(0, 100);
+      }
+      if (typeof customer.state === "string") {
+        if (!customer.state.trim()) {
+          return NextResponse.json(
+            { success: false, message: "State cannot be empty." },
+            { status: 400 }
+          );
+        }
+        orderUpdates.delivery_state = customer.state.trim().slice(0, 100);
+      }
+      if (typeof customer.pincode === "string") {
+        const pin = customer.pincode.trim();
+        if (!/^\d{6}$/.test(pin)) {
+          return NextResponse.json(
+            { success: false, message: "Enter a valid 6-digit pincode." },
+            { status: 400 }
+          );
+        }
+        orderUpdates.delivery_pincode = pin;
+      }
+
+      const validPaymentStatuses = ["PENDING", "PAID", "FAILED", "REFUNDED"];
+      const requestedPaymentStatus =
+        typeof body.paymentStatus === "string"
+          ? body.paymentStatus.trim().toUpperCase()
+          : undefined;
+      const requestedPaymentRef =
+        typeof body.paymentRef === "string" ? body.paymentRef.trim().slice(0, 150) : undefined;
+
+      if (
+        requestedPaymentStatus !== undefined &&
+        !validPaymentStatuses.includes(requestedPaymentStatus)
+      ) {
+        return NextResponse.json(
+          { success: false, message: "Invalid payment status." },
+          { status: 400 }
+        );
+      }
+
+      if (requestedPaymentStatus !== undefined || requestedPaymentRef !== undefined) {
+        const { data: existingPay } = await db
+          .from("payments")
+          .select("id, status, provider_payment_id, paid_at")
+          .eq("order_id", params.id)
+          .maybeSingle();
+
+        const payUpdates: Record<string, any> = { updated_at: nowIso };
+        if (requestedPaymentStatus !== undefined) {
+          payUpdates.status = requestedPaymentStatus;
+          if (requestedPaymentStatus === "PAID") {
+            payUpdates.paid_at = existingPay?.paid_at || nowIso;
+          }
+        }
+        if (requestedPaymentRef !== undefined) {
+          payUpdates.provider_payment_id = requestedPaymentRef || null;
+        }
+
+        if (existingPay) {
+          const { error: payErr } = await db
+            .from("payments")
+            .update(payUpdates)
+            .eq("id", existingPay.id);
+          if (payErr) {
+            console.error("Payment update error:", payErr);
+            return NextResponse.json(
+              { success: false, message: payErr.message || "Unable to update payment record" },
+              { status: 500 }
+            );
+          }
+        }
+
+        if (
+          requestedPaymentStatus === "PAID" &&
+          ["PAYMENT_PENDING", "CANCELLED"].includes(
+            (existingOrder.status || "").toUpperCase()
+          )
+        ) {
+          orderUpdates.status = "PAYMENT_CONFIRMED";
+          await db
+            .from("shipments")
+            .update({ status: "PREPARING", updated_at: nowIso })
+            .eq("order_id", params.id)
+            .in("status", ["PENDING", "CANCELLED"]);
+
+          await db.from("order_timeline").insert({
+            id: `tl-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+            order_id: params.id,
+            status: "PAYMENT_CONFIRMED",
+            title: "Payment Confirmed",
+            description: requestedPaymentRef
+              ? `Payment verified by administrator (Ref: ${requestedPaymentRef}).`
+              : "Payment marked PAID by administrator.",
+            location: "Admin Verification",
+            completed: true,
+            occurred_at: nowIso,
+          });
+        } else if (
+          requestedPaymentStatus === "PENDING" &&
+          (existingOrder.status || "").toUpperCase() === "CANCELLED"
+        ) {
+          orderUpdates.status = "PAYMENT_PENDING";
+          await db
+            .from("shipments")
+            .update({ status: "PENDING", updated_at: nowIso })
+            .eq("order_id", params.id)
+            .eq("status", "CANCELLED");
+        }
+      }
+
+      const { error: updateOrderErr } = await db
+        .from("orders")
+        .update(orderUpdates)
+        .eq("id", params.id);
+
+      if (updateOrderErr) {
+        console.error("Order edit update error:", updateOrderErr);
+        return NextResponse.json(
+          { success: false, message: updateOrderErr.message || "Unable to update order" },
+          { status: 500 }
+        );
+      }
+
+      const updatedOrder = await getOrderDetails(db, params.id);
+      return NextResponse.json({
+        success: true,
+        message: "Order updated successfully",
+        order: updatedOrder,
+      });
     }
 
     if (
@@ -443,6 +728,91 @@ export async function PATCH(
 
     return NextResponse.json(
       { success: false, message: "Unable to update vendor shipment" },
+      { status: 500 }
+    );
+  }
+}
+
+// DELETE: Permanently delete an order and its related child records (admin only).
+export async function DELETE(
+  _request: Request,
+  { params }: { params: { id: string } }
+) {
+  try {
+    const auth = await requireAdmin();
+    if (!auth.authorized) {
+      return auth.response;
+    }
+
+    const db = getAdminOrderDb(auth.supabase);
+    const { data: existingOrder, error: lookupError } = await db
+      .from("orders")
+      .select("id")
+      .eq("id", params.id)
+      .maybeSingle();
+
+    if (lookupError) {
+      console.error("Delete order lookup error:", lookupError);
+      return NextResponse.json(
+        { success: false, message: lookupError.message || "Unable to locate order" },
+        { status: 500 }
+      );
+    }
+
+    if (!existingOrder) {
+      return NextResponse.json(
+        { success: false, message: "Order not found" },
+        { status: 404 }
+      );
+    }
+
+    // Delete child records in dependency-safe order before removing the parent order row.
+    const childTables = [
+      "order_timeline",
+      "shipments",
+      "vendor_allocations",
+      "payments",
+      "order_items",
+    ];
+
+    for (const table of childTables) {
+      const { error: childErr } = await db
+        .from(table)
+        .delete()
+        .eq("order_id", params.id);
+      if (childErr) {
+        console.error(`Delete from ${table} failed:`, childErr);
+        return NextResponse.json(
+          {
+            success: false,
+            message: childErr.message || `Failed cleaning up ${table}`,
+          },
+          { status: 500 }
+        );
+      }
+    }
+
+    const { error: deleteErr } = await db
+      .from("orders")
+      .delete()
+      .eq("id", params.id);
+
+    if (deleteErr) {
+      console.error("Delete order error:", deleteErr);
+      return NextResponse.json(
+        { success: false, message: deleteErr.message || "Unable to delete order" },
+        { status: 500 }
+      );
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: `Order #${params.id} deleted permanently.`,
+    });
+  } catch (error) {
+    console.error("DELETE /api/orders/[id] error:", error);
+    return NextResponse.json(
+      { success: false, message: "Unable to delete order" },
       { status: 500 }
     );
   }
